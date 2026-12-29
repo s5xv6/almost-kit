@@ -8,7 +8,7 @@ or instructions that would leak a user's credentials - please report it
 privately instead of opening a public issue:
 
 - Use GitHub's **private vulnerability reporting** for this repository
-  (Security tab → "Report a vulnerability"), if enabled, or
+  (Security tab - "Report a vulnerability"), if enabled, or
 - Open an issue that says only "security report - please contact me" with
   no details, and the maintainer will follow up.
 

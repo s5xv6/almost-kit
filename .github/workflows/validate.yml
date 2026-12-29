@@ -7,22 +7,55 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    name: Validate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # One OS failing must not hide the result on the other two.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      # Pure-Python checks run identically on every OS. `python` is the
+      # interpreter setup-python puts on PATH on all three runners.
       - name: Validate skill structure, examples, links, secret scan
-        run: python3 scripts/validate_skills.py
-      - name: Install ffmpeg for QA tests
+        run: python scripts/validate_skills.py
+      - name: Check documentation links and anchors
+        run: python scripts/check_doc_links.py
+      - name: Council record tests
+        run: python -m unittest discover -s skills/multi-agent-council/tools -p 'test_*.py' -v
+      - name: Storyboard validator tests
+        run: python -m unittest discover -s skills/edu-explainer-storyboard/tools -p 'test_*.py' -v
+
+      # ffmpeg per OS. Each install route is the standard one for that
+      # runner; if one breaks, the job fails loudly at install time
+      # instead of the video tests silently skipping to green.
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Run executable skill tests
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        # Chocolatey ships on the Windows runner image. This is the slow
+        # step of the Windows job, but it is the reliable route; winget
+        # is not consistently available in CI.
+        run: choco install ffmpeg -y --no-progress
+
+      - name: Shorts QA tests (video tests must actually run)
         env:
-          # Video tests must actually run; missing ffmpeg fails loudly
-          # instead of silently skipping to green.
+          # Missing ffmpeg fails loudly instead of skipping to green.
           SHORTS_QA_REQUIRE_FFMPEG: "1"
-        run: |
-          python3 -m unittest discover -s skills/shorts-qa/tests -v
-          python3 -m unittest discover -s skills/edu-explainer-storyboard/tools -p 'test_*.py' -v
-          bash skills/shorts-qa/examples/make_demo.sh /tmp/shorts-qa-demo
+        run: python -m unittest discover -s skills/shorts-qa/tests -v
+
+      # The demo is a bash script, so it runs on Linux and macOS only.
+      # On Windows, run it under WSL or Git Bash; the Python checker and
+      # its tests above are the Windows coverage.
+      - name: Run flagship demo (bash, Linux and macOS only)
+        if: runner.os != 'Windows'
+        run: bash skills/shorts-qa/examples/make_demo.sh "$RUNNER_TEMP/shorts-qa-demo"

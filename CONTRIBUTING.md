@@ -17,6 +17,7 @@ be a workflow an agent can actually run and verify, not prompting advice.
 
    ```bash
    python3 scripts/validate_skills.py
+   python3 scripts/check_doc_links.py
    ```
 
 ## Rules

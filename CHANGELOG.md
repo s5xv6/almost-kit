@@ -1,28 +1,58 @@
 # Changelog
 
-## Unreleased - 2026-12-30 overhaul
+## v2.0.0 - 2026-12-30
+
+Major version: the Shorts QA CLI surface grew substantially (new
+profiles, batch, compare, and correction modes), so this is a major
+bump rather than a minor one.
 
 - Rebranded: repository renamed `agent-skills` to `almost-kit`
   (AlmostKit, from AlmostForge; Shorts QA remains the flagship).
   Old GitHub URLs redirect to the new name. Install with
   `npx skills add s5xv6/almost-kit`.
-
-- README rebuilt around the Shorts QA flagship: 60-second no-agent
-  quickstart, real demo capture (GIF/still/MP4 from synthetic fixtures),
-  proof table with reproduce commands, honest compatibility matrix,
-  catalog reorganized with non-core skills under Other workflows.
-- New banner and 1280x640 social preview (terminal QA-report style).
-- Three.js example preview captured in headless Chromium (orbit /
-  push-in / cutaway); multi-agent council flow diagram added.
-- Accuracy pass across all 16 skills: dependency wording corrected
-  (ffmpeg required for video checks), per-skill Requirements sections,
-  personal/project residue removed, helper-script error handling
-  hardened (missing file / bad input now exits non-zero with a clear
-  message instead of a traceback or a silent pass).
+- Shorts QA V2: structured diagnostics with named findings, built-in
+  profiles (vertical, horizontal, square) plus user profile files,
+  silence and black-frame detection, codec and sample-rate checks,
+  and corrupt or truncated input handling that fails loudly instead
+  of passing or crashing.
+- Shorts QA correction mode: `--fix --dry-run` prints the correction
+  plan without writing a file; `--fix --yes` applies it and
+  revalidates the corrected export.
+- Shorts QA batch mode (multiple files or `--batch-dir`, optional
+  recursion, Markdown report) and compare mode (`--compare`) for two
+  versions of a file.
+- Shorts QA test suite: 53 tests, with `SHORTS_QA_REQUIRE_FFMPEG=1`
+  so video tests fail loudly instead of skipping when ffmpeg is
+  missing.
+- Three.js Short Scene: three example scenes (gear assembly,
+  exploded diagram, cross-section) with preview captures, replacing
+  the single example.
+- Multi-Agent Council: seat templates, a council record JSON schema,
+  and a `council_record.py` validate/report tool (25 tests), plus a
+  real naming-debate record and its rendered report as the example.
+- README rebuilt around the Shorts QA flagship: no-agent quickstart,
+  real demo capture from synthetic fixtures, flagship sections, and
+  an honest supported-agents-and-systems summary. New `docs/` set:
+  architecture, compatibility, testing, limitations, examples, and
+  a case study with real numbers and reproduction steps.
+- New demo assets from real runs: `assets/shorts-qa-v2-demo.gif` and
+  `.mp4`, `assets/threejs-demo.gif` and `.mp4`,
+  `assets/council-demo.png`, new banner, and a 1280x640 social
+  preview. Stale unreferenced demo assets removed.
+- Structure and accuracy pass across the 13 playbook skills:
+  dependency wording corrected (ffmpeg required for video checks),
+  per-skill Requirements sections, personal/project residue removed,
+  helper-script error handling hardened (missing file / bad input
+  now exits non-zero with a clear message instead of a traceback or
+  a silent pass).
+- CI matrix configured for Linux, Windows, and macOS (validator, doc
+  links, council, storyboard, and Shorts QA suites with ffmpeg
+  installed per OS; the bash demo runs on Linux and macOS only).
+  Configured is not proven: treat an OS as tested once its job has
+  actually passed.
 - Launch gates documented in CONTRIBUTING (delay rather than ship a
   false PASS); focused Shorts QA issue template; generated
-  `demo-output/` gitignored; stale unreferenced `assets/demo.svg`
-  removed.
+  `demo-output/` gitignored.
 
 ## v1.1.0 - 2026-12-30
 

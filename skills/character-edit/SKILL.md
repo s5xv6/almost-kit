@@ -1,0 +1,38 @@
+---
+name: character-edit
+description: High-end personal TikTok character edits (Marvel, anime, cars, any subject) with velocity curves, beat-synced impacts, optical flow, masking. Song named by the user, personal use, not posting. NOT other channel pipelines.
+---
+
+# Character Edit
+
+Output 1080x1920, 60fps, 20-25s default, H.264 CRF15 + AAC, -11 to -14 LUFS, TP <=-1.
+Personal edits: actual song they name, never swap. Assets: yt-dlp (yt-dlp) official/trailers/scenepacks into project/assets/. Keep separate from other production pipelines.
+
+## Non-negotiables 
+1. Analyze music before timeline. Catalogue footage before selecting shots.
+2. Align ACTION PEAKS (helmet closes, impact lands) to transients, not just cuts. Sync <=1 frame primary.
+3. Clean rough cut must compel with effects OFF before compositing.
+4. Velocity authored per shot, never global preset. Protect payoff frames.
+5. Every effect needs visual/musical reason. Shake/RGB/flash only major impacts.
+6. Full-res compositing (Tony edit flaw: 612x1088 internal). No blind center crop, track subject, safe zones x<892.
+7. Reject warped faces/limbs, mask chatter, interpolation tears. Fallback nearest frame.
+8. Save timeline JSON + params, reproducible. Inspect decoded export frame by frame, contact sheet.
+9. Reserve signature moment for drop. Emotional arc: hook personality, anticipation, transformation, escalation, climax, final hero image + blackout/release.
+10. Report limitations honestly. Render success != done.
+11. Captions: verify the font file EXISTS on the render machine before rendering (AoT edit 2026-12-16 pointed drawtext at a missing DejaVuSans-Bold.ttf, fell back to thin tiny text). Bold font, >=64px at 1080 wide, checked on a decoded frame at phone size.
+12. Reject shots with baked-in subtitles/watermarks visible after crop (AoT: cropped "...must learn to master this" at ~9s, copyright mark in final frame), or crop them fully out.
+13. Final frame must be a hero image of the subject, verified on the decoded last second, not scenery/clouds (AoT ended on sunset clouds).
+
+## Workflow
+1. Brief: subject, song (named), vibe, length. Assets download, probe.
+2. Music map: scripts/analyze_music.py (spectral flux, low energy, autocorr tempo, transient refine) -> beats.json with drop, accents, sections.
+3. Shot catalogue: contact sheets per source, pick 8-14 shots, note action peak frame, motion direction, crop focus x.
+4. Timeline: segments on eighth-note grid from drop frame. beat(i)=drop_frame+i*(60/BPM/2*60).
+5. Velocity profiles (references/velocity.md): hold, decel, accel, fast-slow-fast, smoothstep. Map output u->source q, fractional frame.
+6. Optical flow DIS FAST half-res, bidirectional warp, reject diff<0.85 or >28, frac<.09 or >.91 nearest.
+7. Impacts: decaying shake (9px H,13px V,15f, rot .52deg, zoom 4.9%), directional blur 10/6/3/1, whip 21px, RGB offsets 3/2/1 major only, exposure [0.54,0.19,0.072,0.026,0].
+8. Transitions: match cuts, luminance diagonal wipe (references/masking.md), masked reveals. No generic presets.
+9. Grade: contrast LUT, cool shadows warm highlights, vignette, unsharp, protect highlights.
+10. QA: scripts/qa.py HARD-FAILS (exit 1) on resolution !=1080x1920, fps !=60, loudness outside -14..-11 LUFS, TP >-1, mid-edit near-black >0.5s (pix_th=0.04, so dark grades dont false-fail). Never claim specs QA didn't verify (Dr Strange v1 shipped 540x960 claimed as 1080, 2026-12-16). Plus beat-sync check. Deliver sandbox link only after QA PASS or with failures stated.
+
+Stack: ffmpeg, OpenCV, NumPy, SciPy (venv per project, requirements.txt). Optional later: SAM2 rotoscope, Depth Anything parallax, RIFE, RAFT, only when shot needs it, check licenses/RAM (RX570 8GB, 15GB RAM).

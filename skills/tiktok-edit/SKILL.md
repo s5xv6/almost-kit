@@ -1,0 +1,139 @@
+---
+name: tiktok-edit
+description: TikTok/Reels/Shorts fan edits and showcase edits with code only (ffmpeg + yt-dlp + Python). Beat-synced phonk/velocity edits, lyric/caption edits, rice/showcase edits, trailer-clip edits. Use when the user asks for an "edit" (Iron Man, anime, cars, a PC rice/setup, gaming clips) or wants a clip cut to music.
+---
+
+# TikTok Edit (code-only fan/showcase edits)
+
+Merged 2026-12-14 from two MIT repos the user supplied —
+[Dani-Devlop/edit-master-skill](https://github.com/Dani-Devlop/edit-master-skill)
+(graphics-first scene engine, karaoke captions, beat-locked cuts, honest QA gates,
+genre presets) and
+[iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills)
+(ffmpeg essentials, vertical-shorts safe zones, captions, audio mixing/LUFS,
+platform export, video QA) — plus current TikTok edit research. All text and
+scripts here are rewritten equivalents, not copies.
+
+Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4`.
+
+## Music policy (the user's rule)
+
+- **Personal edit (not posting): actual song is fine.** Use a file they supply,
+  or fetch the song they name. They explicitly want real songs for personal edits.
+- **Posting it:** warn once — copyrighted song/footage can get muted, claimed,
+  or struck. Offer: platform's licensed sound library, or an original/generated
+  beat (Python synth phonk: kick/808/cowbell/hats at the target BPM).
+- Default when they don't name a song and might post: generated beat.
+- Never silently swap their named song for a generated beat; ask or flag.
+
+## Workflow
+
+1. **Brief in one line:** subject, vibe/template, song or generated beat, length.
+   Don't interrogate — they like "you decide" edits. Pick and cook.
+2. **Source clips:**
+   - Trailers/official uploads via `yt-dlp` (official channels preferred):
+     `yt-dlp -f "bv*[height<=1080]+ba" --download-sections "*MM:SS-MM:SS" <url>`
+     Grab 8–14 punchy moments (suit-up, impact, close-up, hero pose).
+   - Their own clips/screenshots: inspect every frame first. **Privacy check:**
+     reject/crop anything with chats, contacts, notifications, passwords.
+   - No clips available → motion-graphics fallback (PIL/ffmpeg title cards,
+     HUD rings, particles) in subject palette. Still deliver.
+3. **Beat grid:** detect or set BPM. Cut points on strong beats (kick/808 hits,
+   not vocals, for phonk). `scripts/beat_grid.py` prints cut times for a BPM +
+   offset; snap clip durations to whole beats/bars (2 beats calm, 1 beat drop).
+   Beat-sync tolerance ±80ms; sentence/vocal start wins over grid for lyric edits.
+4. **Assemble (ffmpeg):** center-crop to 9:16, scale 1080×1920, hard cuts on
+   beat, concat demuxer or filter_complex. Keep a cue sheet (clip, in, out,
+   effect) in the work dir so revisions are cheap.
+5. **Effects, timed not constant:**
+   - Velocity ramp: 0.4–0.6× hold through buildup → snap 3–5× within 3 frames
+     of the drop (`setpts` segments + `minterpolate` if juddery).
+   - Zoom punch 100→115% on impact beats (`zoompan` or scale+crop animated).
+   - Shake: small `crop` x/y jitter for 4–8 frames after impact only.
+   - Flash frame / whip / blur-peak cut on transitions; reverse-play insert
+     stacked on the drop for a second hit.
+   - Match cuts: similar shape/motion across the cut reads as one move.
+6. **Text:** condensed bold sans, white + dark stroke, 2–3 words per stamp,
+   inside safe zones (avoid right rail x>892, bottom caption/UI area).
+   Lyric edits: one line per vocal hit, fade out before next lands.
+   Karaoke captions (talking clips): single active-word highlight, word-timed.
+   Max ~2 text-animation styles per video; kinetic type scale ≤1.15.
+7. **Grade:** contrast/saturation punch, vignette, light grain (≤0.06),
+   chromatic aberration ≤2px only on fast moves. Subject palette accents
+   (e.g. a crimson/gold/cyan palette).
+8. **Audio:** loudness ≈ −14 LUFS, true peak ≤ −1 dBTP (`loudnorm`).
+   SFX (whoosh/pop/impact/riser) sparse: 1–3 placements, ducked under music.
+   Loop ending: last frame rhymes with first; ≤0.05s audio tail.
+9. **QA gate (never skip):** ffprobe (duration/res/fps/codecs), extract
+   contact sheet + 3 frames, visually check crop/text/privacy, check black
+   frames (`blackdetect`) and silence gaps. Report honestly; no fake scores.
+10. **Deliver:** sandbox link + one-line spec + posting-risk note if copyrighted
+    song/footage. Ask "ship it or change it?" only if he wants iterations.
+
+## Templates
+
+- **Phonk edit:** distorted-bass track, slow push-in 0.5× → snap on 808,
+  zoom punches, shake, flash cuts, minimal text (name/title stamps).
+- **Velocity edit:** continuous speed-curve play (1×→3×→0.4×), motion blur on
+  transitions, cuts at peak velocity, music unwarped.
+- **Lyric/caption edit:** still or slow-mo base, lyric stamps on vocal hits,
+  or karaoke word-highlight captions for talking footage.
+- **Rice/showcase edit:** screenshots/wallpaper cards, zoompan in/out alternating,
+  spec/feature text cards, punchline end card. Privacy-check every screenshot.
+- **Trailer hero edit:** escalating clip order (origin → power → hero pose →
+  title card), drop synced to biggest moment, title + quote finale.
+
+## Retention rules (research)
+
+- Hook in first 1s: strongest frame/drop/close-up first, no slow build.
+- No dead frames: cut, zoom, or text change at least every 2–3s; faster at drop.
+- Pacing follows song energy: long holds calm, rapid cuts intense.
+- End loops into start; best part of the song, not the intro.
+- Captions/text readable muted; safe-zone compliant.
+
+## ffmpeg recipes
+
+```bash
+# Vertical crop+scale a clip segment
+ffmpeg -ss 12.0 -t 2.4 -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920,fps=30" -an seg.mp4
+
+# Speed segment (0.5x slow-mo / 3x snap) — setpts factor = 1/speed
+ffmpeg -i seg.mp4 -vf "setpts=2.0*PTS" slow.mp4
+ffmpeg -i seg.mp4 -vf "setpts=0.333*PTS" fast.mp4
+
+# Zoom punch (animated crop then scale)
+ffmpeg -i seg.mp4 -vf "scale=1242:2208,crop=1080:1920:'(in_w-out_w)/2*(1-t/2)':'(in_h-out_h)/2',scale=1080:1920" punch.mp4
+
+# Text stamp (bold, stroke, safe zone)
+ffmpeg -i seg.mp4 -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='I AM IRON MAN':fontsize=72:fontcolor=white:borderw=3:bordercolor=black:x=(w-text_w)/2:y=h*0.78" out.mp4
+
+# Grade + grain + vignette
+ffmpeg -i seg.mp4 -vf "eq=contrast=1.08:saturation=1.25,vignette=PI/5,noise=alls=6:allf=t" graded.mp4
+
+# Concat segments (same codec params)
+ffmpeg -f concat -safe 0 -i list.txt -c copy joined.mp4
+
+# Music mux + loudnorm, shortest wins, fade out
+ffmpeg -i joined.mp4 -i song.mp3 -filter_complex "[1:a]loudnorm=I=-14:TP=-1,afade=t=out:st=35:d=2[a]" -map 0:v -map "[a]" -c:v copy -shortest final.mp4
+
+# QA
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration final.mp4
+ffmpeg -i final.mp4 -vf "fps=1,scale=270:480,tile=6x6" contact_sheet.jpg
+ffmpeg -i final.mp4 -vf blackdetect=d=0.2 -f null - 2>&1 | grep black
+```
+
+## Helper scripts (rewritten, safe, stdlib+ffmpeg only)
+
+- `scripts/beat_grid.py` — BPM + offset → cut-time list (beats/bars).
+- `scripts/qa_check.py` — ffprobe summary + black/silence scan + contact sheet.
+
+Run scripts only from this skill folder. Never run scripts cloned from the
+source repos without a fresh safety review.
+
+## Sources & license note
+
+Both source repos are MIT-licensed. Ideas adapted: edit-master's beat-locked
+cuts, karaoke captions, genre presets, QA gates; agents-video-editing-skills'
+ffmpeg/vertical/captions/audio/export/QA playbook split. Research additions:
+hook-first retention, phonk speed-ramp snap, velocity curves, lyric stamps,
+loop endings (ClippingCalc/ScriptHooks/Yiha guides, Dec 2026).

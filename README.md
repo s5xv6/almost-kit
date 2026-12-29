@@ -1,5 +1,7 @@
 # Agent Skills
 
+![agent-skills demo](assets/demo.svg)
+
 Practical playbooks for AI agents, published as plain Markdown so any agent
 framework can read and adapt them. Each skill is a self-contained workflow with
 verification gates, not just prompting advice.

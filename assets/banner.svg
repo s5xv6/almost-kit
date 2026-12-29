@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AlmostKit by AlmostForge - Shorts QA PASS/FAIL preflight gate for vertical video">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AlmostKit by AlmostForge - 16 agent skills for creative production, engineering, automation, and agent orchestration">
   <defs>
     <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
       <path d="M64 0H0V64" fill="none" stroke="#0d1a1e" stroke-width="1"/>
@@ -12,38 +12,40 @@
   <rect width="1280" height="400" fill="url(#grid)"/>
   <rect x="0" y="0" width="10" height="400" fill="#2dd4bf"/>
 
-  <!-- left: identity + hero -->
-  <text x="64" y="104" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#e6f4f1">AlmostKit</text>
-  <text x="66" y="140" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fb923c">by AlmostForge</text>
-  <text x="66" y="176" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#2dd4bf">Catch broken vertical video exports</text>
-  <text x="66" y="212" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#2dd4bf">before publishing.</text>
-  <text x="66" y="240" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#c7ddd8">Shorts QA measures the decoded file: dims, fps,</text>
-  <text x="66" y="270" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#c7ddd8">loudness (LUFS), true peak, captions. PASS/FAIL.</text>
-  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">
-    <rect x="66" y="302" width="268" height="40" rx="20" fill="#2dd4bf"/>
-    <text x="92" y="328" fill="#042f2e">Local - no API key</text>
-    <rect x="350" y="302" width="196" height="40" rx="20" fill="#102125" stroke="#264046"/>
-    <text x="378" y="328" fill="#8fb3ad">Python 3 + ffmpeg</text>
-    <rect x="562" y="302" width="76" height="40" rx="20" fill="#fb923c"/>
-    <text x="584" y="328" fill="#431407">MIT</text>
+  <!-- left: general toolkit identity -->
+  <text x="64" y="100" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#e6f4f1">AlmostKit</text>
+  <text x="66" y="136" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fb923c">by AlmostForge</text>
+  <text x="66" y="178" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#2dd4bf">16 agent skills for creative production,</text>
+  <text x="66" y="214" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#2dd4bf">engineering, automation, orchestration.</text>
+  <text x="66" y="248" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#c7ddd8">Checks, gates, and playbooks from real agent</text>
+  <text x="66" y="276" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#c7ddd8">workflows, refined since June 2025.</text>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">
+    <rect x="66" y="302" width="150" height="40" rx="20" fill="#2dd4bf"/>
+    <text x="90" y="328" fill="#042f2e">Shorts QA</text>
+    <rect x="230" y="302" width="168" height="40" rx="20" fill="#102125" stroke="#264046"/>
+    <text x="252" y="328" fill="#8fb3ad">Three.js scenes</text>
+    <rect x="412" y="302" width="196" height="40" rx="20" fill="#102125" stroke="#264046"/>
+    <text x="434" y="328" fill="#8fb3ad">Multi-agent council</text>
+    <rect x="622" y="302" width="76" height="40" rx="20" fill="#fb923c"/>
+    <text x="644" y="328" fill="#431407">MIT</text>
   </g>
 
-  <!-- right: terminal QA report (real demo findings) -->
+  <!-- right: toolkit map -->
   <g>
-    <rect x="692" y="48" width="524" height="304" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
-    <line x1="694" y1="94" x2="1214" y2="94" stroke="#264046" stroke-width="2"/>
-    <circle cx="720" cy="71" r="8" fill="#f87171"/>
-    <circle cx="750" cy="71" r="8" fill="#fbbf24"/>
-    <circle cx="780" cy="71" r="8" fill="#4ade80"/>
-    <text x="806" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" fill="#8fb3ad">shorts_qa.py - synthetic demo</text>
+    <rect x="732" y="48" width="484" height="304" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
+    <line x1="734" y1="94" x2="1214" y2="94" stroke="#264046" stroke-width="2"/>
+    <circle cx="760" cy="71" r="8" fill="#f87171"/>
+    <circle cx="790" cy="71" r="8" fill="#fbbf24"/>
+    <circle cx="820" cy="71" r="8" fill="#4ade80"/>
+    <text x="846" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" fill="#8fb3ad">npx skills add s5xv6/almost-kit</text>
     <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19">
-      <text x="720" y="130" fill="#2dd4bf" font-weight="700">$ shorts_qa.py broken.mp4</text>
-      <text x="720" y="162" fill="#fca5a5">FAIL width 720 != expected 1080</text>
-      <text x="720" y="192" fill="#fca5a5">FAIL loudness -48.8 LUFS, target -14</text>
-      <text x="720" y="222" fill="#f87171" font-weight="700">FAIL - 3 error(s)   exit 1</text>
-      <text x="720" y="264" fill="#2dd4bf" font-weight="700">$ shorts_qa.py good.mp4 --strict</text>
-      <text x="720" y="296" fill="#e6f4f1">PASS dimensions 1080x1920</text>
-      <text x="720" y="326" fill="#4ade80" font-weight="700">PASS - 0 error(s)   exit 0</text>
+      <text x="760" y="132" fill="#2dd4bf" font-weight="700">creative   shorts-qa, threejs,</text>
+      <text x="760" y="162" fill="#e6f4f1">           storyboard, edits, voice</text>
+      <text x="760" y="202" fill="#2dd4bf" font-weight="700">agents     council, coding prompts,</text>
+      <text x="760" y="232" fill="#e6f4f1">           research, automation</text>
+      <text x="760" y="272" fill="#2dd4bf" font-weight="700">systems    discord, linux desktop,</text>
+      <text x="760" y="302" fill="#e6f4f1">           credentials, launches</text>
+      <text x="760" y="338" fill="#4ade80" font-weight="700">16 skills installed. PASS.</text>
     </g>
   </g>
   <rect x="64" y="366" width="1152" height="4" rx="2" fill="url(#accent)"/>

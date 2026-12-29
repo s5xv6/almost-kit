@@ -1,13 +1,13 @@
-![AlmostKit - Shorts QA PASS/FAIL preflight gate for vertical video](assets/banner.svg)
+![AlmostKit by AlmostForge - 16 agent skills for creative production, engineering, automation, and agent orchestration](assets/banner.svg)
 
 [![Validate skills](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
 
-AlmostKit is a set of 16 agent skills from AlmostForge, led by Shorts QA, a local PASS/FAIL checker that catches broken vertical video exports before you publish them.
+AlmostKit is a general-purpose collection of 16 agent skills from AlmostForge, spanning creative production, engineering, automation, and agent orchestration. Shorts QA, a local PASS/FAIL checker that catches broken vertical video exports before you publish them, is the initial flagship, not the whole identity.
 
 18 months of building and refining AI agent workflows. Finally open-sourcing the tools I've developed along the way.
 
-These workflows come from real projects in use since June 2025: AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it.
+The workflows themselves date to June 2025 and have been refined across real projects since then. AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling, are more recent projects built on them, not 18-month-old channels. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it.
 
 ## Shorts QA demo
 
@@ -39,13 +39,17 @@ npx skills add s5xv6/almost-kit --skill shorts-qa  # just the flagship
 
 Or clone the repo and copy any skill folder into your agent's skills directory. Skills are plain Markdown with optional helper scripts. Review a skill before running any script it ships, and keep credentials in environment variables or a secret store, never inside a skill file.
 
-## The three flagships
+## Flagship: Shorts QA
 
-**[Shorts QA](skills/shorts-qa/SKILL.md)** measures the file you actually exported: dimensions, fps, duration, audio/video drift, decoded loudness (LUFS) and true peak. It also checks a pre-render spec and SRT/VTT caption reading speed. The answer is PASS or FAIL, with exit code 0 or 1 and optional JSON, so a person or a pipeline can gate an upload on it. This release adds named profiles for repeat setups, correction guidance for failed checks, batch runs over several exports, and a compare mode for two versions of a file. It works on output from any editor or agent pipeline.
+**[Shorts QA](skills/shorts-qa/SKILL.md)** measures the file you actually exported: dimensions, fps, duration, audio/video drift, decoded loudness (LUFS) and true peak. It also checks a pre-render spec and SRT/VTT caption reading speed. The answer is PASS or FAIL, with exit code 0 or 1 and optional JSON, so a person or a pipeline can gate an upload on it. This release adds named profiles for repeat setups, correction mode with dry-run plans, batch runs over several exports, and a compare mode for two versions of a file. It works on output from any editor or agent pipeline. Detailed checker documentation: [docs/shorts-qa.md](docs/shorts-qa.md).
+
+## Flagship: Three.js Short Scene
 
 **[Three.js Short Scene](skills/threejs-short-scene/SKILL.md)** builds a deterministic 9:16 Three.js scene in one HTML file, with camera presets, 3-point lighting, and a `seek(t)` function so any frame can be captured exactly. This release ships three example scenes to start from instead of one.
 
-**[Multi-Agent Council](skills/multi-agent-council/SKILL.md)** sets up free or low-cost assistants that wake, argue in one group, and research together, with a dissent seat, a quorum rule, and a synthesis that gives honest odds. This release adds a council utility to support seat checks and run records.
+## Flagship: Multi-Agent Council
+
+**[Multi-Agent Council](skills/multi-agent-council/SKILL.md)** sets up free or low-cost assistants that wake, argue in one group, and research together, with a dissent seat, a quorum rule, and a synthesis that gives honest odds. This release adds seat templates, a council record schema, and a validate/report utility, with a real naming debate as the worked example.
 
 <img src="assets/threejs-demo.gif" width="49%" alt="Three.js Short Scene demo - gear assembly, exploded diagram, and cross-section example scenes">
 <img src="assets/council-demo.png" width="49%" alt="Multi-Agent Council demo - real naming debate record with disagreement, evidence, and decision">
@@ -107,6 +111,7 @@ Full detail: [compatibility](docs/compatibility.md).
 
 ## Docs, contributing, license
 
+- [Shorts QA in detail](docs/shorts-qa.md) - checks, profiles, correction, batch, compare, data-preservation rules
 - [Architecture](docs/architecture.md) - how the repo and skills are put together
 - [Compatibility](docs/compatibility.md) - agents, systems, and tool versions, honestly
 - [Testing](docs/testing.md) - what is tested, and the commands to reproduce it

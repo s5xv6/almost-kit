@@ -30,6 +30,14 @@ bump rather than a minor one.
 - Multi-Agent Council: seat templates, a council record JSON schema,
   and a `council_record.py` validate/report tool (25 tests), plus a
   real naming-debate record and its rendered report as the example.
+- Identity rebalanced: AlmostKit is a general-purpose 16-skill
+  collection (creative production, engineering, automation, agent
+  orchestration) with Shorts QA as initial marketing flagship, not
+  the whole identity. Banner redesigned for the full toolkit, each
+  flagship gets its own README section, detailed Shorts QA docs move
+  to `docs/shorts-qa.md`, and the history line is corrected: agent
+  workflows date to June 2025, AlmostWorks and AlmostCanon are more
+  recent projects built on them.
 - README rebuilt around the Shorts QA flagship: no-agent quickstart,
   real demo capture from synthetic fixtures, flagship sections, and
   an honest supported-agents-and-systems summary. New `docs/` set:

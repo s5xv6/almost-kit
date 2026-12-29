@@ -1722,6 +1722,17 @@ def _even(value):
     return value if value % 2 == 0 else value - 1
 
 
+def _same_path(a, b):
+    """True if two paths name the same file, hard links included."""
+    pa, pb = Path(a), Path(b)
+    if pa.resolve() == pb.resolve():
+        return True
+    try:
+        return pa.exists() and pb.exists() and os.path.samefile(pa, pb)
+    except OSError:
+        return False
+
+
 def _fix_output_path(path, opts):
     p = Path(path)
     if getattr(opts, "fix_output", None):
@@ -1766,7 +1777,7 @@ def plan_fix(path, opts, rep):
             not suffix or "/" in suffix or "\\" in suffix):
         plan["refusal"] = (f"invalid --fix-suffix {suffix!r}: use a plain "
                            "suffix like _fixed with no path separators")
-    elif output.resolve() == p.resolve():
+    elif _same_path(output, p):
         plan["refusal"] = ("refusing to overwrite the original file: "
                            f"--fix-output {output} is the input file")
     elif output.exists() and not getattr(opts, "overwrite_fixed", False):
@@ -1987,7 +1998,22 @@ def execute_fix(path, opts, rep, plan):
     if getattr(opts, "captions", None):
         check_captions(opts.captions, opts, revalidation)
     plan["revalidation"] = revalidation.payload(strict=opts.strict)
-    os.replace(tmp_output, output)
+    if revalidation.passed(strict=opts.strict):
+        os.replace(tmp_output, output)
+        plan["published"] = True
+    else:
+        # Revalidation failed: any prior output stays exactly as it
+        # was. Keep the rejected correction under a separate name for
+        # inspection instead of replacing the prior output with it.
+        rejected = output.with_name(output.stem + ".rejected.mp4")
+        counter = 1
+        while rejected.exists():
+            counter += 1
+            rejected = output.with_name(
+                f"{output.stem}.rejected{counter}.mp4")
+        os.replace(tmp_output, rejected)
+        plan["published"] = False
+        plan["rejected_output"] = str(rejected)
     plan["unresolved"] = [
         {"code": f.code, "message": f.message}
         for f in revalidation.findings
@@ -2652,18 +2678,49 @@ def main(argv=None):
               "--captions", file=sys.stderr)
         return 1
 
+    # Collision preflight: every planned output (correction outputs and
+    # the markdown report) against every input path and every other
+    # planned output, hard links included. Nothing runs if any collide.
+    input_paths = [Path(v) for v in videos]
+    for extra in (opts.spec, opts.captions, opts.compare,
+                  getattr(opts, "profile_file", None)):
+        if extra:
+            input_paths.append(Path(extra))
+    planned_outputs = []
+    if getattr(opts, "fix", False):
+        planned_outputs += [_fix_output_path(v, opts) for v in videos]
+    if getattr(opts, "markdown_report", None):
+        planned_outputs.append(Path(opts.markdown_report))
+    collisions = []
+    for out in planned_outputs:
+        for inp in input_paths:
+            if _same_path(out, inp):
+                collisions.append(f"planned output {out} is input {inp}")
+    for i, out in enumerate(planned_outputs):
+        for other in planned_outputs[i + 1:]:
+            if _same_path(out, other):
+                collisions.append(
+                    f"planned outputs collide: {out} and {other}")
+    if collisions:
+        for message in collisions:
+            print(f"error: refusing: {message}", file=sys.stderr)
+        if opts.json:
+            print(json.dumps({
+                "ok": False,
+                "errors": collisions,
+                "findings": [{"category": "fix", "level": "error",
+                              "code": "FIX_REFUSED", "message": m}
+                             for m in collisions],
+                "fix": {"executed": False,
+                        "refusal": "; ".join(collisions)},
+            }, indent=2))
+        return 1
+
     payload, passed = evaluate(opts)
     if getattr(opts, "markdown_report", None):
         report_path = Path(opts.markdown_report)
-        input_paths = [Path(v) for v in videos]
-        for extra in (opts.spec, opts.captions, opts.compare,
-                      getattr(opts, "profile_file", None),
-                      getattr(opts, "fix_output", None)):
-            if extra:
-                input_paths.append(Path(extra))
         refusal = None
-        if any(report_path.resolve() == ip.resolve()
-               for ip in input_paths):
+        if any(_same_path(report_path, ip) for ip in input_paths):
             refusal = (f"refusing to write markdown report over input "
                        f"file {report_path}")
         elif report_path.exists() and not getattr(
@@ -2680,8 +2737,12 @@ def main(argv=None):
             try:
                 if report_path.parent != Path(""):
                     report_path.parent.mkdir(parents=True, exist_ok=True)
-                report_path.write_text(render_markdown(payload),
-                                       encoding="utf-8")
+                # Exclusive create by default: never truncate a file
+                # that appeared (or was hard-linked) after the checks.
+                mode = "w" if getattr(
+                    opts, "overwrite_markdown_report", False) else "x"
+                with open(report_path, mode, encoding="utf-8") as fh:
+                    fh.write(render_markdown(payload))
                 payload["markdown_report"] = str(report_path)
             except OSError as exc:
                 payload["markdown_report_error"] = str(exc)

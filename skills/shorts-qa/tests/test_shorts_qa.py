@@ -863,5 +863,87 @@ class DataPreservationTests(unittest.TestCase):
                              plan["unresolved"][0]["code"])
 
 
+
+    @unittest.skipUnless(shutil.which("bash"), "bash not on PATH")
+    def test_make_demo_refuses_artifact_named_sentinel(self):
+        # Filenames are not ownership: a precious file that happens to
+        # be named good.mp4 must survive and the demo must refuse.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "demo"
+            out.mkdir()
+            sentinel = out / "good.mp4"
+            sentinel.write_text("precious, not a demo artifact")
+            result = subprocess.run(
+                ["bash", str(SKILL / "examples" / "make_demo.sh"),
+                 str(out)], capture_output=True, text=True, timeout=60)
+            self.assertNotEqual(0, result.returncode)
+            self.assertEqual("precious, not a demo artifact",
+                             sentinel.read_text())
+
+    @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe not on PATH")
+    def test_rejected_correction_preserves_prior_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "broken.mp4"
+            make_video(video, volume_db=-30)
+            output = Path(tmp) / "broken_fixed.mp4"
+            output.write_text("prior corrected output")
+            o = opts(fix=True, yes=True, overwrite_fixed=True,
+                     fix_output=str(output), width=180, height=320,
+                     fps=15)
+            rep = qa.Report()
+            qa.check_video(video, o, rep)
+            plan = qa.plan_fix(video, o, rep)
+            # Correction that produces a still-failing file (plain copy
+            # of the quiet input): revalidation must reject it.
+            plan["command"] = ["ffmpeg", "-hide_banner", "-loglevel",
+                               "error", "-y", "-i", str(video),
+                               "-c", "copy", str(output)]
+            qa.execute_fix(video, o, rep, plan)
+            self.assertEqual("prior corrected output",
+                             output.read_text())
+            self.assertFalse(plan["published"])
+            self.assertTrue(Path(plan["rejected_output"]).exists())
+
+    @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe not on PATH")
+    def test_hardlink_aliases_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "clip.mp4"
+            make_video(video)
+            before = video.read_bytes()
+            args = ["--width", "180", "--height", "320", "--fps", "15"]
+            report = Path(tmp) / "report.md"
+            os.link(video, report)
+            result = run_cli(str(video), *args, "--markdown-report",
+                             str(report), "--overwrite-markdown-report",
+                             "--json")
+            self.assertEqual(1, result.returncode)
+            self.assertEqual(before, video.read_bytes())
+            fixed = Path(tmp) / "clip_fixed.mp4"
+            os.link(video, fixed)
+            result = run_cli(str(video), *args, "--fix", "--yes",
+                             "--overwrite-fixed", "--fix-output",
+                             str(fixed), "--json")
+            self.assertEqual(1, result.returncode)
+            self.assertEqual(before, video.read_bytes())
+
+    @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe not on PATH")
+    def test_batch_planned_output_collision_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dirs = []
+            for name in ("a", "b"):
+                d = Path(tmp) / name
+                d.mkdir()
+                make_video(d / "clip.mp4", volume_db=-30)
+                dirs.append(d)
+            fix_dir = Path(tmp) / "fixed"
+            result = run_cli(str(dirs[0] / "clip.mp4"),
+                             str(dirs[1] / "clip.mp4"),
+                             "--width", "180", "--height", "320",
+                             "--fps", "15", "--fix", "--dry-run",
+                             "--fix-dir", str(fix_dir), "--json")
+            self.assertEqual(1, result.returncode)
+            self.assertFalse(fix_dir.exists())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

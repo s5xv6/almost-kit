@@ -3,9 +3,11 @@
 # the QA gate on both and assert the SPECIFIC findings. No assets needed:
 # ffmpeg lavfi color + sine tone.
 #
-# Usage:  bash make_demo.sh [output-dir]     (default: ./demo-output in cwd)
-# Safety: an existing output dir is only reused if it contains nothing
-# but this demo's own artifacts; anything else is refused, never deleted.
+# Usage:  bash make_demo.sh [output-dir]
+# Default: a fresh unique ./demo-output.XXXXXX directory every run.
+# Safety: this script deletes nothing. A supplied output dir must not
+# exist yet or must be completely empty; any nonempty directory is
+# refused, whatever the filenames inside it.
 # Exit 0 means: good.mp4 passed (exit 0, ok:true) and broken.mp4 failed
 # (exit 1) with the expected dimension + loudness errors in its JSON report.
 # Any generation failure aborts immediately (set -e); a crash is never
@@ -13,27 +15,24 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-OUT="${1:-$PWD/demo-output}"
 QA="$HERE/../tools/shorts_qa.py"
 
 command -v ffmpeg >/dev/null || { echo "ffmpeg not found on PATH" >&2; exit 1; }
 command -v ffprobe >/dev/null || { echo "ffprobe not found on PATH" >&2; exit 1; }
 command -v python3 >/dev/null || { echo "python3 not found on PATH" >&2; exit 1; }
 
-if [ -e "$OUT" ] && [ ! -d "$OUT" ]; then
-  echo "refusing: $OUT exists and is not a directory" >&2; exit 1
+if [ $# -ge 1 ]; then
+  OUT="$1"
+  if [ -e "$OUT" ] && [ ! -d "$OUT" ]; then
+    echo "refusing: $OUT exists and is not a directory" >&2; exit 1
+  fi
+  if [ -d "$OUT" ] && [ -n "$(ls -A "$OUT")" ]; then
+    echo "refusing: $OUT is not empty; this demo deletes nothing, choose a new or empty directory" >&2; exit 1
+  fi
+  mkdir -p "$OUT"
+else
+  OUT="$(mktemp -d "$PWD/demo-output.XXXXXX")"
 fi
-if [ -d "$OUT" ]; then
-  for entry in "$OUT"/* "$OUT"/.[!.]*; do
-    [ -e "$entry" ] || continue
-    case "$(basename "$entry")" in
-      good.mp4|broken.mp4|good.json|broken.json|tone.wav) ;;
-      *) echo "refusing: $OUT contains $(basename "$entry"), which is not a demo artifact; choose an empty or new output directory" >&2; exit 1 ;;
-    esac
-  done
-  rm -f "$OUT/good.mp4" "$OUT/broken.mp4" "$OUT/good.json" "$OUT/broken.json" "$OUT/tone.wav"
-fi
-mkdir -p "$OUT"
 
 echo "== Generating synthetic videos in $OUT =="
 
@@ -64,7 +63,6 @@ ffmpeg -hide_banner -loglevel error -y \
   -filter_complex "[1:a]volume=-30dB,pan=stereo|c0=c0|c1=c0[a]" \
   -map 0:v -map "[a]" -c:v libx264 -preset ultrafast -pix_fmt yuv420p \
   -c:a aac -b:a 128k "$OUT/broken.mp4"
-rm -f "$OUT/tone.wav"
 
 test -s "$OUT/good.mp4"
 test -s "$OUT/broken.mp4"

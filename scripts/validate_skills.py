@@ -70,6 +70,13 @@ def main() -> int:
                 )
             if not desc or len(desc.group(1).strip()) < 20:
                 errors.append(f"{skill.name}: frontmatter description missing/too short")
+            elif ": " in desc.group(1) and not desc.group(1).strip().startswith(("'", '"')):
+                # An unquoted ": " inside a plain YAML scalar is a parse
+                # error; skills CLIs silently skip such skills (this hid
+                # social-first-comment-automation from `npx skills add`).
+                errors.append(
+                    f"{skill.name}: description contains unquoted ': ' "
+                    "(invalid YAML; quote it or reword)")
 
         if "examples/example.md" not in text:
             errors.append(f"{skill.name}: SKILL.md does not link examples/example.md")

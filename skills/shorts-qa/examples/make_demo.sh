@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
 # Generate a synthetic PASSING short and a deliberately BROKEN one, then run
-# the QA gate on both. No assets needed: ffmpeg lavfi color + sine tone.
+# the QA gate on both and assert the SPECIFIC findings. No assets needed:
+# ffmpeg lavfi color + sine tone.
 #
 # Usage:  bash make_demo.sh [output-dir]     (default: ./demo-output in cwd)
-# Exit 0 means: good.mp4 passed QA and broken.mp4 failed QA, as expected.
-set -u
+# The output dir is wiped first, so a stale file can never fake a result.
+# Exit 0 means: good.mp4 passed (exit 0, ok:true) and broken.mp4 failed
+# (exit 1) with the expected dimension + loudness errors in its JSON report.
+# Any generation failure aborts immediately (set -e); a crash is never
+# mistaken for an expected QA rejection.
+set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:-$PWD/demo-output}"
 QA="$HERE/../tools/shorts_qa.py"
-mkdir -p "$OUT"
 
 command -v ffmpeg >/dev/null || { echo "ffmpeg not found on PATH" >&2; exit 1; }
 command -v ffprobe >/dev/null || { echo "ffprobe not found on PATH" >&2; exit 1; }
+command -v python3 >/dev/null || { echo "python3 not found on PATH" >&2; exit 1; }
+
+rm -rf "$OUT"
+mkdir -p "$OUT"
 
 echo "== Generating synthetic videos in $OUT =="
 
@@ -45,22 +53,57 @@ ffmpeg -hide_banner -loglevel error -y \
   -c:a aac -b:a 128k "$OUT/broken.mp4"
 rm -f "$OUT/tone.wav"
 
+test -s "$OUT/good.mp4"
+test -s "$OUT/broken.mp4"
+
 echo
 echo "== QA: good.mp4 + sample spec + sample captions (expect PASS) =="
 python3 "$QA" "$OUT/good.mp4" \
   --spec "$HERE/sample-spec.json" --captions "$HERE/sample.srt" --strict
-GOOD_EXIT=$?
-
+GOOD_EXIT=0
+set +e
+python3 "$QA" "$OUT/good.mp4" --spec "$HERE/sample-spec.json" \
+  --captions "$HERE/sample.srt" --strict --json > "$OUT/good.json"
+GOOD_JSON_EXIT=$?
 echo
 echo "== QA: broken.mp4 (expect FAIL: dimensions + loudness) =="
 python3 "$QA" "$OUT/broken.mp4"
 BROKEN_EXIT=$?
+python3 "$QA" "$OUT/broken.mp4" --json > "$OUT/broken.json"
+BROKEN_JSON_EXIT=$?
+set -e
 
 echo
-if [ "$GOOD_EXIT" -eq 0 ] && [ "$BROKEN_EXIT" -eq 1 ]; then
-  echo "DEMO OK — good.mp4 passed (exit 0), broken.mp4 failed (exit 1)."
-  echo "Try it on your own file:  python3 $QA your-short.mp4"
-  exit 0
-fi
-echo "DEMO UNEXPECTED — good exit=$GOOD_EXIT (want 0), broken exit=$BROKEN_EXIT (want 1)." >&2
-exit 1
+python3 - "$OUT/good.json" "$OUT/broken.json" \
+  "$GOOD_EXIT" "$GOOD_JSON_EXIT" "$BROKEN_EXIT" "$BROKEN_JSON_EXIT" <<'PY'
+import json, sys
+good = json.load(open(sys.argv[1]))      # valid JSON or this raises
+broken = json.load(open(sys.argv[2]))
+ge, gje, be, bje = map(int, sys.argv[3:7])
+problems = []
+if ge != 0 or gje != 0:
+    problems.append(f"good.mp4 exit codes {ge}/{gje}, want 0/0")
+if good.get("ok") is not True or good.get("errors"):
+    problems.append(f"good.mp4 JSON ok={good.get('ok')} errors={good.get('errors')}")
+if good.get("info", {}).get("width") != 1080 or good.get("info", {}).get("height") != 1920:
+    problems.append(f"good.mp4 dims {good.get('info', {}).get('width')}x{good.get('info', {}).get('height')}, want 1080x1920")
+if be != 1 or bje != 1:
+    problems.append(f"broken.mp4 exit codes {be}/{bje}, want 1/1")
+if broken.get("ok") is not False:
+    problems.append("broken.mp4 JSON ok is not false")
+errs = " | ".join(broken.get("errors", []))
+for needle in ("width 720 != expected 1080", "height 1280 != expected 1920", "loudness"):
+    if needle not in errs:
+        problems.append(f"broken.mp4 missing expected finding {needle!r}; errors: {errs}")
+lufs = broken.get("info", {}).get("lufs_i")
+if lufs is None or lufs > -30:
+    problems.append(f"broken.mp4 lufs_i={lufs}, want a measured value below -30")
+if problems:
+    print("DEMO UNEXPECTED:")
+    for p in problems:
+        print(" -", p)
+    sys.exit(1)
+print(f"DEMO OK — good.mp4 PASS (1080x1920, {good['info'].get('lufs_i')} LUFS, exit 0); "
+      f"broken.mp4 FAIL as expected (720x1280, {lufs} LUFS, exit 1, specific findings asserted).")
+PY
+echo "Try it on your own file:  python3 $QA your-short.mp4"

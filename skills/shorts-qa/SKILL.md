@@ -19,13 +19,13 @@ and text parked under platform UI.
 With the Agent Skills CLI:
 
 ```bash
-npx skills add s5xv/agent-skills
+npx skills add s5xv6/agent-skills
 ```
 
 Or clone and copy the folder into your agent's skills directory:
 
 ```bash
-git clone https://github.com/s5xv/agent-skills
+git clone https://github.com/s5xv6/agent-skills
 cp -r agent-skills/skills/shorts-qa ~/.claude/skills/   # path varies by agent
 ```
 
@@ -132,6 +132,23 @@ say the video checks could not run instead of implying they passed.
   stack, top title area) — it will be covered on the viewer's phone even
   though it looked fine in the editor.
 
+## Honest limits (what this gate does not prove)
+
+- **Caption safe-zone is checked from spec fields** (declared font size /
+  position in your spec JSON), not from burned-in pixels. There is no
+  OCR or frame analysis; text rendered somewhere else than the spec says
+  will not be caught.
+- **Integrated loudness is a whole-file average.** A passing LUFS does
+  not prove there is no brief silent or near-silent segment inside.
+- **FPS is average container metadata** (`avg_frame_rate`), not a
+  full-decode constant-frame-rate validation.
+- **Defaults are workflow targets, not platform requirements.**
+  1080x1920, 30fps, and -14 LUFS are sensible defaults for vertical
+  shorts; platforms accept other values. Every threshold is a CLI flag —
+  set them to your pipeline's actual spec.
+- A PASS means "no measured defect", not "publishable" in the creative
+  sense. Watch the video once yourself.
+
 ## Try it in under a minute
 
 [examples/make_demo.sh](examples/make_demo.sh) synthesizes a passing short
@@ -142,7 +159,8 @@ measured and corrected to -14 LUFS) and runs the gate on both:
 bash examples/make_demo.sh
 ```
 
-Tests (synthetic clips, skipped without ffmpeg):
+Tests (synthetic clips; video tests skip without ffmpeg unless
+`SHORTS_QA_REQUIRE_FFMPEG=1`, which CI sets so green means verified):
 `python3 -m unittest discover -s tests -v`
 
 ## Example

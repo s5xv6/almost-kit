@@ -94,10 +94,13 @@ class Report:
 # --------------------------------------------------------------------------
 
 def probe(path):
-    r = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_streams", "-show_format",
-         "-of", "json", str(path)],
-        capture_output=True, text=True)
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_streams", "-show_format",
+             "-of", "json", str(path)],
+            capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("ffprobe timed out after 60s")
     if r.returncode:
         raise RuntimeError(f"ffprobe failed: {r.stderr.strip()[-400:]}")
     return json.loads(r.stdout)
@@ -108,11 +111,16 @@ def measure_loudness(path):
 
     Returns (lufs_i, true_peak_dbtp) or None if unmeasurable (e.g. silence
     reports -inf)."""
-    r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", str(path), "-vn",
-         "-af", "loudnorm=I=-14:TP=-1:LRA=7:print_format=json",
-         "-f", "null", "-"],
-        capture_output=True, text=True)
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-i", str(path), "-vn",
+             "-af", "loudnorm=I=-14:TP=-1:LRA=7:print_format=json",
+             "-f", "null", "-"],
+            capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        return None
+    if r.returncode:
+        return None
     m = re.search(r'\{\s*"input_i".*?\}', r.stderr, re.S)
     if not m:
         return None

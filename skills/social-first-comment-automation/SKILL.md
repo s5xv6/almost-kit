@@ -1,6 +1,6 @@
 ---
 name: social-first-comment-automation
-description: Schedule social posts and automate the first/pinned comment per platform: verify feature support per surface, respect scheduler queue and rate caps, recheck after publish time, avoid duplicates, and add accounts or platforms without losing the primary session or breaking the queue.
+description: Schedule social posts and automate the first/pinned comment per platform — verify feature support per surface, respect scheduler queue and rate caps, recheck after publish time, avoid duplicates, and add accounts or platforms without losing the primary session or breaking the queue.
 ---
 
 # Scheduled Publishing, First Comment and Pin Automation

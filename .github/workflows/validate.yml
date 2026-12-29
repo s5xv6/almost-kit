@@ -18,6 +18,10 @@ jobs:
       - name: Install ffmpeg for QA tests
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Run executable skill tests
+        env:
+          # Video tests must actually run; missing ffmpeg fails loudly
+          # instead of silently skipping to green.
+          SHORTS_QA_REQUIRE_FFMPEG: "1"
         run: |
           python3 -m unittest discover -s skills/shorts-qa/tests -v
           python3 -m unittest discover -s skills/edu-explainer-storyboard/tools -p 'test_*.py' -v

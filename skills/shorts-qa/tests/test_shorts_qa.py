@@ -2,14 +2,17 @@
 """Tests for tools/shorts_qa.py.
 
 Pure spec/caption tests always run. Video tests generate tiny synthetic
-clips with ffmpeg lavfi (color + sine tone) in a temp dir and are skipped
-when ffmpeg/ffprobe are missing.
+clips with ffmpeg lavfi (color + sine tone) in a temp dir. They are
+skipped when ffmpeg/ffprobe are missing — a green run then proves nothing
+about the video checks, so CI sets SHORTS_QA_REQUIRE_FFMPEG=1 to turn a
+missing ffmpeg into a loud failure instead of silent skips.
 
 Run:  python3 -m unittest discover -s tests -v
   or: python3 tests/test_shorts_qa.py
 """
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -26,6 +29,11 @@ qa = importlib.util.module_from_spec(spec_loader)
 spec_loader.loader.exec_module(qa)
 
 HAS_FFMPEG = shutil.which("ffmpeg") and shutil.which("ffprobe")
+
+if os.environ.get("SHORTS_QA_REQUIRE_FFMPEG") == "1" and not HAS_FFMPEG:
+    raise RuntimeError(
+        "SHORTS_QA_REQUIRE_FFMPEG=1 but ffmpeg/ffprobe not on PATH; "
+        "refusing to report green with the video tests skipped")
 
 
 def opts(**overrides):

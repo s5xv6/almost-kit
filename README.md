@@ -2,18 +2,52 @@
 
 ![Agent Skills — 16 battle-tested playbooks for AI agents](assets/banner.svg)
 
-Practical playbooks for AI agents, published as plain Markdown so any agent
-framework can read and adapt them. Each skill is a self-contained workflow
-with **verification gates** — the agent has to prove the work is done before
-claiming it — plus a **worked example** showing a full run end to end.
-
 [![Validate skills](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
 ![Skills: 16](https://img.shields.io/badge/skills-16-orange.svg)
 
+## ⭐ Flagship: Shorts QA
+
+**Check an exported vertical video locally before you publish.**
+
+One dependency-free CLI (Python 3 stdlib + ffmpeg/ffprobe) that measures
+your actual export — dimensions, fps, duration, A/V drift, decoded
+loudness (LUFS) and true peak — plus caption reading speed and a
+pre-render spec check, and answers PASS/FAIL with exit code 0/1 so your
+agent or render pipeline can gate on it.
+
 ![Shorts QA demo — synthetic FAIL to PASS](assets/demo.gif)
 
+```bash
+npx skills add s5xv6/agent-skills   # Agent Skills standard: Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode
+
+# or run the checker directly, no install (needs Python 3 + ffmpeg):
+git clone https://github.com/s5xv6/agent-skills.git
+python3 agent-skills/skills/shorts-qa/tools/shorts_qa.py your-short.mp4
+
+# prove it on synthetic fixtures first (PASS + deliberately broken FAIL):
+bash agent-skills/skills/shorts-qa/examples/make_demo.sh
+```
+
+**Requirements:** Python 3.9+ and ffmpeg/ffprobe on PATH for the video
+checks. The `npx skills add` route additionally needs Node.js (current
+LTS recommended). Everything else in this repo is plain Markdown your
+agent can read as-is.
+
+**Honest limits:** caption safe-zone is checked from your spec fields,
+not from burned-in pixels; integrated loudness does not prove there is
+no brief silent segment; fps is average container metadata, not a
+full-decode CFR validation. Defaults (1080×1920, 30fps, −14 LUFS) are
+configurable workflow targets, not platform requirements — every
+threshold is a CLI flag. Details: [Shorts QA skill](skills/shorts-qa/SKILL.md).
+
 ## Why these exist
+
+Practical playbooks for AI agents, published as plain Markdown so any agent
+framework can read and adapt them. Each of the 16 skills is a
+self-contained workflow with **verification gates** — the agent has to
+prove the work is done before claiming it — plus a **worked example**
+showing a full run end to end.
 
 Most "agent skills" are prompting advice. These are the opposite: workflows
 distilled from real production use, where the failure modes are known and

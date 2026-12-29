@@ -43,6 +43,8 @@ threshold is a CLI flag. Details: [Shorts QA skill](skills/shorts-qa/SKILL.md).
 
 ## Why these exist
 
+18 months of building and refining AI agent workflows. Finally open-sourcing the tools I've developed along the way.
+
 Practical playbooks for AI agents, published as plain Markdown so any agent
 framework can read and adapt them. Each of the 16 skills is a
 self-contained workflow with **verification gates** — the agent has to

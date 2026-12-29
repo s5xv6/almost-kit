@@ -788,5 +788,80 @@ class BatchAndCompareTests(unittest.TestCase):
                       {f["code"] for f in json.loads(result.stdout)["findings"]})
 
 
+
+class DataPreservationTests(unittest.TestCase):
+    """Adversarial-review regressions: never delete user data."""
+
+    def test_json_safe_replaces_nonfinite(self):
+        payload = {"lufs": float("-inf"), "peak": float("inf"),
+                   "nested": [float("nan"), 1.5]}
+        text = json.dumps(qa._json_safe(payload), allow_nan=False)
+        parsed = json.loads(text)
+        self.assertIsNone(parsed["lufs"])
+        self.assertIsNone(parsed["peak"])
+        self.assertIsNone(parsed["nested"][0])
+        self.assertEqual(1.5, parsed["nested"][1])
+
+    @unittest.skipUnless(shutil.which("bash"), "bash not on PATH")
+    def test_make_demo_refuses_foreign_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "demo"
+            out.mkdir()
+            sentinel = out / "keep-me.txt"
+            sentinel.write_text("precious")
+            result = subprocess.run(
+                ["bash", str(SKILL / "examples" / "make_demo.sh"),
+                 str(out)], capture_output=True, text=True, timeout=60)
+            self.assertNotEqual(0, result.returncode)
+            self.assertTrue(sentinel.exists())
+            self.assertEqual("precious", sentinel.read_text())
+
+    @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe not on PATH")
+    def test_markdown_report_refuses_input_alias_and_existing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "clip.mp4"
+            make_video(video)
+            args = ["--width", "180", "--height", "320", "--fps", "15"]
+            before = video.read_bytes()
+            result = run_cli(str(video), *args, "--markdown-report",
+                             str(video), "--json")
+            self.assertEqual(1, result.returncode)
+            self.assertEqual(before, video.read_bytes())
+            report = Path(tmp) / "report.md"
+            report.write_text("old report")
+            result = run_cli(str(video), *args, "--markdown-report",
+                             str(report), "--json")
+            self.assertEqual(1, result.returncode)
+            self.assertEqual("old report", report.read_text())
+            result = run_cli(str(video), *args, "--markdown-report",
+                             str(report), "--overwrite-markdown-report",
+                             "--json")
+            self.assertIn("# Shorts QA report", report.read_text())
+
+    @unittest.skipUnless(HAS_FFMPEG, "ffmpeg/ffprobe not on PATH")
+    def test_failed_fix_preserves_prior_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "broken.mp4"
+            make_video(video, volume_db=-30)
+            output = Path(tmp) / "broken_fixed.mp4"
+            output.write_text("prior corrected output")
+            o = opts(fix=True, yes=True, overwrite_fixed=True,
+                     fix_output=str(output), width=180, height=320,
+                     fps=15)
+            rep = qa.Report()
+            qa.check_video(video, o, rep)
+            plan = qa.plan_fix(video, o, rep)
+            self.assertTrue(plan["proposed_ops"], plan)
+            # Force ffmpeg to fail after planning.
+            plan["command"] = ["ffmpeg", "-hide_banner", "-y", "-i",
+                               str(Path(tmp) / "missing.mp4"),
+                               str(output)]
+            qa.execute_fix(video, o, rep, plan)
+            self.assertEqual("prior corrected output",
+                             output.read_text())
+            self.assertEqual("FIX_EXECUTION_FAILED",
+                             plan["unresolved"][0]["code"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -21,7 +21,7 @@ bump rather than a minor one.
 - Shorts QA batch mode (multiple files or `--batch-dir`, optional
   recursion, Markdown report) and compare mode (`--compare`) for two
   versions of a file.
-- Shorts QA test suite: 53 tests, with `SHORTS_QA_REQUIRE_FFMPEG=1`
+- Shorts QA test suite: 57 tests, with `SHORTS_QA_REQUIRE_FFMPEG=1`
   so video tests fail loudly instead of skipping when ffmpeg is
   missing.
 - Three.js Short Scene: three example scenes (gear assembly,
@@ -49,6 +49,13 @@ bump rather than a minor one.
   council, storyboard, and Shorts QA suites with ffmpeg installed
   per OS; the bash demo runs on Linux and macOS only). All three
   jobs passed for the v2.0.0 release commit.
+- Data-preservation hardening from adversarial review: the demo
+  refuses an output directory containing foreign files instead of
+  deleting it, `--markdown-report` refuses input files and existing
+  outputs by default (`--overwrite-markdown-report` to replace a
+  report), failed corrections write to a temporary file and publish
+  only on success so a prior output is never deleted, and `--json`
+  output is strict JSON (non-finite measurements become null).
 - Launch gates documented in CONTRIBUTING (delay rather than ship a
   false PASS); focused Shorts QA issue template; generated
   `demo-output/` gitignored.

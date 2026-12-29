@@ -75,9 +75,12 @@ Warnings do not fail the run unless --strict is given.
 """
 import argparse
 import json
+import math
+import os
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -1943,18 +1946,32 @@ def execute_fix(path, opts, rep, plan):
         return plan
     output = Path(plan["output"])
     output.parent.mkdir(parents=True, exist_ok=True)
+    # Write to a temporary sibling first and publish with os.replace only
+    # after ffmpeg succeeds and the result revalidates as a readable
+    # file. A failed correction therefore never deletes or truncates a
+    # prior output, even with --overwrite-fixed.
+    fd, tmp_name = tempfile.mkstemp(prefix=output.stem + ".",
+                                    suffix=".tmp.mp4",
+                                    dir=str(output.parent))
+    os.close(fd)
+    tmp_output = Path(tmp_name)
+    command = list(plan["command"])
+    command[-1] = str(tmp_output)
+    if "-n" in command:
+        command[command.index("-n")] = "-y"
     try:
-        result = subprocess.run(plan["command"], capture_output=True,
+        result = subprocess.run(command, capture_output=True,
                                 text=True, timeout=600)
     except subprocess.TimeoutExpired:
+        tmp_output.unlink(missing_ok=True)
         plan["unresolved"] = [{"code": "FIX_EXECUTION_FAILED",
                                "message": "ffmpeg correction timed out "
                                           "after 600s"}]
         return plan
-    if result.returncode or not output.is_file() or output.stat().st_size == 0:
-        # Remove only the partial output we just created, never the input.
-        if output.is_file() and output.resolve() != Path(path).resolve():
-            output.unlink()
+    if result.returncode or not tmp_output.is_file() \
+            or tmp_output.stat().st_size == 0:
+        # Remove only our temporary file; any prior output is untouched.
+        tmp_output.unlink(missing_ok=True)
         detail = (result.stderr or "").strip()[-400:]
         plan["unresolved"] = [{
             "code": "FIX_EXECUTION_FAILED",
@@ -1964,12 +1981,13 @@ def execute_fix(path, opts, rep, plan):
         return plan
     plan["executed"] = True
     revalidation = Report()
-    check_video(output, opts, revalidation)
+    check_video(tmp_output, opts, revalidation)
     if getattr(opts, "spec", None):
         _check_spec_file(opts.spec, opts, revalidation)
     if getattr(opts, "captions", None):
         check_captions(opts.captions, opts, revalidation)
     plan["revalidation"] = revalidation.payload(strict=opts.strict)
+    os.replace(tmp_output, output)
     plan["unresolved"] = [
         {"code": f.code, "message": f.message}
         for f in revalidation.findings
@@ -2180,7 +2198,12 @@ def build_parser():
     ap.add_argument("--batch-recursive", action="store_true",
                     help="search --batch-dir recursively")
     ap.add_argument("--markdown-report",
-                    help="also write a markdown report to this file")
+                    help="also write a markdown report to this file "
+                         "(refused if it is an input file or already "
+                         "exists; see --overwrite-markdown-report)")
+    ap.add_argument("--overwrite-markdown-report", action="store_true",
+                    help="allow --markdown-report to overwrite an "
+                         "existing file (never an input file)")
     ap.add_argument("--compare", metavar="OTHER",
                     help="report measurable deltas against OTHER video "
                          "(resolution/duration/fps/LUFS/peak/codecs/"
@@ -2605,6 +2628,21 @@ def _print_text(payload, opts):
               f"{summary['warnings']} warning(s)")
 
 
+def _json_safe(value):
+    """Replace non-finite floats with None so --json is strict JSON.
+
+    Silent or unmeasurable audio can yield -inf LUFS/peak values;
+    json.dumps would emit bare Infinity, which strict parsers reject.
+    """
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {k: _json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v) for v in value]
+    return value
+
+
 def main(argv=None):
     opts = build_parser().parse_args(argv)
     videos, _ = collect_videos(opts)
@@ -2616,21 +2654,43 @@ def main(argv=None):
 
     payload, passed = evaluate(opts)
     if getattr(opts, "markdown_report", None):
-        try:
-            report_path = Path(opts.markdown_report)
-            if report_path.parent != Path(""):
-                report_path.parent.mkdir(parents=True, exist_ok=True)
-            report_path.write_text(render_markdown(payload),
-                                   encoding="utf-8")
-            payload["markdown_report"] = str(report_path)
-        except OSError as exc:
-            payload["markdown_report_error"] = str(exc)
+        report_path = Path(opts.markdown_report)
+        input_paths = [Path(v) for v in videos]
+        for extra in (opts.spec, opts.captions, opts.compare,
+                      getattr(opts, "profile_file", None),
+                      getattr(opts, "fix_output", None)):
+            if extra:
+                input_paths.append(Path(extra))
+        refusal = None
+        if any(report_path.resolve() == ip.resolve()
+               for ip in input_paths):
+            refusal = (f"refusing to write markdown report over input "
+                       f"file {report_path}")
+        elif report_path.exists() and not getattr(
+                opts, "overwrite_markdown_report", False):
+            refusal = (f"refusing to overwrite existing markdown "
+                       f"report {report_path}; choose another path or "
+                       f"pass --overwrite-markdown-report")
+        if refusal:
+            payload["markdown_report_error"] = refusal
             payload["ok"] = False
             passed = False
-            print(f"error: could not write markdown report: {exc}",
-                  file=sys.stderr)
+            print(f"error: {refusal}", file=sys.stderr)
+        else:
+            try:
+                if report_path.parent != Path(""):
+                    report_path.parent.mkdir(parents=True, exist_ok=True)
+                report_path.write_text(render_markdown(payload),
+                                       encoding="utf-8")
+                payload["markdown_report"] = str(report_path)
+            except OSError as exc:
+                payload["markdown_report_error"] = str(exc)
+                payload["ok"] = False
+                passed = False
+                print(f"error: could not write markdown report: {exc}",
+                      file=sys.stderr)
     if opts.json:
-        print(json.dumps(payload, indent=2))
+        print(json.dumps(_json_safe(payload), indent=2, allow_nan=False))
     else:
         _print_text(payload, opts)
     return 0 if passed else 1

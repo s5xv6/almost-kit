@@ -4,7 +4,8 @@
 # ffmpeg lavfi color + sine tone.
 #
 # Usage:  bash make_demo.sh [output-dir]     (default: ./demo-output in cwd)
-# The output dir is wiped first, so a stale file can never fake a result.
+# Safety: an existing output dir is only reused if it contains nothing
+# but this demo's own artifacts; anything else is refused, never deleted.
 # Exit 0 means: good.mp4 passed (exit 0, ok:true) and broken.mp4 failed
 # (exit 1) with the expected dimension + loudness errors in its JSON report.
 # Any generation failure aborts immediately (set -e); a crash is never
@@ -19,7 +20,19 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg not found on PATH" >&2; exit 1; }
 command -v ffprobe >/dev/null || { echo "ffprobe not found on PATH" >&2; exit 1; }
 command -v python3 >/dev/null || { echo "python3 not found on PATH" >&2; exit 1; }
 
-rm -rf "$OUT"
+if [ -e "$OUT" ] && [ ! -d "$OUT" ]; then
+  echo "refusing: $OUT exists and is not a directory" >&2; exit 1
+fi
+if [ -d "$OUT" ]; then
+  for entry in "$OUT"/* "$OUT"/.[!.]*; do
+    [ -e "$entry" ] || continue
+    case "$(basename "$entry")" in
+      good.mp4|broken.mp4|good.json|broken.json|tone.wav) ;;
+      *) echo "refusing: $OUT contains $(basename "$entry"), which is not a demo artifact; choose an empty or new output directory" >&2; exit 1 ;;
+    esac
+  done
+  rm -f "$OUT/good.mp4" "$OUT/broken.mp4" "$OUT/good.json" "$OUT/broken.json" "$OUT/tone.wav"
+fi
 mkdir -p "$OUT"
 
 echo "== Generating synthetic videos in $OUT =="

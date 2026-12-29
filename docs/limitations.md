@@ -20,6 +20,9 @@ than this page, this page wins and the claim is a bug.
   is not a PASS for every file in it.
 - Compare mode shows how two versions differ on the measured checks. It
   cannot judge which version is creatively better.
+- Probe and decode checks catch missing, truncated, and many corrupt
+  files, but they cannot prove all corruption is absent. A file can
+  probe clean and still glitch on a platform encoder.
 - It complements watching the video once; it does not replace it. Hook
   quality, pacing, framing, and whether the joke lands are not measured.
 

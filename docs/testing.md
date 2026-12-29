@@ -34,8 +34,13 @@ loudness finding with measured LUFS below -30) and exit 1. The corrected
 fixture must PASS in human and `--json` modes, with `ok` true, no errors,
 and dimensions exactly 1080x1920. The script asserts the findings, so a
 crash can never fake a rejection, and generation failure aborts instead
-of reusing stale files. The README demo GIF is a real run on these
-fixtures, with the long `[info]` line abridged.
+of reusing stale files. The demo refuses an output directory containing
+anything but its own artifacts, so it can never delete your files. Note
+the two runs are different: `make_demo.sh` is the two-fixture demo
+above, while the README demo GIF shows the V2 correction case study
+(broken fixture, `--fix --dry-run` plan, correction, revalidation),
+with terminal lines abridged to findings. See the
+[case study](case-study.md).
 
 ## Negative controls
 

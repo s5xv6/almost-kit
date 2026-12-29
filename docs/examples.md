@@ -14,8 +14,9 @@ bash skills/shorts-qa/examples/make_demo.sh
 ```
 
 Two synthetic clips are generated and gated: the broken one FAILs with
-specific findings, the corrected one PASSes. That run is what the README
-demo GIF shows. Then use profiles for a repeat setup, correction
+specific findings, the corrected one PASSes. That is the two-fixture
+demo. The README demo GIF below is a different run: the V2 correction
+case study, where a broken fixture is corrected and revalidated. Then use profiles for a repeat setup, correction
 guidance on a failed check, batch mode over a folder of exports, and
 compare mode on two versions of one file. See the
 [Shorts QA example](../skills/shorts-qa/examples/example.md).

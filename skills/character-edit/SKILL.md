@@ -36,3 +36,42 @@ Personal edits: actual song they name, never swap. Assets: yt-dlp (yt-dlp) offic
 10. QA: scripts/qa.py HARD-FAILS (exit 1) on resolution !=1080x1920, fps !=60, loudness outside -14..-11 LUFS, TP >-1, mid-edit near-black >0.5s (pix_th=0.04, so dark grades dont false-fail). Never claim specs QA didn't verify (Dr Strange v1 shipped 540x960 claimed as 1080, 2026-12-16). Plus beat-sync check. Deliver sandbox link only after QA PASS or with failures stated.
 
 Stack: ffmpeg, OpenCV, NumPy, SciPy (venv per project, requirements.txt). Optional later: SAM2 rotoscope, Depth Anything parallax, RIFE, RAFT, only when shot needs it, check licenses/RAM (RX570 8GB, 15GB RAM).
+
+## Brief template
+
+Lock these before downloading anything; ask only for what is missing:
+
+- Subject and source links (or "you pick from official trailers")
+- Exact song: file or named track, never substituted; personal use vs posting
+- Length target (default 20-25s) and vibe in one line
+- Signature moment: what must land on the drop
+- Caption text, if any, and final-frame expectation (hero image of subject)
+
+## Project layout and revisions
+
+```text
+project/
+  assets/          # source clips, untouched
+  beats.json       # music map: BPM, drop, accents, sections
+  shots.md         # catalogue: source, in/out, action peak, crop focus, risks
+  timeline.json    # segments, velocity curves, effects, params
+  export/          # rendered file + contact sheet + QA output
+```
+
+Revisions edit `timeline.json` / `shots.md` and re-render; never hand-tweak an
+export. Keep the previous export until the new one passes QA, and report what
+changed (shots swapped, sync moved, grade changed) rather than just "v2 done."
+
+## Deliverable report
+
+Every delivery states: file name, verified spec (resolution, fps, duration,
+codecs, size), measured loudness/true peak, sync accuracy on primary accents,
+shots used/rejected with reasons, QA pass/fail per gate, where the
+reproducibility files live, and known limitations (fallbacks used, judder,
+rights status for posting). Never claim a spec QA did not measure.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked 22-second personal
+hero edit: exact user prompt, step-by-step run, sample report, QA checklist,
+and common anti-patterns.

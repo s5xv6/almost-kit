@@ -137,3 +137,42 @@ cuts, karaoke captions, genre presets, QA gates; agents-video-editing-skills'
 ffmpeg/vertical/captions/audio/export/QA playbook split. Research additions:
 hook-first retention, phonk speed-ramp snap, velocity curves, lyric stamps,
 loop endings (ClippingCalc/ScriptHooks/Yiha guides, Dec 2026).
+
+## Choosing a template
+
+- User names a song and wants lyrics visible → lyric/caption edit; vocal
+  starts win over the beat grid.
+- User wants "fast / hype / phonk" or supplies action clips → phonk or
+  velocity edit; cut on kick/808 hits.
+- User supplies screenshots, a desktop/setup, or a product → rice/showcase
+  edit; privacy-check every frame and alternate zoom direction.
+- User supplies one trailer and wants a hero arc → trailer hero edit;
+  escalate origin → power → hero pose → title card.
+- Talking footage → karaoke captions, one active word highlighted, word-timed.
+- No clips at all → motion-graphics fallback in the subject palette; still
+  deliver rather than blocking on assets.
+
+When torn between two templates, pick the one matching the audio the user
+named (or the posting-safe default) and state the choice in one line.
+
+## Revisions
+
+Keep the cue sheet (clip, in, out, effect) and the beat grid with the project.
+A revision ("swap shot 3", "drop hits too early", "less text") is then a cue
+sheet edit plus re-render of affected segments, followed by the full QA gate
+again — never ship a revision on the previous version's QA. Report what
+changed and re-state the verified spec.
+
+## Deliverable report
+
+Every delivery states: file name, verified spec (resolution, fps, duration,
+codecs), audio route (named song vs licensed vs generated) with the
+posting-risk note when relevant, measured loudness/true peak, cut-sync
+accuracy, clips rejected for privacy with reasons, QA results, and where the
+cue sheet lives. No fake quality scores.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked 28-second phonk
+velocity edit for posting: exact user prompt, step-by-step run, sample
+report, QA checklist, and common anti-patterns.

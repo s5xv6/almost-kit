@@ -1,3 +1,8 @@
+---
+name: site-api-credentials-setup
+description: Guide a user through obtaining API keys and OAuth tokens, publishing the OAuth app so tokens stop expiring, filling a local or hosted env file for a self-hosted site or dashboard, and verifying the running app actually loaded them, without secret values ever passing through chat.
+---
+
 # Site API Credentials Setup
 
 ## Separate the instructions from the values
@@ -60,3 +65,7 @@
 - Check whether a connected service already supplies the data before wiring a new credential, since an existing connector removes the token, the scopes and the rotation burden at once.
 
 - Prefer an official API with read-only scopes over a paid scraper actor when both reach the same data, and reserve scrapers for data the official API does not expose.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked run: wiring a self-hosted dashboard to two video-platform accounts, filling its env file in one pack, and verifying each account answered.

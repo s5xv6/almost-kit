@@ -1,3 +1,8 @@
+---
+name: discord-server-bot-setup
+description: Set up or extend a Discord server and its custom bot, covering exact channels and roles, onboarding, permissions, secret handling, hosting and live verification, when the user asks to build or configure one.
+---
+
 # Discord Server and Bot Setup
 
 ## Confirm the server and build the exact structure
@@ -60,3 +65,11 @@
 - Follow [Site API Credentials Setup](../site-api-credentials-setup/SKILL.md) for the env fill pack and verification when the bot is hosted on the user's own machine or server.
 
 - Host the bot on an always-on machine the user already has before suggesting paid hosting, and say plainly which machine must stay on for the bot to stay up.
+
+- Rehearse risky structure or permission changes on a throwaway test server, or with a regular-member test account, before applying them to the real server. Admin view hides most member-facing breakage, such as hidden channels, mentionable ping roles and onboarding dead ends.
+
+- Export or write down the finished structure (categories, channels, roles, permission bits, overwrites) in the handover document after setup. Discord has no undo for a deleted channel or a bulk permission change, so the written record is the restore plan.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

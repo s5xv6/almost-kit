@@ -1,3 +1,8 @@
+---
+name: deep-research-skill-improvement
+description: Research deeply across the sources the user names and merge usable improvements into their existing skill or playbook in place, apply direct edits so code, config and QA enforce the new rule, and deliver the attached package with a plain findings list and an exact report of what changed.
+---
+
 # Deep Research to Improve a Skillset
 
 ## Find and read the existing skillset first
@@ -58,3 +63,7 @@
 - Test one improvement at a time on real output when the user can judge results, instead of adopting every researched rule at once and never learning which one worked.
 
 - Keep the raw research notes beside the skill, so a later run can recheck a rule's evidence instead of researching from zero.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked run: researching competitor short-form formats, merging three rules into an existing production skill, updating its QA enforcer, and verifying the copies match.

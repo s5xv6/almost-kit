@@ -1,3 +1,8 @@
+---
+name: digital-product-launch
+description: Publish a digital product or service gig for sale, from confirming the exact bundle, identity verification and payout eligibility to auditing it clean of secrets and personal data, pricing it, building the listing with real proof, handling rejection or appeal, and reporting draft versus live state exactly.
+---
+
 # Digital Product Launch
 
 ## Confirm the exact product and the payout route first
@@ -88,3 +93,11 @@
 - Offer a free sample or demo version when buyers cannot judge quality from the listing alone, keeping the full bundle behind the paywall.
 
 - Bundle related products together once each one sells on its own, instead of discounting a single product harder.
+
+- Announce the launch where the audience already is, with the same honest exclusions as the listing, and link the buyer-preview URL you verified rather than a dashboard or draft link. Track impressions, clicks and sales per store for the first review period so the pivot decision uses numbers, not impressions of effort.
+
+- Keep a launch log per store: exact file name and hash uploaded, price, payout status, approval or denial wording, and the review date. When a listing is reworked later, update the log and every field that describes the contents in the same pass, so no store keeps selling the old bundle description.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

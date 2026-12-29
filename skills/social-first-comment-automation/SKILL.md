@@ -1,3 +1,8 @@
+---
+name: social-first-comment-automation
+description: Schedule social posts and automate the first/pinned comment per platform: verify feature support per surface, respect scheduler queue and rate caps, recheck after publish time, avoid duplicates, and add accounts or platforms without losing the primary session or breaking the queue.
+---
+
 # Scheduled Publishing, First Comment and Pin Automation
 
 ## Correction to Social Publishing
@@ -103,3 +108,7 @@
 - Sync the existing queue to the new platform with the same asset, caption and slot, check for duplicates first, and verify each entry as scheduled with its post ID recorded. Check first comment and pin support on the new platform separately, since a scheduler may accept the post while offering no comment route at all.
 
 - Check monetization on the new platform in its official dashboard before advising the user to apply or fill a form, including country eligibility, any minimum Page or account age, and whether entry is by invite, interest form or application. Name the earliest useful date and keep payout account eligibility as its own separate blocker.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked run: a twice-daily short-video channel hitting a scheduler cap, routing the overflow slot, and verifying pins per platform after publish time.

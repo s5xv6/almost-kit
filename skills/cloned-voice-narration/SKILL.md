@@ -1,4 +1,28 @@
+---
+name: cloned-voice-narration
+description: Set up and verify a cloned or reference-based TTS narration voice, benchmark replacement cloning models against the current voice, and keep reference provenance, licensing, and any saved voice kit verified rather than assumed. Use when choosing, cloning, comparing, or troubleshooting a narration voice.
+---
+
 # Cloned Voice Narration
+
+A cloned voice is three things that must never be conflated: the reference
+audio, any embedding/kit extracted from it, and the synthesized output. This
+skill covers choosing and benchmarking candidate voices, verifying rights and
+provenance before generation, preflighting access, validating the reference,
+and measuring the finished audio instead of trusting settings.
+
+## Workflow at a glance
+
+1. Agree shortlist criteria and intended use (including commercial use).
+2. Verify provenance and licensing for the exact planned use; record them in a
+   registry beside the reference pack.
+3. Validate the reference clip and its transcript; preflight voice access with
+   one tiny synthesis per account/model.
+4. Freeze the benchmark matrix (models, voices, durations, one shared script,
+   current voice as baseline) and estimate compute time.
+5. Generate at matched loudness, transcribe every clip, flag defects.
+6. Deliver (blind if requested), let the user rank, reveal, and only then switch.
+7. Verify any saved kit by loading it in a fresh run; measure the final mix.
 
 ## Benchmark candidate voices without burning the day
 
@@ -92,3 +116,38 @@
 - Record a fresh reference in a quiet room at a measured level when the existing clip is noisy, silent or mismatched, rather than tuning synthesis around a bad reference.
 
 - Keep a short approved sample beside the reference, so later runs can be checked against the sound the user actually approved.
+
+## Registry template
+
+Keep one registry beside every reference pack, for example `voice/registry.md`:
+
+```markdown
+# Voice registry
+- Reference file: ref.wav (18.4s, peak -3.1 dB, transcript ref.txt verified)
+- Origin: self-recorded / service name + voice name + voice ID (exact copy)
+- Plan at generation: free / paid tier name
+- Verified use: internal demo / commercial publication / external cloning
+- Unverified or refused: list explicitly, with date checked
+- Kit: embedding file path, or "none - re-extracts from reference each run"
+- Approved sample: sample.wav (the sound the user actually approved)
+- Canonical audio values: sentence gap, narration/effects level difference
+```
+
+Update the registry in the same change as any reference, transcript, or audio
+value change. If another copy of the registry or skill text contradicts it,
+flag the divergence and stop syncing until reconciled; never overwrite the
+accurate record to match the convenient one.
+
+## Deliverable report
+
+Every benchmark or voice delivery states: clips delivered vs the frozen matrix
+(missing/blocked named), script and durations, matched loudness, defects found
+by transcription, licensing status per voice, generation time on the actual
+hardware, and whether a kit persists (with the fresh-load test result).
+Rankings the user gives are recorded so later rounds build on them.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked replacement-voice
+benchmark: exact user prompt, step-by-step run, sample blind-set report, QA
+checklist, and common anti-patterns.

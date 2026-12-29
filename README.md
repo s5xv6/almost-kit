@@ -1,34 +1,91 @@
 # Agent Skills
 
-![agent-skills demo](assets/demo.svg)
+![Agent Skills — 13 battle-tested playbooks for AI agents](assets/banner.svg)
 
 Practical playbooks for AI agents, published as plain Markdown so any agent
-framework can read and adapt them. Each skill is a self-contained workflow with
-verification gates, not just prompting advice.
+framework can read and adapt them. Each skill is a self-contained workflow
+with **verification gates** — the agent has to prove the work is done before
+claiming it — plus a **worked example** showing a full run end to end.
 
-## Skills
+[![Validate skills](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
+![Skills: 13](https://img.shields.io/badge/skills-13-orange.svg)
 
-- [Character Edit](skills/character-edit/SKILL.md) — high-end fan/character edits with velocity curves, beat-synced impacts, masking and QA gates. Includes analysis/QA scripts.
-- [TikTok Edit](skills/tiktok-edit/SKILL.md) — code-only vertical fan/showcase edits (ffmpeg + yt-dlp + Python), beat grids, captions, export QA. Includes scripts.
-- [Cloned Voice Narration](skills/cloned-voice-narration/SKILL.md) — set up and verify a reference-based TTS voice, provenance, saved voice kits and finished-audio checks.
-- [Creator Sponsor Outreach](skills/creator-sponsor-outreach/SKILL.md) — rank income levers, find realistic sponsor/client leads, pitch with verified proof and honest odds, track replies.
-- [Digital Product Launch](skills/digital-product-launch/SKILL.md) — publish a digital product or gig: bundle audit, payout eligibility, pricing, listing fields, cover art, rejection handling.
-- [Discord Server + Bot Setup](skills/discord-server-bot-setup/SKILL.md) — channels, roles, onboarding, webhooks, secret handling, hosting and live verification.
-- [Multi-Agent Council](skills/multi-agent-council/SKILL.md) — free/low-cost AI assistants that wake, argue in a group and research together; brief and synthesize their debate.
-- [Paid Coding Agent Prompts](skills/paid-coding-agent-prompts/SKILL.md) — write and run prompts for a paid coding agent sized to usage limits; check usage and resets without burning budget.
-- [Remote Linux Desktop](skills/remote-linux-desktop/SKILL.md) — configure/fix a Linux desktop over SSH: panels, docks, performance, audio routing, game launchers, GPU memory crashes.
-- [Site API Credentials Setup](skills/site-api-credentials-setup/SKILL.md) — API keys/OAuth, publishing OAuth apps, env files, verifying the running app loaded them, no secrets in chat.
-- [Social First-Comment Automation](skills/social-first-comment-automation/SKILL.md) — post and pin first comments after scheduled uploads, with rechecks, duplicate guards and account-switch safety.
-- [Deep Research to Improve a Skillset](skills/deep-research-skill-improvement/SKILL.md) — research across named sources and merge improvements into an existing skill in place, with enforcement verification.
-- [Local Price Research](skills/local-price-research/SKILL.md) — real local prices from local listings and shops before generic estimates.
+## Why these exist
 
-## How to use
+Most "agent skills" are prompting advice. These are the opposite: workflows
+distilled from real production use, where the failure modes are known and
+written down — the render that shipped at half resolution, the voice ID that
+was premium-locked, the pin that silently never posted. Every skill carries
+its QA gates and anti-patterns so your agent doesn't have to learn them the
+expensive way.
 
-Point your agent at a skill folder (or copy it into your agent's skills
-directory) and ask it to follow that skill for the matching task. Skills are
-plain Markdown with optional helper scripts; review a skill before running any
-script it ships, and keep your own credentials in environment variables or a
-secret store, never inside a skill file.
+## The skills
+
+### 🎬 Video & audio
+
+| Skill | What it does | Example |
+|---|---|---|
+| [Character Edit](skills/character-edit/SKILL.md) | High-end fan/character edits: velocity curves, beat-synced impacts, masking, QA scripts | [▶](skills/character-edit/examples/example.md) |
+| [TikTok Edit](skills/tiktok-edit/SKILL.md) | Code-only vertical edits (ffmpeg + yt-dlp + Python), beat grids, captions, export QA | [▶](skills/tiktok-edit/examples/example.md) |
+| [Cloned Voice Narration](skills/cloned-voice-narration/SKILL.md) | Reference-based TTS voices: provenance, voice kits, finished-audio verification | [▶](skills/cloned-voice-narration/examples/example.md) |
+
+### 💸 Creator business
+
+| Skill | What it does | Example |
+|---|---|---|
+| [Creator Sponsor Outreach](skills/creator-sponsor-outreach/SKILL.md) | Rank income levers, find realistic sponsor/client leads, pitch with proof and honest odds | [▶](skills/creator-sponsor-outreach/examples/example.md) |
+| [Digital Product Launch](skills/digital-product-launch/SKILL.md) | Publish a product/gig: bundle audit, payout eligibility, pricing, cover art, rejection handling | [▶](skills/digital-product-launch/examples/example.md) |
+| [Social First-Comment Automation](skills/social-first-comment-automation/SKILL.md) | Post + pin first comments after scheduled uploads, with rechecks and duplicate guards | [▶](skills/social-first-comment-automation/examples/example.md) |
+| [Local Price Research](skills/local-price-research/SKILL.md) | Real local prices from local listings/shops before generic estimates | [▶](skills/local-price-research/examples/example.md) |
+
+### 🤖 Agents & automation
+
+| Skill | What it does | Example |
+|---|---|---|
+| [Multi-Agent Council](skills/multi-agent-council/SKILL.md) | Free/low-cost assistants that wake, argue in a group and research together | [▶](skills/multi-agent-council/examples/example.md) |
+| [Paid Coding Agent Prompts](skills/paid-coding-agent-prompts/SKILL.md) | Prompts sized to usage limits; check usage/resets without burning budget | [▶](skills/paid-coding-agent-prompts/examples/example.md) |
+| [Deep Research to Improve a Skillset](skills/deep-research-skill-improvement/SKILL.md) | Research named sources, merge improvements into a skill in place, verify enforcement | [▶](skills/deep-research-skill-improvement/examples/example.md) |
+
+### 🛠️ Systems & setup
+
+| Skill | What it does | Example |
+|---|---|---|
+| [Discord Server + Bot Setup](skills/discord-server-bot-setup/SKILL.md) | Channels, roles, onboarding, webhooks, secret handling, live verification | [▶](skills/discord-server-bot-setup/examples/example.md) |
+| [Remote Linux Desktop](skills/remote-linux-desktop/SKILL.md) | Fix a Linux desktop over SSH: panels, docks, audio routing, GPU crashes | [▶](skills/remote-linux-desktop/examples/example.md) |
+| [Site API Credentials Setup](skills/site-api-credentials-setup/SKILL.md) | API keys/OAuth, env files, verifying the app loaded them — no secrets in chat | [▶](skills/site-api-credentials-setup/examples/example.md) |
+
+## Quick start
+
+**Use one skill (30 seconds):** point your agent at the folder, or copy it
+into your agent's skills directory:
+
+```bash
+git clone https://github.com/s5xv/agent-skills.git
+cp -r agent-skills/skills/tiktok-edit ~/.your-agent/skills/
+```
+
+Then just ask for the outcome — *"make me a beat-synced edit of this clip"* —
+and the skill's workflow and QA gates take over. Skills are plain Markdown
+with optional helper scripts; review a skill before running any script it
+ships, and keep your own credentials in environment variables or a secret
+store, never inside a skill file.
+
+**Validate the repo** (structure, frontmatter, examples, links, secret scan):
+
+```bash
+python3 scripts/validate_skills.py
+```
+
+## Contributing
+
+New skills welcome — start from
+[`templates/SKILL.template.md`](templates/SKILL.template.md) and read
+[CONTRIBUTING.md](CONTRIBUTING.md). The one hard rule: every skill ships a
+worked example and verification gates.
+
+If a skill saved your agent from a dumb failure, a ⭐ helps other people
+find it.
 
 ## License
 

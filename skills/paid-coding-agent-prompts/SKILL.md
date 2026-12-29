@@ -1,3 +1,8 @@
+---
+name: paid-coding-agent-prompts
+description: Write and run prompts for the user's paid coding agent, sized to their usage limits, and check usage, banked and announced resets and free offers without burning the budget.
+---
+
 # Paid Coding Agent Prompts
 
 ## Choose the route before writing a prompt
@@ -94,3 +99,11 @@
 - When a paid run still goes ahead, do the cheap preparation yourself, such as sorting, transcribing or summarizing inputs, so the paid agent spends its budget only on the judgment the user is paying for.
 
 - Offer a lean version beside the detailed default only when the usage tradeoff is real, with expected usage for each, and let the user pick before anything runs.
+
+- Keep a run ledger: date, model and effort, prompt scope, usage before and after per window, and what was actually delivered. Two or three ledger entries size future prompts from evidence better than any vendor multiplier claim.
+
+- Prepare a fallback prompt for the limit cutoff before the run starts, scoped to reading the checkpoint files and finishing only the smallest shippable slice. Writing it mid-cutoff, under time pressure, is how scope quietly doubles.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

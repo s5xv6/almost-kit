@@ -1,3 +1,8 @@
+---
+name: remote-linux-desktop
+description: Configure and fix the user's own Linux desktop over SSH, including panels, docks, autostart, CPU and RAM performance, audio effects routing, game launchers and mods, GPU memory crashes and Android emulators, with live verification before calling anything done.
+---
+
 # Remote Linux Desktop
 
 ## Before changing anything
@@ -120,3 +125,11 @@
 - Build a small list of candidate features from community setups and let the user pick, rather than adding many unrequested panels and widgets at once.
 
 - Keep a running list of open desktop items with their verification state, so a fix reported broken twice gets a different approach instead of a repeat edit.
+
+- Keep a short machine log in the config repo: date, symptom, root cause, files changed, and how the fix was verified. The next occurrence of the same symptom then starts from the previous root cause instead of a fresh guess, and a fix that regresses after an update is recognizable as a regression.
+
+- After a compositor, panel or driver upgrade, re-run the small verification set that matters on that machine (autostart set, dock focus behavior, idle CPU and memory, audio routing) before the user discovers breakage mid-work. Upgrades are when config syntax and app ids quietly change.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

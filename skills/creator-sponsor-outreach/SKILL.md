@@ -1,4 +1,25 @@
+---
+name: creator-sponsor-outreach
+description: Rank creator income levers against hard constraints such as deadline, payout route, and audience size, then find realistic sponsor targets and freelance client leads, present each lead with its concrete ask, pay, and call terms, pitch with verified proof after exact-text approval, and track replies and follow-ups. Use when a creator wants sponsors, brand deals, or first client income.
+---
+
 # Creator Sponsor Outreach
+
+Sponsor outreach fails in predictable ways: pitching brands far above the
+channel's size, leading with follower counts instead of verified proof,
+discovering the payout route does not work after the deal, or sending text the
+creator never approved. This skill sequences the work so constraints and proof
+come first, targets are tiered by honest odds, and nothing is sent without
+approval of the exact wording.
+
+## Workflow at a glance
+
+1. Write down hard constraints; drop levers they already kill.
+2. Verify the channel's strongest proof from platform insights.
+3. Build a tiered target list with current contact routes and payout terms.
+4. Present each lead with want, pay, deadline, call terms, odds, and link.
+5. Draft pitches; send only exact text the user approved, per platform.
+6. Track every pitch in a ledger; triage replies; follow up on a stated date.
 
 ## Rank income levers against hard constraints first
 
@@ -70,3 +91,37 @@
 - Apply to creator marketplaces and regional per-view campaign programs alongside direct pitches, since they can pay smaller channels that brands ignore.
 
 - Re-pitch after the next breakout video while its numbers are still climbing, updating the proof instead of resending the old pitch unchanged.
+
+## Pitch structure
+
+A first pitch is short and contains, in order:
+
+1. Who you are and the format, in one line.
+2. Verified proof: the strongest video's views, watch-through, and follows
+   gained, from platform insights.
+3. The concrete deliverable: format, length, platforms, usage period, and how
+   the product fits the format (not a generic sponsorship ask).
+4. One priced test offer, plus a lower fallback (smaller fee + affiliate code).
+5. A low-friction next step: link to the proof video and stats on request.
+
+Keep the creator's voice when they supply a draft; enhance spelling, prices,
+and structure only.
+
+## Tracking ledger
+
+One row per pitch or posting, updated as state changes:
+
+| Brand / lead | Contact route | Date | Offer | Status | Next step + date |
+|---|---|---|---|---|---|
+| Example brand | partnerships email | 2026-01-05 | $75 test / $40 + affiliate | sent, awaiting reply | follow-up draft 2026-01-12 |
+
+Status distinguishes: draft shown, exact text approved, sent/posted, verified
+live, human reply, auto-acknowledgement, bounced, silent, closed. Answer
+"did the follow-ups go out?" from this ledger, never from memory of a broad
+approval.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked first sponsor
+batch for a small channel: exact user prompt, step-by-step run, sample
+deliverable report, QA checklist, and common anti-patterns.

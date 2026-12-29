@@ -1,3 +1,8 @@
+---
+name: multi-agent-council
+description: Set up a council of free or low-cost AI assistants that can wake, argue in a group and research together, then brief and synthesize their debate into new options with honest odds.
+---
+
 # Multi-Agent Council
 
 ## Vet each member before joining anything
@@ -58,3 +63,11 @@
 - Run a member on hardware the user already controls with a free model when hosted assistants fail the wake or country gates, accepting weaker reasoning in exchange for a seat that actually answers.
 
 - Keep a manual member for occasional second opinions instead of forcing a bridge, when the setup cost outweighs how often the council meets.
+
+- Keep a council log: members and their gates, brief as sent, round deadline, who answered, objections that survived, and the final ranking. The next debate starts from that log instead of re-litigating settled options or re-vetting members from memory.
+
+- Rotate the dissent role between members across debates, and occasionally brief one round with a deliberately different framing, such as the cheapest test first or the option that needs no new account. A fixed dissenter and a fixed framing produce a fixed argument.
+
+## Example
+
+See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

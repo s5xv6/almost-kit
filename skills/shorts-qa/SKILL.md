@@ -5,8 +5,9 @@ description: QA gate for publishable vertical shorts (YouTube Shorts, TikTok, Re
 
 # Shorts QA
 
-One dependency-free CLI ([tools/shorts_qa.py](tools/shorts_qa.py), Python 3
-stdlib + ffmpeg/ffprobe) that answers "is this vertical short safe to
+One CLI with no pip dependencies ([tools/shorts_qa.py](tools/shorts_qa.py),
+Python 3 stdlib only; ffmpeg/ffprobe required for the video checks, not
+for spec/caption-only runs) that answers "is this vertical short safe to
 publish?" with a human report or `--json` and exit code 0/1, so an agent or
 a render pipeline can gate on it. It catches the failures viewers and
 platforms punish silently: wrong dimensions, quiet or clipping audio
@@ -37,9 +38,13 @@ python3 tools/shorts_qa.py final.mp4 --spec spec.json --captions final.srt
 
 ## Agent compatibility
 
-This is a standard Agent Skills folder (`SKILL.md` + supporting files), so
-it works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode,
-and any other agent that reads the Agent Skills standard. The checker is a
+This is a standard Agent Skills folder (`SKILL.md` + supporting files),
+installable via `npx skills add` into agents that support the Agent Skills
+standard (for example Claude Code, Codex, Cursor, Copilot, Gemini CLI,
+OpenCode). Install discovery was verified through that standard route;
+the workflow was not separately end-to-end tested inside each of those
+agents. The checker itself is tested in CI on Ubuntu (Python 3.12 +
+ffmpeg) and locally. The checker is a
 plain CLI: an agent without skill support can still run
 `python3 tools/shorts_qa.py --help` and gate on the exit code.
 

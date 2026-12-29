@@ -101,6 +101,10 @@ Rules for asking:
 - For a purchase that can wait, set a re-check: prices in volatile markets or sale seasons move, and a dated range plus a reminder beats re-researching from zero.
 - Keep a small price log for items the user buys repeatedly (parts, consumables, services); their own last-paid price is the best anchor next time.
 
+## Requirements
+
+Web/marketplace access to local listings (some need an account or are region-locked). Prices are evidence at check time, not quotes; confirm with the seller before buying.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked run: researching a local replacement-part price, normalizing part-only vs installed listings, excluding bait and stale posts, and reporting a sourced range.

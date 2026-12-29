@@ -146,6 +146,10 @@ by transcription, licensing status per voice, generation time on the actual
 hardware, and whether a kit persists (with the fresh-load test result).
 Rankings the user gives are recorded so later rounds build on them.
 
+## Requirements
+
+A TTS/cloning service account or local model (plan limits, credits, and commercial-use terms apply), reference audio you have rights to clone, and audio tooling (for example ffmpeg) plus a transcription route for defect checks. No code ships with this skill; generation costs and licensing are per provider/model.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked replacement-voice

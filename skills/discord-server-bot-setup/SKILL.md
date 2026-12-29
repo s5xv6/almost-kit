@@ -70,6 +70,10 @@ description: Set up or extend a Discord server and its custom bot, covering exac
 
 - Export or write down the finished structure (categories, channels, roles, permission bits, overwrites) in the handover document after setup. Discord has no undo for a deleted channel or a bulk permission change, so the written record is the restore plan.
 
+## Requirements
+
+A Discord account with server admin rights, a bot application/token from the Discord Developer Portal, and an always-on host if the bot must stay online. No bot code ships with this skill.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

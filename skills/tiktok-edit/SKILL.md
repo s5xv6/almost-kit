@@ -5,7 +5,7 @@ description: TikTok/Reels/Shorts fan edits and showcase edits with code only (ff
 
 # TikTok Edit (code-only fan/showcase edits)
 
-Merged 2026-12-14 from two MIT repos the user supplied -
+Adapted from two MIT-licensed repos -
 [Dani-Devlop/edit-master-skill](https://github.com/Dani-Devlop/edit-master-skill)
 (graphics-first scene engine, karaoke captions, beat-locked cuts, honest QA gates,
 genre presets) and
@@ -16,7 +16,7 @@ scripts here are rewritten equivalents, not copies.
 
 Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4`.
 
-## Music policy (the user's rule)
+## Music policy (confirm the user's rule first)
 
 - **Personal edit (not posting): actual song is fine.** Use a file they supply,
   or fetch the song they name. They explicitly want real songs for personal edits.
@@ -29,7 +29,7 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 ## Workflow
 
 1. **Brief in one line:** subject, vibe/template, song or generated beat, length.
-   Don't interrogate - they like "you decide" edits. Pick and cook.
+   Don't interrogate when the user signals "you decide" - pick a template and state the choice.
 2. **Source clips:**
    - Trailers/official uploads via `yt-dlp` (official channels preferred):
      `yt-dlp -f "bv*[height<=1080]+ba" --download-sections "*MM:SS-MM:SS" <url>`
@@ -67,8 +67,8 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 9. **QA gate (never skip):** ffprobe (duration/res/fps/codecs), extract
    contact sheet + 3 frames, visually check crop/text/privacy, check black
    frames (`blackdetect`) and silence gaps. Report honestly; no fake scores.
-10. **Deliver:** sandbox link + one-line spec + posting-risk note if copyrighted
-    song/footage. Ask "ship it or change it?" only if he wants iterations.
+10. **Deliver:** the file + one-line spec + posting-risk note if copyrighted
+    song/footage. Ask "ship it or change it?" only if the user wants iterations.
 
 ## Templates
 
@@ -122,7 +122,17 @@ ffmpeg -i final.mp4 -vf "fps=1,scale=270:480,tile=6x6" contact_sheet.jpg
 ffmpeg -i final.mp4 -vf blackdetect=d=0.2 -f null - 2>&1 | grep black
 ```
 
-## Helper scripts (rewritten, safe, stdlib+ffmpeg only)
+## Requirements
+
+Python 3, ffmpeg/ffprobe, and yt-dlp on PATH for sourcing clips. The helper
+scripts below are stdlib + ffmpeg only; the optional motion-graphics
+fallback uses Pillow (PIL), which is not bundled - install it separately
+or use ffmpeg title cards. The drawtext recipe assumes a DejaVu Sans Bold
+font at the Linux path shown; adjust `fontfile=` to a font that exists on
+your machine. Downloading trailers/songs and posting copyrighted material
+carry rights/platform risk - see Music policy.
+
+## Helper scripts (rewritten, stdlib+ffmpeg only)
 
 - `scripts/beat_grid.py` - BPM + offset → cut-time list (beats/bars).
 - `scripts/qa_check.py` - ffprobe summary + black/silence scan + contact sheet.
@@ -132,11 +142,12 @@ source repos without a fresh safety review.
 
 ## Sources & license note
 
-Both source repos are MIT-licensed. Ideas adapted: edit-master's beat-locked
+Both source repos state MIT licensing (verify the current upstream license
+before redistributing adapted text). Ideas adapted: edit-master's beat-locked
 cuts, karaoke captions, genre presets, QA gates; agents-video-editing-skills'
 ffmpeg/vertical/captions/audio/export/QA playbook split. Research additions:
 hook-first retention, phonk speed-ramp snap, velocity curves, lyric stamps,
-loop endings (ClippingCalc/ScriptHooks/Yiha guides, Dec 2026).
+loop endings (creator-editing guides; re-verify platform norms before relying on them).
 
 ## Choosing a template
 

@@ -64,6 +64,10 @@ description: Research deeply across the sources the user names and merge usable 
 
 - Keep the raw research notes beside the skill, so a later run can recheck a rule's evidence instead of researching from zero.
 
+## Requirements
+
+Filesystem access to every copy of the skill being improved and research access to the sources the user names (some sources may be gated or need membership). No code ships with this skill.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked run: researching competitor short-form formats, merging three rules into an existing production skill, updating its QA enforcer, and verifying the copies match.

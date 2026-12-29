@@ -130,6 +130,10 @@ description: Configure and fix the user's own Linux desktop over SSH, including 
 
 - After a compositor, panel or driver upgrade, re-run the small verification set that matters on that machine (autostart set, dock focus behavior, idle CPU and memory, audio routing) before the user discovers breakage mid-work. Upgrades are when config syntax and app ids quietly change.
 
+## Requirements
+
+SSH access to the user's own Linux machine, its config files/repo, and the user available to run sudo installs themselves. Desktop, compositor, and package details vary by distro - verify on the machine.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

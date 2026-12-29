@@ -66,6 +66,10 @@ description: Guide a user through obtaining API keys and OAuth tokens, publishin
 
 - Prefer an official API with read-only scopes over a paid scraper actor when both reach the same data, and reserve scrapers for data the official API does not expose.
 
+## Requirements
+
+Accounts with each API/OAuth provider and access to the env/settings surface the deployed app actually reads. Secret values stay out of chat; provider scopes and console layouts change - verify in current docs.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked run: wiring a self-hosted dashboard to two video-platform accounts, filling its env file in one pack, and verifying each account answered.

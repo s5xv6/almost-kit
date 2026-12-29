@@ -98,6 +98,10 @@ description: Publish a digital product or service gig for sale, from confirming 
 
 - Keep a launch log per store: exact file name and hash uploaded, price, payout status, approval or denial wording, and the review date. When a listing is reworked later, update the log and every field that describes the contents in the same pass, so no store keeps selling the old bundle description.
 
+## Requirements
+
+A marketplace/store account, payout method the user actually holds, and any identity verification that store requires. Fees, prohibited-service rules, and payout eligibility vary by store and country - verify live before listing.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.

@@ -120,6 +120,10 @@ live, human reply, auto-acknowledgement, bounced, silent, closed. Answer
 "did the follow-ups go out?" from this ledger, never from memory of a broad
 approval.
 
+## Requirements
+
+Web research access, the creator's platform insights, and an email or platform account for sending - only after exact-text approval. Sponsor/client income is not guaranteed; payout routes, tax, and platform rules are the user's to confirm.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked first sponsor

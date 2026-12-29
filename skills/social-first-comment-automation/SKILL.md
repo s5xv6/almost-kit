@@ -109,6 +109,10 @@ description: Schedule social posts and automate the first/pinned comment per pla
 
 - Check monetization on the new platform in its official dashboard before advising the user to apply or fill a form, including country eligibility, any minimum Page or account age, and whether entry is by invite, interest form or application. Name the earliest useful date and keep payout account eligibility as its own separate blocker.
 
+## Requirements
+
+Platform accounts plus a scheduler or official API route per platform, each with its own queue/rate caps and feature support. No automation code ships with this skill; verify pin/first-comment support per surface before promising it.
+
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked run: a twice-daily short-video channel hitting a scheduler cap, routing the overflow slot, and verifying pins per platform after publish time.

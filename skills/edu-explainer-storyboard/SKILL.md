@@ -29,8 +29,8 @@ Validator: `tools/storyboard_check.py` (Python 3, standard library only).
 ## One-command usage
 
 ```bash
-# Install this skill into your agent (replace with the repo you cloned from):
-npx skills add <owner>/<repo> --skill edu-explainer-storyboard
+# Install this skill into your agent:
+npx skills add s5xv6/agent-skills --skill edu-explainer-storyboard
 
 # Validate a storyboard (JSON spec or Markdown beat table):
 python3 skills/edu-explainer-storyboard/tools/storyboard_check.py storyboard.json
@@ -147,16 +147,20 @@ or quietly asserted.
 
 ## Agent compatibility
 
-Plain Markdown + JSON + a stdlib Python checker, so it works anywhere an
-agent reads files:
+Plain Markdown + JSON + a stdlib Python checker. Install discovery was
+verified via the Agent Skills standard route (`npx skills add`); the
+workflow was not separately end-to-end tested inside each agent below.
+The checker is tested in CI on Ubuntu (Python 3.12) and locally:
 
 - **Claude Code / Codex / Gemini CLI / OpenCode:** install with
-  `npx skills add <owner>/<repo> --skill edu-explainer-storyboard`, or copy
+  `npx skills add s5xv6/agent-skills --skill edu-explainer-storyboard`, or copy
   this folder into the agent's skills directory; the agent follows this
   file and runs the checker itself.
-- **Cursor / Copilot:** reference this `SKILL.md` from your rules or
-  instructions file, or paste the structure + pace rules into the chat;
-  the templates are the starting documents either way.
+- **Cursor / Copilot:** install via the same standard route if your
+  version supports it, otherwise reference this `SKILL.md` from your rules
+  or instructions file, or paste the structure + pace rules into the chat;
+  the templates are the starting documents either way. This fallback route
+  is untested.
 - No agent-specific APIs are used; the checker runs on any Python 3.8+.
 
 ## Example

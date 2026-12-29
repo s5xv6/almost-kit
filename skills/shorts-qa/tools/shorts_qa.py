@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Publishable-Short QA: encoded video + optional spec JSON + optional captions.
 
-One dependency-free CLI (Python 3 stdlib; ffmpeg/ffprobe only for the video
-checks). It answers "is this vertical short safe to publish?" with a human
+One CLI with no pip dependencies (Python 3 stdlib only; ffmpeg/ffprobe
+required for the video checks, not for spec/caption-only runs). It answers "is this vertical short safe to publish?" with a human
 report or --json, and exit code 0 (pass) / 1 (fail), so it drops straight
 into a render pipeline, a pre-publish hook, or an agent's QA gate.
 

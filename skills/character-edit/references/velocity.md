@@ -1,4 +1,4 @@
-# Velocity profiles (proven Tony edit)
+# Velocity profiles (proven in a past edit)
 u normalized 0..1, q source progress, source=start+(end-start)*q
 - decel: q=.26*u+.74*(1-(1-u)**3.4)
 - accel: q=.24*u+.76*u**3.7

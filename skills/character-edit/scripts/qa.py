@@ -5,17 +5,28 @@ Usage: qa.py <file.mp4> [--contact contact-sheet.jpg]
 Gates (references/quality-gates.md): 1080x1920, 60fps, -14..-11 LUFS,
 true peak <= -1 dBTP, no near-black segment >0.5s except a final blackout.
 Black check uses pix_th=0.04: pix_th=0.10 false-fails dark cinematic
-grades (Batman edit 2026-12-16: 1.72s of dark scene flagged as black),
-while 0.04 still catches a real gap (Dr Strange v1: 1.32s at 5.52-6.83s).
+grades (a past dark edit had 1.72s of dark scene flagged as black),
+while 0.04 still catches a real gap (a past v1 had 1.32s of black mid-edit).
 """
-import json, re, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
+if len(sys.argv) < 2:
+    sys.exit("usage: qa.py <file.mp4> [--contact contact-sheet.jpg]")
 f = sys.argv[1]
+if not os.path.isfile(f):
+    sys.exit(f"error: file not found: {f}")
+for tool in ("ffprobe", "ffmpeg"):
+    if shutil.which(tool) is None:
+        sys.exit(f"error: {tool} not found on PATH; install ffmpeg")
 contact = sys.argv[sys.argv.index("--contact") + 1] if "--contact" in sys.argv else "contact-sheet.jpg"
 fails = []
 
-probe = json.loads(subprocess.check_output(
-    ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f]))
+try:
+    probe = json.loads(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f],
+        stderr=subprocess.STDOUT, text=True))
+except subprocess.CalledProcessError as exc:
+    sys.exit(f"error: ffprobe failed: {(exc.output or '').strip()[-400:]}")
 video = next((s for s in probe["streams"] if s["codec_type"] == "video"), None)
 duration = float(probe["format"]["duration"])
 if not video:
@@ -57,9 +68,14 @@ for start, end, dur in re.findall(
     elif dur > 0.25 and end < duration - 0.05:
         print(f"  warn: dark segment {start:.2f}-{end:.2f}s ({dur:.2f}s), check contact sheet")
 
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f,
-                "-vf", "fps=2,scale=270:480,tile=8x6", "-frames:v", "1", contact], check=True)
-print(f"{contact} written")
+sheet = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f,
+                        "-vf", "fps=2,scale=270:480,tile=8x6",
+                        "-frames:v", "1", contact],
+                       capture_output=True, text=True)
+if sheet.returncode == 0 and os.path.exists(contact):
+    print(f"{contact} written")
+else:
+    fails.append(f"contact sheet failed: {sheet.stderr.strip()[-200:]}")
 
 if fails:
     print("QA FAIL:")

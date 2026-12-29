@@ -1,32 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Agent Skills - Shorts QA PASS/FAIL preflight gate for vertical video">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#062a2e"/>
-      <stop offset="0.55" stop-color="#0b3d42"/>
-      <stop offset="1" stop-color="#123a2a"/>
-    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#0d1a1e" stroke-width="1"/>
+    </pattern>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#2dd4bf"/>
       <stop offset="1" stop-color="#fb923c"/>
     </linearGradient>
   </defs>
-  <rect width="1280" height="400" fill="url(#bg)"/>
-  <g fill="none" stroke="#2dd4bf" stroke-opacity="0.18" stroke-width="2">
-    <circle cx="1120" cy="60" r="150"/>
-    <circle cx="1120" cy="60" r="100"/>
-    <circle cx="1120" cy="60" r="55"/>
-    <path d="M0 340 L320 300 L640 345 L960 295 L1280 340"/>
+  <rect width="1280" height="400" fill="#091215"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <rect x="0" y="0" width="10" height="400" fill="#2dd4bf"/>
+
+  <!-- left: identity + hero -->
+  <text x="64" y="104" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#e6f4f1">Agent Skills</text>
+  <text x="66" y="158" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#2dd4bf">Catch broken vertical video exports</text>
+  <text x="66" y="196" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#2dd4bf">before publishing.</text>
+  <text x="66" y="240" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#c7ddd8">Shorts QA measures the decoded file: dims, fps,</text>
+  <text x="66" y="270" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#c7ddd8">loudness (LUFS), true peak, captions. PASS/FAIL.</text>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">
+    <rect x="66" y="302" width="268" height="40" rx="20" fill="#2dd4bf"/>
+    <text x="92" y="328" fill="#042f2e">Local - no API key</text>
+    <rect x="350" y="302" width="196" height="40" rx="20" fill="#102125" stroke="#264046"/>
+    <text x="378" y="328" fill="#8fb3ad">Python 3 + ffmpeg</text>
+    <rect x="562" y="302" width="76" height="40" rx="20" fill="#fb923c"/>
+    <text x="584" y="328" fill="#431407">MIT</text>
   </g>
-  <rect x="72" y="78" width="72" height="10" rx="5" fill="url(#accent)"/>
-  <text x="72" y="168" font-family="Verdana, Geneva, sans-serif" font-size="76" font-weight="bold" fill="#f0fdfa">Agent Skills</text>
-  <text x="74" y="222" font-family="Verdana, Geneva, sans-serif" font-size="30" fill="#99f6e4">16 battle-tested playbooks for AI agents</text>
-  <text x="74" y="272" font-family="Verdana, Geneva, sans-serif" font-size="23" fill="#ccfbf1">Video edits · voice · outreach · launches · Discord · councils · Linux · APIs</text>
-  <g font-family="Verdana, Geneva, sans-serif" font-size="21" font-weight="bold">
-    <rect x="74" y="306" width="230" height="44" rx="22" fill="#fb923c"/>
-    <text x="100" y="335" fill="#431407">✓ QA gates built in</text>
-    <rect x="324" y="306" width="262" height="44" rx="22" fill="#134e4a" stroke="#2dd4bf"/>
-    <text x="350" y="335" fill="#99f6e4">Worked example each</text>
-    <rect x="606" y="306" width="150" height="44" rx="22" fill="#134e4a" stroke="#2dd4bf"/>
-    <text x="648" y="335" fill="#99f6e4">MIT</text>
+
+  <!-- right: terminal QA report (real demo findings) -->
+  <g>
+    <rect x="692" y="48" width="524" height="304" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
+    <line x1="694" y1="94" x2="1214" y2="94" stroke="#264046" stroke-width="2"/>
+    <circle cx="720" cy="71" r="8" fill="#f87171"/>
+    <circle cx="750" cy="71" r="8" fill="#fbbf24"/>
+    <circle cx="780" cy="71" r="8" fill="#4ade80"/>
+    <text x="806" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" fill="#8fb3ad">shorts_qa.py - synthetic demo</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19">
+      <text x="720" y="130" fill="#2dd4bf" font-weight="700">$ shorts_qa.py broken.mp4</text>
+      <text x="720" y="162" fill="#fca5a5">FAIL width 720 != expected 1080</text>
+      <text x="720" y="192" fill="#fca5a5">FAIL loudness -48.8 LUFS, target -14</text>
+      <text x="720" y="222" fill="#f87171" font-weight="700">FAIL - 3 error(s)   exit 1</text>
+      <text x="720" y="264" fill="#2dd4bf" font-weight="700">$ shorts_qa.py good.mp4 --strict</text>
+      <text x="720" y="296" fill="#e6f4f1">PASS dimensions 1080x1920</text>
+      <text x="720" y="326" fill="#4ade80" font-weight="700">PASS - 0 error(s)   exit 0</text>
+    </g>
   </g>
+  <rect x="64" y="366" width="1152" height="4" rx="2" fill="url(#accent)"/>
 </svg>

@@ -5,8 +5,10 @@ description: Build a standalone Three.js vertical (9:16, 1080x1920) animated sho
 
 # Three.js Short Scene (vertical, deterministic, one file)
 
-One self-contained HTML file that renders a 9:16 animated 3D scene: no build
-step, no external assets, Three.js from a CDN import map. The scene is a pure
+One HTML file that renders a 9:16 animated 3D scene: no build step and no
+external assets, but Three.js itself loads from a CDN import map, so the
+page needs internet access (or a local copy of Three.js) and a modern
+browser. It is not fully offline or dependency-free. The scene is a pure
 function of time, so any frame can be reproduced exactly with `seek(t)` -
 that is what makes frame-by-frame capture, contact sheets, and honest QA
 stills possible instead of "screenshot it and hope".
@@ -17,6 +19,13 @@ slider-crank piston). Copy it as the starting point and replace the rig, not
 the scaffolding. A full worked run is in
 [examples/example.md](examples/example.md).
 
+![Example scene captured headless at orbit, push-in, and cutaway presets](examples/preview.png)
+
+<sub>Headless Chromium capture of the bundled scene at deterministic
+seek times (orbit t=1.5s, push-in t=7.5s, cutaway t=4.5s). Three.js
+was served locally for the capture; the shipped file loads it from a
+CDN. Not browser-tested in CI.</sub>
+
 ## When to use / when not to
 
 - Use when: a short vertical 3D visual, a mechanism/process demo, a product
@@ -24,13 +33,13 @@ the scaffolding. A full worked run is in
 - Don't use when: the job is editing existing footage (use a video-editing
   workflow), a full game/interactive app (use a real project scaffold), or a
   photoreal render (use a path tracer / DCC tool - this skill trades realism
-  for speed, determinism, and zero setup).
+  for speed and determinism; setup is a browser plus CDN access).
 
 ## One-command usage
 
 ```bash
-# Install this skill into your agent (replace with the repo you cloned from):
-npx skills add <owner>/<repo> --skill threejs-short-scene
+# Install this skill into your agent:
+npx skills add s5xv6/agent-skills --skill threejs-short-scene
 
 # Or just run the bundled example scene:
 python3 -m http.server 8000 --directory skills/threejs-short-scene/examples
@@ -147,15 +156,25 @@ say the check was syntax/review-only and name what still needs a visual pass.
 
 ## Agent compatibility
 
-Plain Markdown + one HTML file, so it works anywhere an agent reads files:
+Plain Markdown + one HTML file. Install discovery was verified via the
+Agent Skills standard route (`npx skills add`); the workflow was not
+separately end-to-end tested inside each agent below, and the example
+scene was syntax-checked with Node and reviewed, not browser-rendered in
+CI:
 
 - **Claude Code / Codex / Gemini CLI / OpenCode:** install with
-  `npx skills add <owner>/<repo> --skill threejs-short-scene`, or copy this
+  `npx skills add s5xv6/agent-skills --skill threejs-short-scene`, or copy this
   folder into the agent's skills directory; the agent follows this file.
-- **Cursor / Copilot:** reference this `SKILL.md` from your rules/instructions
-  file, or paste the workflow section into the chat; the example scene is the
-  template to adapt.
-- No agent-specific APIs are used; the deliverable runs in any modern browser.
+- **Cursor / Copilot:** install via the same standard route if your
+  version supports it, otherwise reference this `SKILL.md` from your
+  rules/instructions file, or paste the workflow section into the chat;
+  the example scene is the template to adapt. This fallback route is
+  untested.
+- No agent-specific APIs are used. Requirements: a modern browser with
+  WebGL, internet access for the pinned Three.js CDN import (or vendor
+  Three.js locally), Python 3 only for the optional local preview server,
+  and ffmpeg only if assembling captured frames into video. Node is
+  optional, for `node --check` syntax checking.
 
 ## Example
 

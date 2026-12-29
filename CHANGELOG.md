@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased - 2026-12-30 overhaul
+
+- README rebuilt around the Shorts QA flagship: 60-second no-agent
+  quickstart, real demo capture (GIF/still/MP4 from synthetic fixtures),
+  proof table with reproduce commands, honest compatibility matrix,
+  catalog reorganized with non-core skills under Other workflows.
+- New banner and 1280x640 social preview (terminal QA-report style).
+- Three.js example preview captured in headless Chromium (orbit /
+  push-in / cutaway); multi-agent council flow diagram added.
+- Accuracy pass across all 16 skills: dependency wording corrected
+  (ffmpeg required for video checks), per-skill Requirements sections,
+  personal/project residue removed, helper-script error handling
+  hardened (missing file / bad input now exits non-zero with a clear
+  message instead of a traceback or a silent pass).
+- Launch gates documented in CONTRIBUTING (delay rather than ship a
+  false PASS); focused Shorts QA issue template; generated
+  `demo-output/` gitignored; stale unreferenced `assets/demo.svg`
+  removed.
+
 ## v1.1.0 - 2026-12-30
 
 - New executable skills (16 total): `shorts-qa` (stdlib+ffmpeg Shorts QA CLI

@@ -4,8 +4,15 @@
 drive a piston up and down. I want stills I can drop into a presentation,
 plus the option to capture frames for a video later."
 
-**Deliverable:** [scene.html](scene.html) - one standalone file, 12-second
+**Deliverable:** [scene.html](scene.html) - one HTML file (Three.js loads from a CDN, so it needs internet or a local Three.js copy), 12-second
 seamless loop, 9:16 stage, no assets to download.
+
+![Scene captured headless at orbit, push-in, and cutaway presets](preview.png)
+
+Headless Chromium capture at deterministic seek times (orbit t=1.5s,
+push-in t=7.5s, cutaway t=4.5s), Three.js served locally for the
+capture. The captions and meta line in each frame are the scene's own
+HUD, so the capture also proves the seek landed on the intended beat.
 
 ## Beat sheet (written before any code)
 

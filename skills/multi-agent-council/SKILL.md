@@ -5,6 +5,14 @@ description: Set up a council of free or low-cost AI assistants that can wake, a
 
 # Multi-Agent Council
 
+![Council flow: brief, vet every seat, round 1 positions, challenge round, revise and rank, synthesis](assets/council-flow.svg)
+
+The shape of a run: brief with hard constraints, vet every seat
+(wake/persistence/internet), positions posted in one group, a
+challenge round with a dissent seat, revision and ranking with honest
+odds, then a synthesis that names what the debate changed. The
+sections below are the operating rules behind each box.
+
 ## Vet each member before joining anything
 
 - Check the current official docs or signup flow before claiming an assistant can or cannot join, including supported countries and phone numbers, free limits, card requirements, and whether a paid agent's usage would be burned. When the user asks whether you are sure, search and show what you found instead of repeating the guess.
@@ -67,6 +75,10 @@ description: Set up a council of free or low-cost AI assistants that can wake, a
 - Keep a council log: members and their gates, brief as sent, round deadline, who answered, objections that survived, and the final ranking. The next debate starts from that log instead of re-litigating settled options or re-vetting members from memory.
 
 - Rotate the dissent role between members across debates, and occasionally brief one round with a deliberately different framing, such as the cheapest test first or the option that needs no new account. A fixed dissenter and a fixed framing produce a fixed argument.
+
+## Requirements
+
+Two or more assistant accounts/services that pass the wake, persistence, and internet gates, plus a bridge (chat/webhook/API) between them. Free tiers, country/phone limits, and usage costs vary per provider - verify before setup.
 
 ## Example
 

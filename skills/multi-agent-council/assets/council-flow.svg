@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Multi-agent council flow: brief, vet members, round 1 positions, challenge round, revise and rank, synthesis">
+  <defs>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#0d1a1e" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#091215"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+  <rect x="0" y="0" width="10" height="700" fill="#2dd4bf"/>
+
+  <text x="56" y="72" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#e6f4f1">Multi-Agent Council</text>
+  <text x="58" y="108" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#8fb3ad">Free assistants that wake, argue in one group, and get challenged - not blind parallel answers.</text>
+
+  <!-- row 1 -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <g>
+      <rect x="56" y="150" width="336" height="150" rx="14" fill="#101d21" stroke="#2dd4bf" stroke-width="2"/>
+      <text x="82" y="196" font-size="24" font-weight="700" fill="#2dd4bf">1. Brief</text>
+      <text x="82" y="230" font-size="19" fill="#e6f4f1">Hard constraints, full arsenal,</text>
+      <text x="82" y="258" font-size="19" fill="#e6f4f1">what is already decided.</text>
+      <text x="82" y="286" font-size="17" fill="#8fb3ad">New options, not a re-pick.</text>
+    </g>
+    <g>
+      <rect x="432" y="150" width="336" height="150" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
+      <text x="458" y="196" font-size="24" font-weight="700" fill="#e6f4f1">2. Vet every seat</text>
+      <text x="458" y="230" font-size="19" fill="#e6f4f1">Wake test, persistent identity,</text>
+      <text x="458" y="258" font-size="19" fill="#e6f4f1">internet + joining tool.</text>
+      <text x="458" y="286" font-size="17" fill="#8fb3ad">A ping is not a wake-up.</text>
+    </g>
+    <g>
+      <rect x="808" y="150" width="336" height="150" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
+      <text x="834" y="196" font-size="24" font-weight="700" fill="#e6f4f1">3. Round 1: positions</text>
+      <text x="834" y="230" font-size="19" fill="#e6f4f1">Every member posts in the</text>
+      <text x="834" y="258" font-size="19" fill="#e6f4f1">group, where others can see it.</text>
+      <text x="834" y="286" font-size="17" fill="#8fb3ad">Quorum + deadline set up front.</text>
+    </g>
+    <!-- row 2 (snake back) -->
+    <g>
+      <rect x="808" y="360" width="336" height="150" rx="14" fill="#101d21" stroke="#fb923c" stroke-width="2"/>
+      <text x="834" y="406" font-size="24" font-weight="700" fill="#fb923c">4. Challenge round</text>
+      <text x="834" y="440" font-size="19" fill="#e6f4f1">One seat argues against the rest.</text>
+      <text x="834" y="468" font-size="19" fill="#e6f4f1">Claims get checked, not repeated.</text>
+      <text x="834" y="496" font-size="17" fill="#8fb3ad">Dissent is the point.</text>
+    </g>
+    <g>
+      <rect x="432" y="360" width="336" height="150" rx="14" fill="#101d21" stroke="#264046" stroke-width="2"/>
+      <text x="458" y="406" font-size="24" font-weight="700" fill="#e6f4f1">5. Revise + rank</text>
+      <text x="458" y="440" font-size="19" fill="#e6f4f1">Survivors ranked with odds,</text>
+      <text x="458" y="468" font-size="19" fill="#e6f4f1">cost, and the cheapest test.</text>
+      <text x="458" y="496" font-size="17" fill="#8fb3ad">No guaranteed-income promises.</text>
+    </g>
+    <g>
+      <rect x="56" y="360" width="336" height="150" rx="14" fill="#101d21" stroke="#4ade80" stroke-width="2"/>
+      <text x="82" y="406" font-size="24" font-weight="700" fill="#4ade80">6. Synthesis</text>
+      <text x="82" y="440" font-size="19" fill="#e6f4f1">What the debate changed,</text>
+      <text x="82" y="468" font-size="19" fill="#e6f4f1">which objections survived,</text>
+      <text x="82" y="496" font-size="19" fill="#e6f4f1">one decision for the owner.</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#2dd4bf" stroke-width="3" fill="none">
+    <line x1="396" y1="225" x2="426" y2="225" marker-end="url(#arrow)"/>
+    <line x1="772" y1="225" x2="802" y2="225" marker-end="url(#arrow)"/>
+    <line x1="976" y1="304" x2="976" y2="354" marker-end="url(#arrow)"/>
+    <line x1="802" y1="435" x2="772" y2="435" marker-end="url(#arrow)"/>
+    <line x1="426" y1="435" x2="396" y2="435" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- rules strip -->
+  <rect x="56" y="556" width="1088" height="96" rx="14" fill="#0d1a1e" stroke="#264046" stroke-width="2"/>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#c7ddd8">
+    <text x="82" y="596">Silent member past deadline = degraded council, declared out loud - rounds continue, debugging goes to background.</text>
+    <text x="82" y="628">Paid-agent usage is never a council seat. Secrets never enter the brief, the group, or the log.</text>
+  </g>
+</svg>

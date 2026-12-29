@@ -7,7 +7,7 @@ framework can read and adapt them. Each skill is a self-contained workflow
 with **verification gates** — the agent has to prove the work is done before
 claiming it — plus a **worked example** showing a full run end to end.
 
-[![Validate skills](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml)
+[![Validate skills](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
 ![Skills: 16](https://img.shields.io/badge/skills-16-orange.svg)
 
@@ -66,9 +66,9 @@ expensive way.
 into your agent's skills directory:
 
 ```bash
-npx skills add s5xv/agent-skills   # Agent Skills standard: Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode
+npx skills add s5xv6/agent-skills   # Agent Skills standard: Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode
 # or manually:
-git clone https://github.com/s5xv/agent-skills.git
+git clone https://github.com/s5xv6/agent-skills.git
 cp -r agent-skills/skills/tiktok-edit ~/.your-agent/skills/
 ```
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Contributing guide
-    url: https://github.com/s5xv/agent-skills/blob/main/CONTRIBUTING.md
+    url: https://github.com/s5xv6/agent-skills/blob/main/CONTRIBUTING.md
     about: How to add a skill — verification gates and a worked example are mandatory.
   - name: Skill template
-    url: https://github.com/s5xv/agent-skills/blob/main/templates/SKILL.template.md
+    url: https://github.com/s5xv6/agent-skills/blob/main/templates/SKILL.template.md
     about: Start a new skill from this template.

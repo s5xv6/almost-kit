@@ -1,11 +1,14 @@
-# Agent Skills
+# AlmostKit
 
-![Agent Skills - Shorts QA PASS/FAIL preflight gate for vertical video](assets/banner.svg)
+![AlmostKit - Shorts QA PASS/FAIL preflight gate for vertical video](assets/banner.svg)
 
-[![Validate skills](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/agent-skills/actions/workflows/validate.yml)
+[![Validate skills](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
 
 **Catch broken vertical video exports before publishing. Local, configurable, no API key.**
+
+AlmostKit is the open-source toolkit from **AlmostForge**, the developer
+identity behind these workflows. Shorts QA is the flagship tool.
 
 The flagship here is **Shorts QA**: one Python CLI (stdlib only, plus
 ffmpeg/ffprobe for the video checks) that measures your actual exported
@@ -33,8 +36,8 @@ Still: [assets/shorts-qa-demo.png](assets/shorts-qa-demo.png) - video:
 Requirements: Python 3.9+ and ffmpeg/ffprobe on PATH.
 
 ```bash
-git clone https://github.com/s5xv6/agent-skills.git
-cd agent-skills
+git clone https://github.com/s5xv6/almost-kit.git
+cd almost-kit
 bash skills/shorts-qa/examples/make_demo.sh
 ```
 
@@ -54,8 +57,8 @@ python3 skills/shorts-qa/tools/shorts_qa.py your-short.mp4 --json   # for pipeli
 ## Install into your agent
 
 ```bash
-npx skills add s5xv6/agent-skills                    # all 16 skills
-npx skills add s5xv6/agent-skills --skill shorts-qa  # just the flagship
+npx skills add s5xv6/almost-kit                    # all 16 skills
+npx skills add s5xv6/almost-kit --skill shorts-qa  # just the flagship
 ```
 
 The `npx` route needs Node.js. Or clone and copy any skill folder into
@@ -91,7 +94,7 @@ watching the video once; it does not replace it. Details:
 | Checker behavior is tested, video tests cannot silently skip | 23 shorts-qa tests; CI sets `SHORTS_QA_REQUIRE_FFMPEG=1` so missing ffmpeg fails loudly | `SHORTS_QA_REQUIRE_FFMPEG=1 python3 -m unittest discover -s skills/shorts-qa/tests -v` |
 | Storyboard validator works | 8 tests | `python3 -m unittest discover -s skills/edu-explainer-storyboard/tools -p 'test_*.py' -v` |
 | Repo structure, links, and secret formats are checked | Validator passes on all 16 skills | `python3 scripts/validate_skills.py` |
-| Skills install through the standard route | `npx skills add s5xv6/agent-skills` discovers and installs 16/16 (install-format compatibility, not per-agent workflow testing) | `npx skills add s5xv6/agent-skills` |
+| Skills install through the standard route | `npx skills add s5xv6/almost-kit` discovers and installs 16/16 (install-format compatibility, not per-agent workflow testing) | `npx skills add s5xv6/almost-kit` |
 | The Three.js example scene actually renders | Headless Chromium capture below, deterministic `seek(t)` frames | [scene.html](skills/threejs-short-scene/examples/scene.html) |
 
 CI runs the validator, both test suites, and the demo on Ubuntu

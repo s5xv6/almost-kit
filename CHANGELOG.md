@@ -2,6 +2,11 @@
 
 ## Unreleased - 2026-12-30 overhaul
 
+- Rebranded: repository renamed `agent-skills` to `almost-kit`
+  (AlmostKit, from AlmostForge; Shorts QA remains the flagship).
+  Old GitHub URLs redirect to the new name. Install with
+  `npx skills add s5xv6/almost-kit`.
+
 - README rebuilt around the Shorts QA flagship: 60-second no-agent
   quickstart, real demo capture (GIF/still/MP4 from synthetic fixtures),
   proof table with reproduce commands, honest compatibility matrix,

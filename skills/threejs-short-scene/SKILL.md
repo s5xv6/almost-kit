@@ -39,7 +39,7 @@ CDN. Not browser-tested in CI.</sub>
 
 ```bash
 # Install this skill into your agent:
-npx skills add s5xv6/agent-skills --skill threejs-short-scene
+npx skills add s5xv6/almost-kit --skill threejs-short-scene
 
 # Or just run the bundled example scene:
 python3 -m http.server 8000 --directory skills/threejs-short-scene/examples
@@ -163,7 +163,7 @@ scene was syntax-checked with Node and reviewed, not browser-rendered in
 CI:
 
 - **Claude Code / Codex / Gemini CLI / OpenCode:** install with
-  `npx skills add s5xv6/agent-skills --skill threejs-short-scene`, or copy this
+  `npx skills add s5xv6/almost-kit --skill threejs-short-scene`, or copy this
   folder into the agent's skills directory; the agent follows this file.
 - **Cursor / Copilot:** install via the same standard route if your
   version supports it, otherwise reference this `SKILL.md` from your

@@ -79,7 +79,7 @@ Before any public launch post or release announcement:
    stated as tested (Ubuntu CI plus local Linux) with macOS and
    Windows labelled untested until tested.
 5. **Fresh-clone install proof.** From a clean directory: `npx skills
-   add s5xv6/agent-skills` discovers and installs all 16 skills; the
+   add s5xv6/almost-kit` discovers and installs all 16 skills; the
    single-skill form (`--skill shorts-qa`) works; the checker runs
    from the cloned path shown in the README, copy-pasted exactly.
 6. **Demo honesty.** Any demo GIF, video, or screenshot shows a real

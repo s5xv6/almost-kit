@@ -30,7 +30,7 @@ Validator: `tools/storyboard_check.py` (Python 3, standard library only).
 
 ```bash
 # Install this skill into your agent:
-npx skills add s5xv6/agent-skills --skill edu-explainer-storyboard
+npx skills add s5xv6/almost-kit --skill edu-explainer-storyboard
 
 # Validate a storyboard (JSON spec or Markdown beat table):
 python3 skills/edu-explainer-storyboard/tools/storyboard_check.py storyboard.json
@@ -153,7 +153,7 @@ workflow was not separately end-to-end tested inside each agent below.
 The checker is tested in CI on Ubuntu (Python 3.12) and locally:
 
 - **Claude Code / Codex / Gemini CLI / OpenCode:** install with
-  `npx skills add s5xv6/agent-skills --skill edu-explainer-storyboard`, or copy
+  `npx skills add s5xv6/almost-kit --skill edu-explainer-storyboard`, or copy
   this folder into the agent's skills directory; the agent follows this
   file and runs the checker itself.
 - **Cursor / Copilot:** install via the same standard route if your

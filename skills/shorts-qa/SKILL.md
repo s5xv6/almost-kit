@@ -20,14 +20,14 @@ and text parked under platform UI.
 With the Agent Skills CLI:
 
 ```bash
-npx skills add s5xv6/agent-skills
+npx skills add s5xv6/almost-kit
 ```
 
 Or clone and copy the folder into your agent's skills directory:
 
 ```bash
-git clone https://github.com/s5xv6/agent-skills
-cp -r agent-skills/skills/shorts-qa ~/.claude/skills/   # path varies by agent
+git clone https://github.com/s5xv6/almost-kit
+cp -r almost-kit/skills/shorts-qa ~/.claude/skills/   # path varies by agent
 ```
 
 No install is needed to run the checker itself - just Python 3 and ffmpeg:

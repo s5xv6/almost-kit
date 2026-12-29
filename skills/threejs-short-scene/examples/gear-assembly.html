@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js vertical short scene - three-gear assembly</title>
+<!--
+  Mechanical gear assembly: a motor drives a 16-tooth input gear,
+a 22-tooth idler flips the direction, and a 12-tooth output gear
+turns 1.33x faster than the input, same direction. Speeds and
+centre distances are derived from the tooth counts, not faked.
+
+  Standalone example for the threejs-short-scene skill. No build step and no
+  external assets; Three.js itself loads from a pinned CDN import map, so the
+  page needs internet access or a local Three.js copy (see the matching .md
+  file for the local option). All geometry is procedural and original.
+
+  Run it:
+    python3 -m http.server 8000 --directory skills/threejs-short-scene/examples
+    open http://localhost:8000/gear-assembly.html
+
+  URL parameters (all optional):
+    ?t=2.5          start paused at t=2.5s (deterministic frame capture)
+    ?cam=orbit      camera preset: orbit | push | detail (keys 1/2/3 too;
+                    cam=cutaway is accepted as an alias for detail)
+    ?playing=0      start paused (playing=1 to force play)
+    ?quality=low    pixelRatio 1, shadows off (low-end devices / fast capture)
+    ?safe=1         show a 9:16 safe-zone overlay
+
+  Frame capture from a headless browser or devtools console:
+    window.seek(3.25)        renders exactly the frame at t=3.25s, every time
+    window.__duration        loop length in seconds
+    window.setCameraPreset('detail')
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #101418; overflow: hidden;
+               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  /* The stage is always exactly 9:16, letterboxed inside the window. */
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+           background: #161c22; box-shadow: 0 0 0 1px #2a333d; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px;
+         color: #e8eef4; font-size: 13px; line-height: 1.45;
+         background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+  #caption { font-size: 19px; font-weight: 650; margin-bottom: 4px; }
+  #meta { opacity: .85; font-variant-numeric: tabular-nums; }
+  #buttons { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
+  #buttons button { pointer-events: auto; cursor: pointer; border: 1px solid #3a4654;
+    background: rgba(16,20,24,.75); color: #e8eef4; border-radius: 8px;
+    padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  #buttons button[aria-pressed="true"] { background: #2f6f8f; border-color: #2f6f8f; }
+  /* Optional safe-zone guide: keep key action inside the dashed box so
+     platform UI (top bar, bottom caption area, side buttons) cannot cover it. */
+  #safe { position: absolute; inset: 12% 8% 18% 8%; border: 2px dashed rgba(255,210,90,.8);
+          display: none; pointer-events: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="safe"></div>
+  <div id="buttons"></div>
+  <div id="hud">
+    <div id="caption"></div>
+    <div id="meta"></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ------------------------------------------------------------------ setup */
+const params = new URLSearchParams(location.search);
+const lowQuality = params.get('quality') === 'low';
+let playing = params.get('playing') !== '0' && !params.has('t');
+let time = Number.parseFloat(params.get('t') ?? '0') || 0;
+
+const stage = document.getElementById('stage');
+const captionEl = document.getElementById('caption');
+const metaEl = document.getElementById('meta');
+const buttonsEl = document.getElementById('buttons');
+if (params.get('safe') === '1') document.getElementById('safe').style.display = 'block';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+// Cap pixel ratio: full devicePixelRatio on a 1080x1920 target is the single
+// biggest perf cost on low-end GPUs. 2 is plenty; 1 for quality=low.
+renderer.setPixelRatio(lowQuality ? 1 : Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = !lowQuality;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x161c22);
+scene.fog = new THREE.Fog(0x161c22, 18, 34);
+
+const camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 100);
+
+/* ------------------------------------------------- 3-point lighting preset */
+// Key: warm, casts the only shadow. Fill: cool + soft, lifts the shadows.
+// Rim: colored, from behind, separates the mechanism from the backdrop.
+// A rig may reposition or retint these, but keep one shadow caster.
+const key = new THREE.DirectionalLight(0xffe3c0, 3.8);
+key.position.set(4, 6, 6);
+key.castShadow = !lowQuality;
+key.shadow.mapSize.set(1024, 1024);        // 1024 is enough at 1080 wide
+key.shadow.camera.left = -5; key.shadow.camera.right = 5;
+key.shadow.camera.top = 6;   key.shadow.camera.bottom = -5;
+scene.add(key);
+
+const fill = new THREE.HemisphereLight(0xbcd6ff, 0x3a2f22, 1.35);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0x6fc3ff, 2.0);
+rim.position.set(-5, 3, -6);
+scene.add(rim);
+
+/* ------------------------------------------------------------- materials */
+const MAT = {
+  brass:  new THREE.MeshStandardMaterial({ color: 0xdda94f, metalness: 0.85, roughness: 0.35 }),
+  steel:  new THREE.MeshStandardMaterial({ color: 0xbccdd9, metalness: 0.9,  roughness: 0.3 }),
+  accent: new THREE.MeshStandardMaterial({ color: 0xd95f43, metalness: 0.4,  roughness: 0.45 }),
+  teal:   new THREE.MeshStandardMaterial({ color: 0x2e8f86, metalness: 0.5,  roughness: 0.4 }),
+  dark:   new THREE.MeshStandardMaterial({ color: 0x2b333c, metalness: 0.3,  roughness: 0.8 }),
+  plate:  new THREE.MeshStandardMaterial({ color: 0x2c3641, metalness: 0.2,  roughness: 0.9 }),
+  glass:  new THREE.MeshStandardMaterial({ color: 0x9fd4e8, metalness: 0.1,  roughness: 0.15,
+                                           transparent: true, opacity: 0.22 }),
+};
+
+/* ---------------------------------------------------------------- helpers */
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+function smoothstep(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+// 0 before a, eases to 1 at b, holds, eases back to 0 between c and d.
+function pulse(t, a, b, c, d) {
+  return smoothstep((t - a) / (b - a)) * (1 - smoothstep((t - c) / (d - c)));
+}
+
+function box(w, h, d, material, x = 0, y = 0, z = 0) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+// Cylinder whose axis runs along Z (facing the viewer), the common case here.
+function disc(radius, depth, material, x = 0, y = 0, z = 0, segments = 36) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, segments), material);
+  mesh.rotation.x = Math.PI / 2;
+  mesh.position.set(x, y, z);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+// Cylinder whose axis runs along Y (upright).
+function post(radius, height, material, x = 0, y = 0, z = 0, segments = 28) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, segments), material);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+// Hex bolt head facing the viewer, with a short shaft behind it.
+function bolt(radius = 0.09, material = MAT.steel) {
+  const group = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, radius * 0.8, 6), material);
+  head.rotation.x = Math.PI / 2;
+  head.castShadow = true;
+  group.add(head);
+  return group;
+}
+
+/* Gear outline as an extruded 2D shape: 4 points per tooth
+   (root, tip, tip, root), plus a centre hole for the shaft. */
+function gearGeometry(pitchRadius, teeth, thickness) {
+  const tip = pitchRadius * 1.12;
+  const root = pitchRadius * 0.88;
+  const step = (Math.PI * 2) / teeth;
+  const shape = new THREE.Shape();
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    const pts = [
+      [root, a], [tip, a + step * 0.28], [tip, a + step * 0.52], [root, a + step * 0.8],
+    ];
+    for (const [r, ang] of pts) {
+      const x = Math.cos(ang) * r, y = Math.sin(ang) * r;
+      if (i === 0 && ang === a) shape.moveTo(x, y); else shape.lineTo(x, y);
+    }
+  }
+  shape.closePath();
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, pitchRadius * 0.2, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false });
+  geo.translate(0, 0, -thickness / 2);
+  return geo;
+}
+
+function makeGear(pitchRadius, teeth, thickness, material, markerMaterial = MAT.accent) {
+  const group = new THREE.Group();
+  const wheel = new THREE.Mesh(gearGeometry(pitchRadius, teeth, thickness), material);
+  wheel.castShadow = wheel.receiveShadow = true;
+  group.add(wheel);
+  const hub = disc(pitchRadius * 0.3, thickness * 1.7, MAT.dark);
+  group.add(hub);
+  // One painted marker dot, so rotation speed is readable in stills.
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(pitchRadius * 0.09, 12, 12), markerMaterial);
+  dot.position.set(pitchRadius * 0.68, 0, thickness * 0.62);
+  group.add(dot);
+  // Lightening holes read as machined detail and make rotation obvious.
+  if (pitchRadius > 0.7) {
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 + 0.4;
+      const holeDot = disc(pitchRadius * 0.13, thickness * 1.04, MAT.dark,
+        Math.cos(a) * pitchRadius * 0.52, Math.sin(a) * pitchRadius * 0.52, 0, 20);
+      group.add(holeDot);
+    }
+  }
+  return group;
+}
+
+/* Text label sprite drawn on a canvas at runtime: procedural, no font files,
+   no external assets. Sprites always face the camera. */
+function labelSprite(text, accent = '#ffd25a') {
+  const canvas = document.createElement('canvas');
+  canvas.width = 384; canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgba(10,16,22,0.82)';
+  ctx.strokeStyle = accent; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(4, 4, 376, 88, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e8eef4';
+  ctx.font = '600 40px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 192, 50);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
+  sprite.scale.set(1.5, 0.375, 1);
+  return sprite;
+}
+
+/* Two-point line whose endpoints are rewritten each frame from t.
+   Used for leader lines in diagram-style scenes. */
+function leaderLine(color = 0xffd25a) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+  line.frustumCulled = false;
+  return line;
+}
+function setLine(line, x1, y1, z1, x2, y2, z2) {
+  const pos = line.geometry.attributes.position;
+  pos.setXYZ(0, x1, y1, z1);
+  pos.setXYZ(1, x2, y2, z2);
+  pos.needsUpdate = true;
+}
+
+/* ================================================================ the rig
+   Mechanical gear assembly, stacked vertically to fit the 9:16 stage.
+   A finned motor at the base drives the input gear; an idler gear flips
+   the direction; the smaller output gear turns faster. Every angle is
+   derived from the tooth counts, and centre distances equal the sum of
+   pitch radii, so the teeth genuinely mesh. */
+const DURATION = 12;                       // seconds; the scene loops seamlessly
+const PRESETS = [['orbit', '1 Orbit'], ['push', '2 Push-in'], ['detail', '3 Mesh detail']];
+const CAPTIONS = [
+  [0, 'Motor drives the 16-tooth input gear.'],
+  [3, 'The 22-tooth idler flips the direction.'],
+  [6, 'Output: 12 teeth, so it turns 1.33x faster.'],
+  [9, 'Same direction as the input. That is the idler.'],
+];
+
+const rig = new THREE.Group();             // everything that is "the machine"
+scene.add(rig);
+
+// Back plate, side rails and base: shadows land here, frame reads as a rig.
+rig.add(box(4.4, 7.6, 0.18, MAT.plate, 0, 0, -0.85));
+rig.add(box(0.28, 7.6, 0.9, MAT.dark, -1.85, 0, -0.35));
+rig.add(box(0.28, 7.6, 0.9, MAT.dark, 1.85, 0, -0.35));
+rig.add(box(4.4, 0.35, 2.2, MAT.dark, 0, -3.75, 0));
+for (const sx of [-1, 1]) {
+  for (const sy of [-3.4, 3.4]) {
+    const b = bolt(0.1);
+    b.position.set(sx * 1.85, sy, 0.16);
+    rig.add(b);
+  }
+}
+
+// Gear train. Module is constant, so pitch radius is proportional to teeth:
+// r = teeth * 0.05. Centre distance between neighbours = sum of radii.
+const TEETH = { input: 16, idler: 22, output: 12 };
+const R = { input: TEETH.input * 0.05, idler: TEETH.idler * 0.05, output: TEETH.output * 0.05 };
+const Y = { input: -2.05 };
+Y.idler = Y.input + R.input + R.idler;     // -0.15
+Y.output = Y.idler + R.idler + R.output;   //  1.55
+
+const gearInput = makeGear(R.input, TEETH.input, 0.36, MAT.brass);
+gearInput.position.set(0, Y.input, 0);
+rig.add(gearInput);
+const gearIdler = makeGear(R.idler, TEETH.idler, 0.36, MAT.steel, MAT.teal);
+gearIdler.position.set(0, Y.idler, 0);
+rig.add(gearIdler);
+const gearOutput = makeGear(R.output, TEETH.output, 0.36, MAT.accent, MAT.brass);
+gearOutput.position.set(0, Y.output, 0);
+rig.add(gearOutput);
+
+// Shafts and bearing blocks behind each gear, bolted to the back plate.
+for (const name of ['input', 'idler', 'output']) {
+  rig.add(disc(0.34, 0.3, MAT.dark, 0, Y[name], -0.55, 28));
+  rig.add(disc(0.13, 1.5, MAT.steel, 0, Y[name], -0.1, 20));
+  const cap = bolt(0.14, MAT.brass);
+  cap.position.set(0, Y[name], 0.42);
+  rig.add(cap);
+}
+
+// Finned motor under the input gear, shaft aligned with the input axle.
+const motor = new THREE.Group();
+motor.position.set(0, -3.25, -0.1);
+motor.add(box(1.7, 0.95, 1.1, MAT.teal));
+for (let i = 0; i < 6; i++) {
+  motor.add(box(1.86, 0.09, 1.2, MAT.dark, 0, -0.38 + i * 0.16, 0));
+}
+motor.add(post(0.16, 0.5, MAT.steel, 0, 0.68, 0.1, 20));
+rig.add(motor);
+
+// Output pointer and dial ring above the output gear: the readable payoff.
+const dial = new THREE.Group();
+dial.position.set(0, 2.85, 0);
+const dialRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.045, 12, 48), MAT.steel);
+dialRing.castShadow = true;
+dial.add(dialRing);
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  const tick = box(0.045, i % 3 === 0 ? 0.2 : 0.12, 0.05, MAT.brass,
+    Math.cos(a) * 0.52, Math.sin(a) * 0.52, 0.02);
+  tick.rotation.z = a + Math.PI / 2;
+  dial.add(tick);
+}
+rig.add(dial);
+const pointer = new THREE.Group();
+pointer.position.copy(dial.position);
+const needle = box(0.07, 0.48, 0.05, MAT.accent, 0, 0.2, 0.08);
+pointer.add(needle);
+pointer.add(disc(0.11, 0.12, MAT.dark, 0, 0, 0.08, 20));
+rig.add(pointer);
+// Short belt run from the output shaft up to the dial axle (visual link).
+rig.add(box(0.1, Y.output > 0 ? 1.3 : 1.3, 0.06, MAT.dark, 0.34, 2.2, -0.3));
+rig.add(box(0.1, 1.3, 0.06, MAT.dark, -0.34, 2.2, -0.3));
+
+// Front glass guard: slides away in the detail preset.
+const guard = box(4.4, 7.6, 0.06, MAT.glass.clone(), 0, 0, 0.95);
+guard.material.opacity = 0.1;
+guard.castShadow = false;
+rig.add(guard);
+
+function updateScene(t, phase) {
+  // Input: exactly 2 turns per loop, so the loop point has no jump.
+  const angleInput = phase * Math.PI * 2 * 2;
+  // Meshing: neighbour angle = -angle * (teethA / teethB) plus a small phase
+  // offset chosen so a tooth centre meets a gap centre at the contact point
+  // (derived from the tooth profile in gearGeometry, verified in preview).
+  const angleIdler = -angleInput * (TEETH.input / TEETH.idler) + 0.017;
+  const angleOutput = angleInput * (TEETH.input / TEETH.output) + 0.031;
+  gearInput.rotation.z = angleInput;
+  gearIdler.rotation.z = angleIdler;
+  gearOutput.rotation.z = angleOutput;
+  pointer.rotation.z = angleOutput;        // dial reads output speed directly
+}
+
+function cameraFor(preset, t, phase) {
+  if (preset === 'push') {
+    const k = smoothstep(phase / 0.7);     // push in, then hold
+    guard.position.x = 0; guard.material.opacity = 0.1;
+    return {
+      pos: [lerp(-1.4, 0.7, k), lerp(-0.6, 0.9, k), lerp(12, 8.2, k)],
+      look: [0, lerp(-0.3, 0.7, k), 0],
+    };
+  }
+  if (preset === 'detail') {
+    // Close on the idler/output mesh point; guard slides off and back.
+    const k = pulse(t, 0, DURATION * 0.2, DURATION * 0.8, DURATION);
+    guard.position.x = k * 3.6;
+    guard.material.opacity = 0.1 * (1 - k) + 0.02;
+    return { pos: [2.2, 1.15, 6.4], look: [0, 0.95, 0] };
+  }
+  // orbit: gentle azimuth swing on a sine phase, loops cleanly.
+  const az = 0.5 * Math.sin(phase * Math.PI * 2);
+  guard.position.x = 0; guard.material.opacity = 0.1;
+  return {
+    pos: [Math.sin(az) * 11, 0.6 + 0.5 * Math.sin(phase * Math.PI * 4), Math.cos(az) * 11],
+    look: [0, -0.1, 0],
+  };
+}
+
+/* ------------------------------------------------- deterministic animation */
+// EVERYTHING animated is a pure function of t. No accumulated state, no clock
+// reads inside update(): seek(t) always renders the identical frame, which
+// is what makes frame-by-frame capture (and honest QA stills) possible.
+let camPreset = 'orbit';
+{
+  const requested = params.get('cam');
+  const normalized = requested === 'cutaway' ? 'detail' : requested;
+  if (PRESETS.some(([name]) => name === normalized)) camPreset = normalized;
+}
+
+function update(t) {
+  const wrapped = ((t % DURATION) + DURATION) % DURATION;
+  const phase = wrapped / DURATION;                 // 0..1 over the loop
+
+  /* Camera presets are also pure functions of t, so captures are repeatable.
+     Switching preset by button/key is instant by design: a wall-clock blend
+     would make seek(t) depend on when you pressed the key. cameraFor runs
+     first because a rig may key scene state off the preset (for example a
+     clipping plane that only the section preset sweeps). */
+  const view = cameraFor(camPreset, wrapped, phase);
+  updateScene(wrapped, phase);
+  camera.position.set(view.pos[0], view.pos[1], view.pos[2]);
+  camera.lookAt(view.look[0], view.look[1], view.look[2]);
+
+  const caption = [...CAPTIONS].reverse().find(([start]) => wrapped >= start);
+  captionEl.textContent = caption ? caption[1] : '';
+  metaEl.textContent =
+    `t=${wrapped.toFixed(2)}s / ${DURATION}s - cam=${camPreset}` +
+    `${playing ? '' : ' - paused (seek)'} - keys 1/2/3, space = play/pause`;
+}
+
+function render() { update(time); renderer.render(scene, camera); }
+
+/* ------------------------------------------------------------ 9:16 stage */
+function resize() {
+  const w = Math.min(window.innerWidth, window.innerHeight * 9 / 16);
+  const h = w * 16 / 9;
+  stage.style.width = `${w}px`;
+  stage.style.height = `${h}px`;
+  renderer.setSize(w, h, false);
+  camera.aspect = 9 / 16;                    // fixed: composition never changes
+  camera.updateProjectionMatrix();
+  render();
+}
+window.addEventListener('resize', resize);
+
+/* ---------------------------------------------------------------- controls */
+const presetButtons = PRESETS.map(([name, label]) => {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.dataset.cam = name;
+  button.addEventListener('click', () => setCam(name));
+  buttonsEl.appendChild(button);
+  return button;
+});
+function setCam(name) {
+  camPreset = name;
+  presetButtons.forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
+  render();
+}
+window.addEventListener('keydown', (e) => {
+  const index = ['1', '2', '3'].indexOf(e.key);
+  if (index >= 0 && PRESETS[index]) setCam(PRESETS[index][0]);
+  if (e.key === ' ') { playing = !playing; e.preventDefault(); render(); }
+});
+
+// Public capture API: pause and render one exact frame. A capture script can
+// step t from 0 to __duration at 1/30 and screenshot each seek().
+window.__duration = DURATION;
+window.seek = (t) => { playing = false; time = t; render(); return time; };
+window.setCameraPreset = setCam;
+
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!playing) { last = now; return; }
+  time += (now - last) / 1000;
+  last = now;
+  render();
+}
+setCam(camPreset);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

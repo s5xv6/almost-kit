@@ -76,10 +76,66 @@ sections below are the operating rules behind each box.
 
 - Rotate the dissent role between members across debates, and occasionally brief one round with a deliberately different framing, such as the cheapest test first or the option that needs no new account. A fixed dissenter and a fixed framing produce a fixed argument.
 
+## Debate templates
+
+Pick the template that matches the question; each one fixes the seats, the
+brief shape, the rounds, and the evidence bar so the debate does not have
+to be reinvented per run:
+
+- [Research](templates/research.md) - what is true, what exists, ranked
+  options with a named payer and cheapest test for money ideas.
+- [Architecture decision](templates/architecture-decision.md) - expensive
+  to reverse design choices, priced for operations and exit cost.
+- [Product criticism](templates/product-criticism.md) - cold-read critique
+  of an existing artifact, ending in a ranked fix list.
+- [Security review](templates/security-review.md) - attacker-seat review
+  before shipping anything that touches accounts, tokens, or payments.
+- [Final decision](templates/final-decision.md) - shortlist already known,
+  someone must commit; includes repairing a losing idea into a hybrid.
+
+## Record every debate
+
+Keep one structured record per debate, in the format documented in
+[schema/README.md](schema/README.md) with a JSON Schema at
+[schema/council-record.schema.json](schema/council-record.schema.json):
+participants and roles (including absent seats, listed honestly),
+evidence with a verified flag, claims with stance and confidence,
+objections with severity and outcome, unresolved disagreements with
+revisit triggers, and the final decision with the claims it rests on and
+dated actions. The next debate starts from the record instead of
+re-litigating settled options or re-vetting members from memory.
+
+Validate the record and render a readable decision report with the
+bundled standard-library tool:
+
+```bash
+python3 tools/council_record.py validate examples/my-debate.json
+python3 tools/council_record.py report examples/my-debate.json -o examples/my-debate-report.md
+python3 -m unittest discover -s tools -p 'test_*.py'
+```
+
+The validator enforces the honesty rules JSON Schema cannot express:
+unique ids, every cross-reference resolves, confidence within 0 to 1, and
+an absent or dropped seat cannot author claims, objections, or positions.
+Summarizing a silent member as if they argued is exactly the failure this
+prevents.
+
+Be clear about what the tool is not: it records and checks a debate, and
+renders the report. It does not wake, message, schedule, or otherwise
+coordinate external agents, and a valid record does not prove any seat
+could wake up. Autonomous participation still depends entirely on the
+wake, persistence, and internet gates above, tested live per member.
+
 ## Requirements
 
-Two or more assistant accounts/services that pass the wake, persistence, and internet gates, plus a bridge (chat/webhook/API) between them. Free tiers, country/phone limits, and usage costs vary per provider - verify before setup.
+Two or more assistant accounts/services that pass the wake, persistence, and internet gates, plus a bridge (chat/webhook/API) between them. Free tiers, country/phone limits, and usage costs vary per provider - verify before setup. Python 3 only for the optional record validator/report tool; no third-party packages.
 
 ## Example
 
 See [examples/example.md](examples/example.md) for a worked example: the exact user prompt, step-by-step expected run, a sample report with illustrative numbers, a QA checklist, and the common anti-pattern to avoid.
+
+For a sanitized real record, see
+[examples/operation-100-stars-naming.json](examples/operation-100-stars-naming.json)
+(a naming debate that ran degraded with one seat absent and ended in a
+repaired hybrid decision) and the report generated from it,
+[examples/operation-100-stars-naming-report.md](examples/operation-100-stars-naming-report.md).

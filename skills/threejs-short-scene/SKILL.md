@@ -19,6 +19,23 @@ slider-crank piston). Copy it as the starting point and replace the rig, not
 the scaffolding. A full worked run is in
 [examples/example.md](examples/example.md).
 
+Three more reproducible example scenes ship alongside it, each a standalone
+HTML file with its own guide (install, camera, lighting, timeline, render
+instructions, dependencies) and a headless-captured preview:
+
+| Scene | Teaches | Files |
+|---|---|---|
+| Mechanical gear assembly | Tooth-count ratios, idler direction flip, mesh phase offsets, speed dial | [gear-assembly.html](examples/gear-assembly.html), [guide](examples/gear-assembly.md), [preview](examples/gear-assembly-preview.png) |
+| Exploded engineering diagram | Parts separating on one axis, numbered labels with leader lines, blueprint styling | [exploded-diagram.html](examples/exploded-diagram.html), [guide](examples/exploded-diagram.md), [preview](examples/exploded-diagram-preview.png) |
+| Animated technical cross-section | Clipping-plane section, hatch lines, clipped housing vs unclipped mechanism, per-stroke flow particles | [cross-section.html](examples/cross-section.html), [guide](examples/cross-section.md), [preview](examples/cross-section-preview.png) |
+
+All three share the same scaffolding (9:16 stage, 3-point lighting,
+`seek(t)`, URL params, captions table) and pin Three.js 0.186.1 in the
+import map, with a documented local-copy option in each guide. Their
+previews were captured headless at deterministic seek times with a local
+Three.js 0.186.1 build substituted for the CDN import, because the capture
+environment had no CDN access; the scene code was otherwise identical.
+
 ![Example scene captured headless at orbit, push-in, and cutaway presets](examples/preview.png)
 
 <sub>Headless Chromium capture of the bundled scene at deterministic
@@ -51,7 +68,7 @@ of a Geneva drive indexing, push-in camera, captions at each step".
 
 ## Inputs
 
-- Subject/mechanism, loop length (default 8–15s), and what the viewer should
+- Subject/mechanism, loop length (default 8-15s), and what the viewer should
   understand by the end. If missing, pick sensible defaults and state them.
 - Output need: live page, stills at chosen times, or a frame sequence for
   video assembly. This decides whether capture hooks must be exercised.
@@ -130,7 +147,7 @@ works; drop it if you never read pixels back and want the small perf win.
   optimizing anything else.
 - Shadow maps: one light, 1024², tight frustum around the rig. A loose
   frustum wastes texels and looks worse *and* slower.
-- Prefer `MeshStandardMaterial` with modest segment counts (24–32 for hero
+- Prefer `MeshStandardMaterial` with modest segment counts (24-32 for hero
   cylinders, fewer for background parts). Merge static geometry if draw
   calls pass ~100.
 - `?quality=low` (pixelRatio 1, shadows off) is the escape hatch for weak
@@ -178,5 +195,7 @@ CI:
 
 ## Example
 
-See [examples/example.md](examples/example.md) for a full worked run, and
-[examples/scene.html](examples/scene.html) for the runnable scene itself.
+See [examples/example.md](examples/example.md) for a full worked run and
+the index of all example scenes, [examples/scene.html](examples/scene.html)
+for the original runnable scene, and the gear assembly, exploded diagram,
+and cross-section guides linked in the table near the top of this file.

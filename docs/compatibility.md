@@ -6,7 +6,7 @@ different claims, and this page keeps them separate.
 | Surface | Status |
 |---|---|
 | Agent install (Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode) | Tested: the standard `npx skills add s5xv6/almost-kit` route discovers and installs all 16 skills. Running each workflow inside each agent individually: untested end to end. Cursor/Copilot rules-file fallbacks: untested. |
-| Operating system | Tested: local Linux. CI is configured for Linux, Windows, and macOS: validator, doc links, and the council, storyboard, and Shorts QA suites with ffmpeg installed per OS (apt, Chocolatey, Homebrew). The bash demo runs in CI on Linux and macOS only. `make_demo.sh` needs bash (WSL or Git Bash on Windows); `python3` may be `python` or `py` there. |
+| Operating system | Tested: local Linux. CI passes on Linux, Windows, and macOS: validator, doc links, and the council, storyboard, and Shorts QA suites with ffmpeg installed per OS (apt, Chocolatey, Homebrew). The bash demo runs in CI on Linux and macOS only. `make_demo.sh` needs bash (WSL or Git Bash on Windows); `python3` may be `python` or `py` there. |
 | Python | 3.9+ stated, 3.12 tested in CI. Shorts QA (including profiles, batch, and compare), the storyboard checker, and the repo scripts are standard library only, no pip dependencies. |
 | ffmpeg / ffprobe | Required for Shorts QA video checks and the edit skills. Spec-only and caption-only Shorts QA runs work without it. |
 | Node.js | Only for the `npx skills add` install route. Not needed to run any checker. |

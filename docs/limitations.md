@@ -64,4 +64,5 @@ Playbook-specific limits are stated in each skill. The recurring ones:
 
 Install discovery through `npx skills add` is tested. Each workflow
 running end to end inside each agent is not. macOS and Windows are
-untested. Full detail in [compatibility](compatibility.md).
+covered by CI only, not by local use. Full detail in
+[compatibility](compatibility.md).

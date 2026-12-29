@@ -17,14 +17,14 @@ it. Claims here match measurement; anything untested is labelled.
 | Skills install through the standard route | `npx skills add s5xv6/almost-kit` discovers and installs 16/16 (install-format compatibility, not per-agent workflow testing) | `npx skills add s5xv6/almost-kit` |
 | The Three.js example scenes render | Headless Chromium captures with deterministic `seek(t)` frames; three example scenes ship in this release | Open a scene from [examples](examples.md) |
 
-CI is configured as a Linux, Windows, and macOS matrix (Python 3.12 on
+CI runs a Linux, Windows, and macOS matrix (Python 3.12 on
 every OS). Each job runs the validator, the doc link checker, and the
 council, storyboard, and Shorts QA test suites, with ffmpeg installed per
 OS (apt on Linux, Homebrew on macOS, Chocolatey on Windows) and
 `SHORTS_QA_REQUIRE_FFMPEG=1` so video tests cannot skip silently. The
 bash demo script runs on Linux and macOS only; Windows coverage is the
-Python checker and its tests. A configured matrix is not a green matrix:
-treat an OS as tested once its CI job has actually passed, not before.
+Python checker and its tests. All three jobs passed for the
+v2.0.0 release commit; check the badge for the current state.
 
 ## What the demo proves
 

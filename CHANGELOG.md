@@ -45,11 +45,10 @@ bump rather than a minor one.
   helper-script error handling hardened (missing file / bad input
   now exits non-zero with a clear message instead of a traceback or
   a silent pass).
-- CI matrix configured for Linux, Windows, and macOS (validator, doc
-  links, council, storyboard, and Shorts QA suites with ffmpeg
-  installed per OS; the bash demo runs on Linux and macOS only).
-  Configured is not proven: treat an OS as tested once its job has
-  actually passed.
+- CI matrix for Linux, Windows, and macOS (validator, doc links,
+  council, storyboard, and Shorts QA suites with ffmpeg installed
+  per OS; the bash demo runs on Linux and macOS only). All three
+  jobs passed for the v2.0.0 release commit.
 - Launch gates documented in CONTRIBUTING (delay rather than ship a
   false PASS); focused Shorts QA issue template; generated
   `demo-output/` gitignored.

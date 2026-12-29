@@ -100,7 +100,7 @@ The other 13 skills are mostly Markdown playbooks. Their gates are instructions 
 ## Supported agents and systems
 
 - **Agents:** the standard `npx skills add` route discovers and installs all 16 skills for agents that support that format, such as Claude Code, Codex, Cursor, Copilot, Gemini CLI, and OpenCode. Running each workflow inside each agent has not been tested end to end.
-- **Systems:** tested on local Linux. CI is configured for Linux, Windows, and macOS (validator, doc links, and the council, storyboard, and Shorts QA test suites with ffmpeg installed per OS; the bash demo runs on Linux and macOS only). On Windows, `make_demo.sh` needs bash (WSL or Git Bash), and `python3` may be `python` or `py`.
+- **Systems:** tested on local Linux, and CI passes on Linux, Windows, and macOS (validator, doc links, and the council, storyboard, and Shorts QA test suites with ffmpeg installed per OS; the bash demo runs on Linux and macOS only). On Windows, `make_demo.sh` needs bash (WSL or Git Bash), and `python3` may be `python` or `py`.
 - **Tools:** Python 3.9+ (3.12 in CI). ffmpeg/ffprobe for video checks. Node.js only for the `npx` install route. Some skills need outside tools, accounts, or APIs; each skill lists its own requirements, and installing the Markdown does not install those tools.
 
 Full detail: [compatibility](docs/compatibility.md).

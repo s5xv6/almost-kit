@@ -12,7 +12,7 @@ rather than a copyrighted track, and says so up front.
 ## Exact prompt the user gives the agent
 
 ```text
-Make me a TikTok edit from the car clips in ~/clips/car-day/ — phonk style,
+Make me a TikTok edit from the car clips in ~/clips/car-day/ - phonk style,
 fast, about 30 seconds, I'm posting this one. No song in mind, you decide.
 Text stamps are fine but keep them minimal.
 ```
@@ -31,7 +31,7 @@ Text stamps are fine but keep them minimal.
    `scripts/beat_grid.py`: beat = 0.414s; drop at 8.276s (beat 20). Calm
    section cuts every 2 beats (0.828s), drop section every 1 beat.
 4. **Hook first.** Open on the strongest frame (low-angle rolling shot, exhaust
-   flare) in the first 1s — no slow logo build. Order escalates: detail shots
+   flare) in the first 1s - no slow logo build. Order escalates: detail shots
    → rolling shots → launch → hero parked shot as the loop point.
 5. **Assemble.** Center-crop to 9:16 tracking the car (not blind center when
    the car sits left of frame), scale 1080x1920 @ 30fps, hard cuts snapped to
@@ -63,7 +63,7 @@ Done: car-day-edit.mp4
   -14.1 LUFS, true peak -1.2 dBTP
 - Sync: 17 cuts, all within 60ms of the beat grid; drop snap at 8.28s
 - Clips: 8 of 9 used; 1 rejected (plate close-up), 1 range trimmed
-  (notification banner) — privacy check passed on final frames
+  (notification banner) - privacy check passed on final frames
 - Text: 3 stamps, safe-zone checked on contact sheet
 - QA: PASS (res/fps/codecs, no black segments > 0.2s, no silence gaps)
 - Note: footage is your own; beat is generated, so no mute/claim risk
@@ -75,7 +75,7 @@ Done: car-day-edit.mp4
 - [ ] Music route matches posting intent: named song only if user accepts the
       claim/mute risk after one warning; otherwise licensed/generated audio.
 - [ ] Every source frame privacy-checked (chats, plates, notifications,
-      passwords) — including frames revealed by zoom-outs.
+      passwords) - including frames revealed by zoom-outs.
 - [ ] Hook lands in the first 1s; no dead stretch > 2-3s without a cut, zoom,
       or text change.
 - [ ] Cuts within ±80ms of strong beats (kick/808, not vocals, for phonk).
@@ -90,7 +90,7 @@ Done: car-day-edit.mp4
 
 - **Silently swapping the named song** for a generated beat (or vice versa).
   Flag it; the user decides.
-- **Posting a copyrighted track without the one warning** — the edit gets
+- **Posting a copyrighted track without the one warning** - the edit gets
   muted after upload and the work is wasted.
 - **Slow build intro**: 4 seconds of logo/fade before anything moves; viewers
   leave before the drop.
@@ -102,5 +102,5 @@ Done: car-day-edit.mp4
   publishing a notification or chat.
 - **Blind center crop** cutting the subject in half on off-center shots.
 - **No cue sheet**, so "swap shot 3" means rebuilding the whole edit.
-- **Declaring QA passed without probing the file** — wrong fps/resolution
+- **Declaring QA passed without probing the file** - wrong fps/resolution
   shipped on trust.

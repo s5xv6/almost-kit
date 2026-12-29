@@ -13,7 +13,7 @@ A user pays for a coding agent with two usage windows: a short window
 feature to their project, but a previous run with worker subagents burned
 most of a short window and finished nothing. The project folder also
 contains large media and old exports the agent does not need. The user asks
-the assistant to write the prompt — not to build the feature itself — and to
+the assistant to write the prompt - not to build the feature itself - and to
 say what the run should cost before they paste anything.
 
 ## Exact prompt the user gives the agent
@@ -30,7 +30,7 @@ need.
 ## Step-by-step expected run
 
 1. **Choose the route first.** The user said "you write the prompt only," so
-   deliver only the prompt — do not start the build or announce building.
+   deliver only the prompt - do not start the build or announce building.
    (If the task were a small edit the assistant could do directly at no
    paid usage, it would offer that instead.) Check current state first:
    confirm the feature does not already exist and the project is where the
@@ -71,7 +71,7 @@ need.
    near a limit instead of starting another expensive pass.
 8. **Inventory and verify the handover on the destination machine.** Skillset,
    work package, prompt, and assets each verified at the exact path the
-   prompt names (list or hash), reported per artifact — syncing one does not
+   prompt names (list or hash), reported per artifact - syncing one does not
    sync the others, and a helper that only exists on the assistant's side is
    not an instruction the agent can follow.
 9. **Hand over paste-ready.** Prompt directly in chat, with model/effort in
@@ -84,7 +84,7 @@ need.
     from the checkpoint files that actually exist, scoped to only the
     missing part. If an input the assistant was meant to deliver is missing,
     own the gap in one line, deliver and verify it, give the exact recheck
-    step — never make the user re-upload a package the assistant already holds.
+    step - never make the user re-upload a package the assistant already holds.
 
 ## Sample deliverable / report (example numbers)
 

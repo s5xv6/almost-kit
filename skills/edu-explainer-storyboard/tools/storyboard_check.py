@@ -6,10 +6,10 @@ Checks:
   - total duration within [--min-duration, --max-duration] (default 15..90s),
     and within --tolerance of target_duration_s when the spec declares one
   - narration pace: overall and per-beat words/second within sane bounds
-    (default overall 1.6..3.2 wps, per-beat 1.0..3.6 wps) — too fast is
+    (default overall 1.6..3.2 wps, per-beat 1.0..3.6 wps) - too fast is
     unintelligible, too slow usually means dead air or missing narration
   - the first beat is a hook (role "hook", a question, or an interrogative /
-    curiosity opener) — the explanation must earn attention before teaching
+    curiosity opener) - the explanation must earn attention before teaching
   - every beat has positive duration, narration, and a visual description
   - declared start times (if present) match the cumulative durations
 
@@ -301,7 +301,7 @@ def main(argv=None):
     for w in warnings:
         print(f"  warning: {w}")
     if errors:
-        print(f"FAIL — {len(errors)} problem(s):")
+        print(f"FAIL - {len(errors)} problem(s):")
         for e in errors:
             print(f"  - {e}")
         return 1

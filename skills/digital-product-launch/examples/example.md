@@ -33,8 +33,8 @@ how many sales I need before I can actually withdraw money.
 ## Step-by-step expected run
 
 1. **Confirm the exact artifact.** List the folder contents back to the user
-   (file names, count, total size) and confirm this folder — not an older
-   `freelance-invoice-kit-v1.zip` sitting next to it — is the one to sell.
+   (file names, count, total size) and confirm this folder - not an older
+   `freelance-invoice-kit-v1.zip` sitting next to it - is the one to sell.
    Ask the distinguishing question if two similar bundles exist.
 2. **Check payout and identity rules before listing work.** On the live store
    site, verify: payout methods for the user's country, minimum payout,
@@ -116,7 +116,7 @@ Watch for: scam buyer messages asking to pay off-platform. Send me any
 ## QA / verification checklist
 
 - [ ] Exact bundle confirmed by distinguishing detail; older zips named as do-not-upload.
-- [ ] Payout method, minimum, hold period, and identity/KYC demands verified on the live store for the user's country — at payout, not only signup.
+- [ ] Payout method, minimum, hold period, and identity/KYC demands verified on the live store for the user's country - at payout, not only signup.
 - [ ] User's ID boundary asked and honored; if the store violates it, stopped at draft and alternatives ranked by traffic.
 - [ ] First-payout math stated in sales count and time, before listing work.
 - [ ] Every file inventoried, including binaries; text scanned for secrets, emails, names, handles, local paths.
@@ -131,7 +131,7 @@ Watch for: scam buyer messages asking to pay off-platform. Send me any
 ## Common failure / anti-pattern
 
 **Polishing the listing first, discovering the payout blocker last.** The
-agent spends an hour on covers and copy, publishes, gets a first sale — and
+agent spends an hour on covers and copy, publishes, gets a first sale - and
 only then learns the store requires government ID at payout, or does not pay
 out to the user's country, or the minimum payout needs 40 sales at that
 price. The money sits trapped and the user blames the product. The fix is

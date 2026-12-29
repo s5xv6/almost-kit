@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1.0 — 2026-12-30
+## v1.1.0 - 2026-12-30
 
 - New executable skills (16 total): `shorts-qa` (stdlib+ffmpeg Shorts QA CLI
   with tests + synthetic demo), `threejs-short-scene` (deterministic 9:16
@@ -17,7 +17,7 @@
   (sources, unit/currency normalization, outlier handling, report format).
 - README rebuilt: banner, categorized skill tables with example links,
   quick start, validation instructions.
-- New: `scripts/validate_skills.py` + CI workflow — checks frontmatter,
+- New: `scripts/validate_skills.py` + CI workflow - checks frontmatter,
   examples, relative links, and scans for leaked secret formats on every push.
 - New: `CONTRIBUTING.md` and `templates/SKILL.template.md`.
 

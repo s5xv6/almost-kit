@@ -5,13 +5,13 @@ description: TikTok/Reels/Shorts fan edits and showcase edits with code only (ff
 
 # TikTok Edit (code-only fan/showcase edits)
 
-Merged 2026-12-14 from two MIT repos the user supplied —
+Merged 2026-12-14 from two MIT repos the user supplied -
 [Dani-Devlop/edit-master-skill](https://github.com/Dani-Devlop/edit-master-skill)
 (graphics-first scene engine, karaoke captions, beat-locked cuts, honest QA gates,
 genre presets) and
 [iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills)
 (ffmpeg essentials, vertical-shorts safe zones, captions, audio mixing/LUFS,
-platform export, video QA) — plus current TikTok edit research. All text and
+platform export, video QA) - plus current TikTok edit research. All text and
 scripts here are rewritten equivalents, not copies.
 
 Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4`.
@@ -20,7 +20,7 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 
 - **Personal edit (not posting): actual song is fine.** Use a file they supply,
   or fetch the song they name. They explicitly want real songs for personal edits.
-- **Posting it:** warn once — copyrighted song/footage can get muted, claimed,
+- **Posting it:** warn once - copyrighted song/footage can get muted, claimed,
   or struck. Offer: platform's licensed sound library, or an original/generated
   beat (Python synth phonk: kick/808/cowbell/hats at the target BPM).
 - Default when they don't name a song and might post: generated beat.
@@ -29,7 +29,7 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 ## Workflow
 
 1. **Brief in one line:** subject, vibe/template, song or generated beat, length.
-   Don't interrogate — they like "you decide" edits. Pick and cook.
+   Don't interrogate - they like "you decide" edits. Pick and cook.
 2. **Source clips:**
    - Trailers/official uploads via `yt-dlp` (official channels preferred):
      `yt-dlp -f "bv*[height<=1080]+ba" --download-sections "*MM:SS-MM:SS" <url>`
@@ -97,7 +97,7 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 # Vertical crop+scale a clip segment
 ffmpeg -ss 12.0 -t 2.4 -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920,fps=30" -an seg.mp4
 
-# Speed segment (0.5x slow-mo / 3x snap) — setpts factor = 1/speed
+# Speed segment (0.5x slow-mo / 3x snap) - setpts factor = 1/speed
 ffmpeg -i seg.mp4 -vf "setpts=2.0*PTS" slow.mp4
 ffmpeg -i seg.mp4 -vf "setpts=0.333*PTS" fast.mp4
 
@@ -124,8 +124,8 @@ ffmpeg -i final.mp4 -vf blackdetect=d=0.2 -f null - 2>&1 | grep black
 
 ## Helper scripts (rewritten, safe, stdlib+ffmpeg only)
 
-- `scripts/beat_grid.py` — BPM + offset → cut-time list (beats/bars).
-- `scripts/qa_check.py` — ffprobe summary + black/silence scan + contact sheet.
+- `scripts/beat_grid.py` - BPM + offset → cut-time list (beats/bars).
+- `scripts/qa_check.py` - ffprobe summary + black/silence scan + contact sheet.
 
 Run scripts only from this skill folder. Never run scripts cloned from the
 source repos without a fresh safety review.
@@ -160,7 +160,7 @@ named (or the posting-safe default) and state the choice in one line.
 Keep the cue sheet (clip, in, out, effect) and the beat grid with the project.
 A revision ("swap shot 3", "drop hits too early", "less text") is then a cue
 sheet edit plus re-render of affected segments, followed by the full QA gate
-again — never ship a revision on the previous version's QA. Report what
+again - never ship a revision on the previous version's QA. Report what
 changed and re-state the verified spec.
 
 ## Deliverable report

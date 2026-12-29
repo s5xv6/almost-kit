@@ -15,7 +15,7 @@ only receive payment through a family member's payment app or a crypto wallet
 ```text
 Find me sponsors. Channel is at 8.4k followers, best video did 412k views.
 I need first money within a month if possible. No calls, ever. I can only
-get paid via a family payment app or crypto — no bank account. Draft the
+get paid via a family payment app or crypto - no bank account. Draft the
 pitches but don't send anything until I approve the exact text.
 ```
 
@@ -40,7 +40,7 @@ pitches but don't send anything until I approve the exact text.
    creators / collabs addresses or forms over general support. Note which
    targets are affiliate-or-gifted-only at this size and any minimum payout
    threshold (e.g. "pays out at $50, crypto available" vs "bank transfer
-   only" — the latter is unusable here).
+   only" - the latter is unusable here).
 5. **Present leads with substance in the first message.** Each numbered lead:
    what they want, pay/terms, deadline if any, call requirement (including
    "unknown"), fit and honest odds, link. No titles-only list the user must
@@ -53,7 +53,7 @@ pitches but don't send anything until I approve the exact text.
    wording, and additions like a portfolio link need their own approval.
 7. **Verify sendability before the batch.** Each posting still open, page
    loads, user actually has the account the route requires. A closed posting,
-   an error page, and a missing account are different blockers — name each
+   an error page, and a missing account are different blockers - name each
    fallback before approval, not hours later.
 8. **Send only approved text, then report per lead.** As each attempt
    resolves, report it; name a check time for anything still running. Never
@@ -80,20 +80,20 @@ Proof (verified in insights): breakout video 412,318 views, 71% avg
 watch-through, +3,900 follows in 7 days. Pitches lead with this.
 
 Tier 1 targets (plausible at your size):
-1. ExampleTools Co. — desk-tool maker, creator program, partnerships email
+1. ExampleTools Co. - desk-tool maker, creator program, partnerships email
    confirmed. Likely offer: $75 test placement or gifted + affiliate.
    Odds: best of the batch; format fit is exact (how-it-works explainer).
-2. Regional per-view campaign program — pays per 1k views, crypto payout,
+2. Regional per-view campaign program - pays per 1k views, crypto payout,
    $25 minimum. Odds: high acceptance, low per-video pay (~$15-40 est.).
-3. ExampleAccessories — phone-accessory brand, collabs form. Affiliate-only
+3. ExampleAccessories - phone-accessory brand, collabs form. Affiliate-only
    under 25k followers per their page; pitch anyway for the relationship,
    expect no flat fee yet.
 
-Tier 3 long shot (labeled honestly): one large platform brand — expect
+Tier 3 long shot (labeled honestly): one large platform brand - expect
 silence at 8.4k followers; included only because you asked.
 
 Draft pitch for #1 (approve exact text before I send):
-"Hi — I run a short-form engineering explainer channel. My recent video on
+"Hi - I run a short-form engineering explainer channel. My recent video on
 [topic] reached 412k views with 71% average watch-through. I'd like to make
 a 30s episode showing how [product] works, posted across 3 platforms, as a
 paid test placement at $75 including 30 days' usage. If budget is tight,
@@ -103,7 +103,7 @@ Nothing sent yet. Approve, edit, or cut each draft.
 ```
 
 Follow-up report (example, 7 days later): "Batch of 6: 1 human reply
-(ExampleTools asked for stats screenshot — draft reply ready for approval),
+(ExampleTools asked for stats screenshot - draft reply ready for approval),
 1 bounce (address fixed, resend draft ready), 1 auto-acknowledgement,
 3 silent. Follow-ups drafted for the silent three; sending needs your OK."
 
@@ -132,7 +132,7 @@ Follow-up report (example, 7 days later): "Batch of 6: 1 human reply
 
 - **Ranking dead levers**: pitching a store whose payout needs a bank account
   the user does not have, then letting the user discover it.
-- **Leading with follower count** when a breakout video is the real proof —
+- **Leading with follower count** when a breakout video is the real proof -
   or inventing/rounding numbers never checked in insights.
 - **Titles-only lead lists** ("1. Brand A, 2. Brand B…") that force the user
   to ask three times what each lead actually wants and pays.

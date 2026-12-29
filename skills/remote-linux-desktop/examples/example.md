@@ -13,8 +13,8 @@ reboot they see two dock icons for the same app, clicking the pinned icon
 launches a second copy instead of focusing the running one, and idle CPU
 sits far higher than it used to. They keep their configs in a repo on the
 machine with a sync script. The assistant must fix this remotely, never
-handle the sudo password, and prove the fix live — including across a fresh
-login — instead of declaring victory from a config file.
+handle the sudo password, and prove the fix live - including across a fresh
+login - instead of declaring victory from a config file.
 
 ## Exact prompt the user gives the agent
 
@@ -45,7 +45,7 @@ still needs my eyes.
    and not blaming the usual heavy apps. Example finding shape: an animated
    wallpaper process at 38% CPU and a launcher overlay at 12%, while the
    browser's sleeping tabs account for almost nothing. Separate the fixes
-   and report each honestly — pausing the wallpaper may solve CPU while
+   and report each honestly - pausing the wallpaper may solve CPU while
    memory stays high; call a half-finished optimization half done.
 4. **Hunt duplicate definitions before adding anything.** For the duplicate
    icon and any duplicate autostart, search every place the behavior is
@@ -60,7 +60,7 @@ still needs my eyes.
 6. **Check package state before handing over any install command.**
    Configured repositories, whether their databases exist, whether named
    packages resolve. On a rolling release, refreshing databases belongs
-   with a full upgrade, not a partial one — give the command that matches
+   with a full upgrade, not a partial one - give the command that matches
    the inspected machine. Never pipe, store, or repeat a sudo password
    over SSH, even if offered; the user runs the exact command, the
    assistant continues with non-sudo parts and resumes on confirmation.
@@ -143,7 +143,7 @@ say the word if you want me to dig into it next.
 ## Common failure / anti-pattern
 
 **"Config saved, should be fixed."** The agent edits a file, reloads a
-service, sees a clean log, and reports success — but the running dock never
+service, sees a clean log, and reports success - but the running dock never
 read that file, the duplicate autostart in a second location recreates the
 icon at next login, and the wallpaper pause triggers on coverage but not on
 the focused-window case the user actually hits. The user becomes the tester

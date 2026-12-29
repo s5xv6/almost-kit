@@ -91,7 +91,7 @@ Done: hero-edit.mp4 (personal use, not cleared for posting)
 
 ## Common failures / anti-patterns
 
-- **Cutting before mapping the music**, then nudging clips to fit — peaks drift
+- **Cutting before mapping the music**, then nudging clips to fit - peaks drift
   and the drop lands mid-gesture instead of on the impact.
 - **Syncing cuts, not action peaks**: the cut is on beat but the helmet closes
   6 frames later; it feels late even though the grid is "correct."
@@ -104,5 +104,5 @@ Done: hero-edit.mp4 (personal use, not cleared for posting)
 - **Claiming specs QA did not verify** (e.g. reporting 1080x1920 when the
   export is 540x960). Render success is not done; decode and measure.
 - **Missing font file** silently falling back to thin tiny caption text.
-- **Ending on scenery** because the last source clip ran out — reserve and
+- **Ending on scenery** because the last source clip ran out - reserve and
   verify the final hero frame explicitly.

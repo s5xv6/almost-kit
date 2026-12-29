@@ -29,7 +29,7 @@ git clone https://github.com/s5xv6/agent-skills
 cp -r agent-skills/skills/shorts-qa ~/.claude/skills/   # path varies by agent
 ```
 
-No install is needed to run the checker itself — just Python 3 and ffmpeg:
+No install is needed to run the checker itself - just Python 3 and ffmpeg:
 
 ```bash
 python3 tools/shorts_qa.py final.mp4 --spec spec.json --captions final.srt
@@ -51,7 +51,7 @@ plain CLI: an agent without skill support can still run
   generated and need a readability pass; a published video sounds quiet
   and you want the measured LUFS/true peak.
 - Don't use when: you need creative judgment (hook quality, pacing, whether
-  the joke lands) or visual review of framing/crop — this gate is
+  the joke lands) or visual review of framing/crop - this gate is
   deterministic measurement only and complements, never replaces, watching
   the video once. It also does not upload, schedule, or edit anything.
 
@@ -63,7 +63,7 @@ Any combination of the three; at least one is required:
    `final.mp4`. Defaults expect 1080x1920, 30fps, 3-180s, audio present,
    -14 LUFS +/-1 (warn to +/-2), true peak warn above -1 dBTP / fail
    above -0.8.
-2. **`--spec spec.json`**: the pre-render plan. Forgiving field names —
+2. **`--spec spec.json`**: the pre-render plan. Forgiving field names -
    `title`, `duration`/`targetDuration`, `lines`/`beats`/`script`,
    `captions: {fontSize, top, safeZone, rightEdge}`, `callouts: [{label,
    start, end}]`, `hashtags`, `sfx: [{sfx, t, gain}]`. See
@@ -83,7 +83,7 @@ warnings, findings}` for pipelines and agents.
 
 1. **Pre-render:** run the spec check as soon as title/script/captions are
    drafted. A script whose implied duration (words / 2.9 per second) is
-   >20% off target will not fit its slot — fix words, not playback speed.
+   >20% off target will not fit its slot - fix words, not playback speed.
 2. **Post-render:** run the full gate on the exported file plus spec and
    captions: `python3 tools/shorts_qa.py final.mp4 --spec spec.json
    --captions final.srt --strict`. Gate publishing/scheduling on exit 0.
@@ -108,7 +108,7 @@ warnings, findings}` for pipelines and agents.
       within limits, durations and gaps sane.
 - [ ] Exit code checked (`--strict` for publish gates); warnings either
       fixed or explicitly accepted with a reason.
-- [ ] A human/agent still watched the video once — this gate cannot see a
+- [ ] A human/agent still watched the video once - this gate cannot see a
       bad crop, a typo burned into a frame, or a dead hook.
 
 Never claim a gate passed that was not actually run; if ffmpeg is missing,
@@ -129,7 +129,7 @@ say the video checks could not run instead of implying they passed.
 - **Dense SFX/foley on every second.** Sparse key beats read as production
   value; constant noise reads as a mistake and fights the narration.
 - **Text in the platform UI zones** (right action rail, bottom caption
-  stack, top title area) — it will be covered on the viewer's phone even
+  stack, top title area) - it will be covered on the viewer's phone even
   though it looked fine in the editor.
 
 ## Honest limits (what this gate does not prove)
@@ -144,7 +144,7 @@ say the video checks could not run instead of implying they passed.
   full-decode constant-frame-rate validation.
 - **Defaults are workflow targets, not platform requirements.**
   1080x1920, 30fps, and -14 LUFS are sensible defaults for vertical
-  shorts; platforms accept other values. Every threshold is a CLI flag —
+  shorts; platforms accept other values. Every threshold is a CLI flag -
   set them to your pipeline's actual spec.
 - A PASS means "no measured defect", not "publishable" in the creative
   sense. Watch the video once yourself.

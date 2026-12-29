@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three.js vertical short scene — gears + piston demo</title>
+<title>Three.js vertical short scene - gears + piston demo</title>
 <!--
   Standalone example for the threejs-short-scene skill.
   No build step, no external assets (Three.js itself loads from a CDN).
@@ -277,7 +277,7 @@ function update(t) {
   rod.scale.set(1, _v1.distanceTo(_v2), 1);
   rod.quaternion.setFromUnitVectors(UP, _v2.sub(_v1).normalize());
 
-  /* Camera presets — also pure functions of t, so captures are repeatable.
+  /* Camera presets - also pure functions of t, so captures are repeatable.
      Switching preset by button/key is instant by design: a wall-clock blend
      would make seek(t) depend on when you pressed the key. */
   const look = new THREE.Vector3(0, -0.1, 0);

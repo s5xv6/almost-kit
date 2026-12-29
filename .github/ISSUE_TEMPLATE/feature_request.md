@@ -18,7 +18,7 @@ assignees: ""
 
 ## Which skill (if existing)
 
-<!-- e.g. shorts-qa — or "new skill" with a proposed kebab-case name. -->
+<!-- e.g. shorts-qa - or "new skill" with a proposed kebab-case name. -->
 
 ## How would we verify it works?
 
@@ -30,4 +30,4 @@ assignees: ""
 - [ ] Yes, with guidance
 - [ ] No, just suggesting
 
-<!-- No problem either way — it just helps triage. -->
+<!-- No problem either way - it just helps triage. -->

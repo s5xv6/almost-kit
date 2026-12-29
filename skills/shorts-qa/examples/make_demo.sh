@@ -103,7 +103,7 @@ if problems:
     for p in problems:
         print(" -", p)
     sys.exit(1)
-print(f"DEMO OK — good.mp4 PASS (1080x1920, {good['info'].get('lufs_i')} LUFS, exit 0); "
+print(f"DEMO OK - good.mp4 PASS (1080x1920, {good['info'].get('lufs_i')} LUFS, exit 0); "
       f"broken.mp4 FAIL as expected (720x1280, {lufs} LUFS, exit 1, specific findings asserted).")
 PY
 echo "Try it on your own file:  python3 $QA your-short.mp4"

@@ -1,6 +1,6 @@
 # Worked example: gate a short before publishing
 
-Scenario: you rendered a 6-second vertical short and want proof — not hope —
+Scenario: you rendered a 6-second vertical short and want proof - not hope -
 that it is the right size, loud enough, and readable before it goes out.
 This example uses the bundled synthetic demo so every number below is real
 and reproducible in under a minute, then shows how the same commands apply
@@ -51,11 +51,11 @@ Real output:
   PASS SFX density 0.33/s
 [captions]
   PASS 3 cues: lengths, reading speed, durations and gaps all within limits
-PASS — 0 error(s), 0 warning(s) (strict: warnings fail)
+PASS - 0 error(s), 0 warning(s) (strict: warnings fail)
 ```
 
 Exit code 0: safe to publish or schedule. Note the loudness line is
-*measured on the decoded audio* — the tone was corrected to -14 LUFS and
+*measured on the decoded audio* - the tone was corrected to -14 LUFS and
 the checker confirms -14.1 after AAC encoding, which is the number the
 platform's normalization will see.
 
@@ -75,7 +75,7 @@ python3 tools/shorts_qa.py broken.mp4
   PASS A/V durations agree within 0.00s
   FAIL loudness -48.8 LUFS outside -14+/-2.0
   PASS true peak -46.9 dBTP
-FAIL — 3 error(s), 0 warning(s)
+FAIL - 3 error(s), 0 warning(s)
 ```
 
 Exit code 1. Each failure maps to a concrete fix, never to loosening a
@@ -87,7 +87,7 @@ to -1 dBTP or below.
 
 ## 4. Pre-render: check the plan before spending render time
 
-The spec check alone catches the expensive mistakes early — a 120-word
+The spec check alone catches the expensive mistakes early - a 120-word
 script cannot fit a 6-second slot at ~2.9 words/second of narration, a
 40-character callout will clip on a phone, `#two words` is not a hashtag:
 
@@ -130,7 +130,7 @@ python3 tools/shorts_qa.py final.mp4 --spec spec.json \
 ## 6. Tuning thresholds for a different format
 
 Defaults target mainstream vertical shorts. A 720p pipeline, a 60fps
-gaming clip, or a platform with a different loudness norm is a flag away —
+gaming clip, or a platform with a different loudness norm is a flag away -
 document the deviation where you set it:
 
 ```bash

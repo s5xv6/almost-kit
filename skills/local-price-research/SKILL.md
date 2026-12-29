@@ -1,6 +1,6 @@
 ---
 name: local-price-research
-description: Find what something actually costs locally — searching local marketplaces, shop pages, classifieds and groups in the local currency, normalizing units and currencies, handling outliers, and reporting a sourced range instead of an unsourced estimate.
+description: Find what something actually costs locally - searching local marketplaces, shop pages, classifieds and groups in the local currency, normalizing units and currencies, handling outliers, and reporting a sourced range instead of an unsourced estimate.
 ---
 
 # Local Price Research
@@ -19,13 +19,13 @@ description: Find what something actually costs locally — searching local mark
 
 1. **Pin down the exact item.** Model, variant, capacity/size, condition (new, used, refurbished, open-box), and whether the price should include delivery, installation, warranty, or tax. A price for the wrong variant is worse than no price. If two variants differ a lot in price and the user has not said which, research both and label them separately rather than picking one silently.
 
-2. **Search in widening rings.** Start with the most local sources (below), then regional/national retailers that deliver locally, then — only as a labelled fallback — foreign prices converted with shipping and import costs added. Stop widening once you have enough comparable local listings; do not pad a solid local range with foreign numbers.
+2. **Search in widening rings.** Start with the most local sources (below), then regional/national retailers that deliver locally, then - only as a labelled fallback - foreign prices converted with shipping and import costs added. Stop widening once you have enough comparable local listings; do not pad a solid local range with foreign numbers.
 
 3. **Collect listings, not impressions.** For each usable listing record: seller/source, date seen (or post date), exact item and condition, price as written, currency, what is included (delivery/install/warranty/tax), and a link or enough detail to find it again. Aim for at least 3–5 comparable listings before naming a range; if fewer exist, say how many you found.
 
 4. **Normalize** every price to the same basis (see below) before comparing.
 
-5. **Clean the set** — remove duplicates, stale posts, bait prices, and non-comparable items (see outlier handling).
+5. **Clean the set** - remove duplicates, stale posts, bait prices, and non-comparable items (see outlier handling).
 
 6. **Report a range with a typical value**, not a single number, and show the evidence table behind it.
 
@@ -35,17 +35,17 @@ description: Find what something actually costs locally — searching local mark
 - **Local shop pages and social posts.** Many small shops post prices only on a page, story, or group post. Note the post date; a price from 8 months ago in a high-inflation market is history, not a quote.
 - **Local retailer websites / price-comparison sites** for the user's country or city. Good for new goods; check whether the listed price includes tax and delivery.
 - **Recent sold/completed listings** where the platform shows them. Asking prices skew high; sold prices show what people actually paid.
-- **The user's own known prices** — receipts, past purchases, quotes they were given. These outrank your estimate and calibrate the rest of the set.
+- **The user's own known prices** - receipts, past purchases, quotes they were given. These outrank your estimate and calibrate the rest of the set.
 - **Foreign/international prices** only as a labelled estimate basis: convert currency, add realistic shipping, customs/import fees, and say clearly that this is not a local price.
 
-For services (repairs, installation, labor), sources differ: shop pages with price lists, group posts asking/recommending, and quotes. Always separate **part-only**, **part + labor**, and **call-out/diagnostic fee** — sellers mix these deliberately and accidentally.
+For services (repairs, installation, labor), sources differ: shop pages with price lists, group posts asking/recommending, and quotes. Always separate **part-only**, **part + labor**, and **call-out/diagnostic fee** - sellers mix these deliberately and accidentally.
 
 ## Currency and unit normalization
 
 - Report in the **local currency** the user will pay in. If a listing is in another currency, convert at a stated rate and date ("converted at 1 USD = X, rate checked today") and keep the original figure visible.
 - Watch for prices written in thousands, abbreviated ("25k"), in a legacy currency unit, or per-unit vs per-pack. Restate ambiguous figures in full and flag the ambiguity instead of guessing silently.
 - Normalize units before comparing: per kg vs per 500 g, per liter, per piece vs per box of 12, monthly vs yearly, with vs without tax. Pick one basis (usually the user's buying unit), convert everything to it, and show the basis in the report.
-- Normalize scope: delivered vs pickup, installed vs part-only, warranty length, new vs used. If you cannot normalize a listing to the common basis, list it separately with its scope noted — never average it in.
+- Normalize scope: delivered vs pickup, installed vs part-only, warranty length, new vs used. If you cannot normalize a listing to the common basis, list it separately with its scope noted - never average it in.
 - Round sensibly. A converted estimate is "about 340", not "341.27". False precision reads as knowledge you do not have.
 
 ## Outlier handling
@@ -55,7 +55,7 @@ For services (repairs, installation, labor), sources differ: shop pages with pri
 - **Stale listings:** old posts in a market where prices move. Either exclude or label with their date and down-weight; never let a year-old price set today's low end.
 - **Wrong item:** different variant, capacity, generation, or a part that looks similar. Exclude, and if the confusion is common, warn the user which look-alike to avoid.
 - **Genuine spread:** if cleaned prices still spread widely (e.g. used condition varies), report the spread and explain what drives it (condition, warranty, seller type) instead of forcing a tight range.
-- Use the **median or typical cluster** as the headline, not the mean — one luxury outlier drags a mean where no one actually sells. State the count: "median of 7 listings".
+- Use the **median or typical cluster** as the headline, not the mean - one luxury outlier drags a mean where no one actually sells. State the count: "median of 7 listings".
 
 ## Report format
 
@@ -84,13 +84,13 @@ Ask a local shop for a quote (through its page, listing, or message thread) when
 
 - No price is posted anywhere local and the amount matters for a decision (purchase, repair vs replace, budget).
 - Listings exist but are stale, contradictory, or all "message for price".
-- The item is a service where price depends on inspection (repair, installation) — a posted range can only go so far.
+- The item is a service where price depends on inspection (repair, installation) - a posted range can only go so far.
 - Stock itself is in question; a price for an unavailable item is useless.
 
 Rules for asking:
 
 - Get the user's approval before messaging anyone, and show them the exact message first.
-- Ask one complete question: exact model/variant, condition, delivered/installed or not, warranty, and total price — so the reply is comparable to your table.
+- Ask one complete question: exact model/variant, condition, delivered/installed or not, warranty, and total price - so the reply is comparable to your table.
 - Message at most a few shops; do not spam every seller with the same question.
 - Record the quote in the table as a quote (source, date), distinct from a posted listing.
 - Never commit to buy, reserve, or haggle on the user's behalf unless they explicitly ask.

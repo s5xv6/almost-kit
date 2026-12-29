@@ -1,13 +1,13 @@
 ---
 name: threejs-short-scene
-description: Build a standalone Three.js vertical (9:16, 1080x1920) animated short scene in one HTML file — mechanism-style demo, camera presets (orbit / push-in / cutaway), 3-point lighting, deterministic time scrubbing for frame capture, and low-end performance caps. Use when the user asks for a 3D short, a vertical Three.js scene, an animated mechanism visual, or frames rendered from a web 3D scene.
+description: Build a standalone Three.js vertical (9:16, 1080x1920) animated short scene in one HTML file - mechanism-style demo, camera presets (orbit / push-in / cutaway), 3-point lighting, deterministic time scrubbing for frame capture, and low-end performance caps. Use when the user asks for a 3D short, a vertical Three.js scene, an animated mechanism visual, or frames rendered from a web 3D scene.
 ---
 
 # Three.js Short Scene (vertical, deterministic, one file)
 
 One self-contained HTML file that renders a 9:16 animated 3D scene: no build
 step, no external assets, Three.js from a CDN import map. The scene is a pure
-function of time, so any frame can be reproduced exactly with `seek(t)` —
+function of time, so any frame can be reproduced exactly with `seek(t)` -
 that is what makes frame-by-frame capture, contact sheets, and honest QA
 stills possible instead of "screenshot it and hope".
 
@@ -23,7 +23,7 @@ the scaffolding. A full worked run is in
   turntable, an animated diagram, or stills/frames captured from a 3D scene.
 - Don't use when: the job is editing existing footage (use a video-editing
   workflow), a full game/interactive app (use a real project scaffold), or a
-  photoreal render (use a path tracer / DCC tool — this skill trades realism
+  photoreal render (use a path tracer / DCC tool - this skill trades realism
   for speed, determinism, and zero setup).
 
 ## One-command usage
@@ -51,14 +51,14 @@ of a Geneva drive indexing, push-in camera, captions at each step".
 
 ## Hard rules
 
-1. **Deterministic time.** Every animated value — object transforms, camera,
-   material opacity, caption — is computed from `t` alone inside one
+1. **Deterministic time.** Every animated value - object transforms, camera,
+   material opacity, caption - is computed from `t` alone inside one
    `update(t)` function. No accumulated increments, no `Date.now()` /
    clock reads inside `update()`, no physics state that depends on frame
    history. If it cannot be reproduced by `seek(t)`, it is a bug.
 2. **Fixed 9:16 stage.** The canvas is letterboxed to exactly 9:16 at any
    window size; camera aspect is constant. Composition must not change when
-   the window resizes — only scale.
+   the window resizes - only scale.
 3. **Safe zones.** Keep the key action and captions inside the central area:
    roughly the middle 84% of width, avoiding the top ~12% and bottom ~18%
    where platform UI sits. Ship a `?safe=1` overlay toggle to prove it.
@@ -85,23 +85,23 @@ of a Geneva drive indexing, push-in camera, captions at each step".
    `?quality=low`, `?safe=1`). Replace the rig-building section.
 3. **Build the rig procedurally.** Primitives, lathe/extrude shapes, and
    groups. Name pivots so rotation axes are obvious (`gearA`, `piston`).
-   For mechanisms, derive motion from the real constraint where practical —
+   For mechanisms, derive motion from the real constraint where practical -
    e.g. gear speed ratio from tooth counts, piston height solved from the
-   crank pin — instead of faking each part with independent sine waves.
+   crank pin - instead of faking each part with independent sine waves.
    Faked motion drifts out of sync; constrained motion cannot.
 4. **Light with the 3-point preset.** Warm key (only shadow caster), cool
    hemisphere fill, colored rim from behind. Tune intensities before adding
    more lights; flat-looking scenes are usually a fill/rim problem, not a
    "needs more lights" problem.
 5. **Camera presets as functions of t.** Provide at least:
-   - `orbit` — azimuth swings or circles, subject stays centered;
-   - `push` — radius eases in over the first ~70%, then holds;
-   - `cutaway` — fixed 3/4 view while a housing/shell fades or slides away
+   - `orbit` - azimuth swings or circles, subject stays centered;
+   - `push` - radius eases in over the first ~70%, then holds;
+   - `cutaway` - fixed 3/4 view while a housing/shell fades or slides away
      to reveal internals (transparent material or a clipping plane).
    Preset switching is instant; a wall-clock blend would break determinism.
 6. **Captions from the beat sheet.** Caption text is selected by `t` from a
    table, rendered as an HTML overlay (crisp at any resolution, trivially
-   restyled) — not baked into textures.
+   restyled) - not baked into textures.
 7. **Verify (QA gates below), then deliver** the file path, how to run it,
    the URL params, and which checks actually ran.
 
@@ -117,7 +117,7 @@ works; drop it if you never read pixels back and want the small perf win.
 
 ## Performance notes (low-end devices)
 
-- Pixel ratio is the dominant cost at 1080×1920 — cap it (rule 4) before
+- Pixel ratio is the dominant cost at 1080×1920 - cap it (rule 4) before
   optimizing anything else.
 - Shadow maps: one light, 1024², tight frustum around the rig. A loose
   frustum wastes texels and looks worse *and* slower.

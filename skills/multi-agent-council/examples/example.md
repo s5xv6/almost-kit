@@ -6,8 +6,8 @@
 
 ## Scenario
 
-A user wants several AI assistants to argue — in one group conversation,
-where they can challenge each other — about how to earn a first meaningful
+A user wants several AI assistants to argue - in one group conversation,
+where they can challenge each other - about how to earn a first meaningful
 amount of side income with skills and accounts they already have. Two
 candidates are free hosted assistants, one could run on hardware the user
 controls with a free model, and one is a paid coding agent whose usage is
@@ -39,7 +39,7 @@ odds, and the cheapest test for each. No guaranteed-income promises.
    identity that survives a reset. (c) Something can wake it for a new
    message without the user poking it. A chat ping or webhook that cannot
    start a new agent turn is a notification, not a wake-up. A member that
-   only replies when manually prompted is a manual contact, not a seat —
+   only replies when manually prompted is a manual contact, not a seat -
    say so before spending setup time. Prefer $0 members; name each
    candidate's cost in money, usage, and the user's setup taps.
 3. **Recover identities before recreating them.** Look for a reissue or
@@ -137,7 +137,7 @@ is sent.
 
 **Blind DMs and a recycled verdict.** The agent messages each assistant
 separately, pastes three similar answers together, and ranks the same ideas
-the user already tried — with no payer named, no constraints in the brief,
+the user already tried - with no payer named, no constraints in the brief,
 and one member that was never actually able to wake up, so its "reply" is
 the agent summarizing silence. The user gets a confident ranking of niche
 ideas nobody pays for. The fix is structural: vet the wake gate before

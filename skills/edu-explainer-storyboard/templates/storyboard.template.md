@@ -1,11 +1,11 @@
-# Storyboard — TITLE (one question, one mechanism)
+# Storyboard - TITLE (one question, one mechanism)
 
 - **Audience:** who this is for, and what they already know.
 - **Target duration:** e.g. 45s. **Format:** e.g. vertical short / horizontal.
 - **The question:** the single question the piece answers, in viewer words.
 - **The misconception:** what most viewers wrongly believe before watching.
 - **The mechanism in one sentence:** if this sentence is fuzzy, the
-  storyboard is not ready — sharpen it before writing beats.
+  storyboard is not ready - sharpen it before writing beats.
 - **Fact-check notes:** sources/uncertainties for every factual claim below;
   mark simplifications explicitly so nobody "fixes" them into errors later.
 

@@ -1,7 +1,7 @@
 # Example: Private Community Server With a Custom Bot
 
 > Illustrative example only. Server, channel, and role names, member counts,
-> and timings below are invented. Secrets are placeholders — real tokens and
+> and timings below are invented. Secrets are placeholders - real tokens and
 > webhook URLs never appear in chat, examples, or handover docs.
 
 ## Scenario
@@ -13,7 +13,7 @@ post a daily announcement, run a support-ticket flow, track activity XP with
 rank roles, and let members self-assign notification roles. The owner is
 strict about three things: the exact names/order they specified, the server
 staying private (no discovery, no public invites), and bot messages never
-revealing their city or local timezone — recurring times show in one neutral
+revealing their city or local timezone - recurring times show in one neutral
 public timezone.
 
 ## Exact prompt the user gives the agent
@@ -45,7 +45,7 @@ local time in any bot message.
    zero moderation permissions, earned by activity, never self-picked.
    Ping roles: mentionable only by staff and the bot. Staff roles: only the
    permissions they need. Audit the finished permission bits and mentionable
-   flags — a role can look cosmetic while quietly granting power.
+   flags - a role can look cosmetic while quietly granting power.
 4. **Build onboarding as a guide, not a role picker.** Walk a new member
    channel by channel (what #resources is for, where to open a ticket, where
    to go first), then offer role choices with a plain explanation of what
@@ -65,7 +65,7 @@ local time in any bot message.
    template shows the neutral public timezone only; scrub templates and
    scheduled generators, not just one message, and search for the city name
    and offset variants. Ban-appeal route must be reachable after a ban
-   (pre-ban DM flow or an approved external form) — an in-server panel is
+   (pre-ban DM flow or an approved external form) - an in-server panel is
    unreachable for a banned user, so do not present it as an appeal system.
 8. **Verify live behavior from a counted checklist.** Bot online proves
    nothing. Exercise each feature as a regular member would: trigger the
@@ -131,7 +131,7 @@ shortlist inside it.
 ## Common failure / anti-pattern
 
 **"Bot is online, setup done."** The agent creates channels, invites the
-bot, sees a green dot, and reports success — while the bot cannot see the
+bot, sees a green dot, and reports success - while the bot cannot see the
 private log channel, the XP rank role quietly carries moderation
 permissions, regular members can mention the ping roles, and the daily post
 template still contains the owner's city and local time. Each failure is

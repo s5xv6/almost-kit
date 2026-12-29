@@ -729,7 +729,7 @@ def main(argv=None):
             print("[info] " + "  ".join(f"{k}={v}"
                                          for k, v in rep.info.items()))
         verdict = "PASS" if passed else "FAIL"
-        print(f"{verdict} — {len(rep.errors)} error(s), "
+        print(f"{verdict} - {len(rep.errors)} error(s), "
               f"{len(rep.warnings)} warning(s)"
               + (" (strict: warnings fail)" if opts.strict else ""))
     return 0 if passed else 1

@@ -1,10 +1,10 @@
-# Worked example — gears + piston vertical scene
+# Worked example - gears + piston vertical scene
 
 **Request:** "Make a short vertical 3D scene showing how rotating gears can
 drive a piston up and down. I want stills I can drop into a presentation,
 plus the option to capture frames for a video later."
 
-**Deliverable:** [scene.html](scene.html) — one standalone file, 12-second
+**Deliverable:** [scene.html](scene.html) - one standalone file, 12-second
 seamless loop, 9:16 stage, no assets to download.
 
 ## Beat sheet (written before any code)
@@ -34,7 +34,7 @@ The motion is constrained, not faked with independent sine waves:
   length (slider-crank geometry). The rod is stretched between the two real
   endpoints every frame, so it can never detach or change length visually.
 - Gear A makes exactly 2 turns per 12s loop and the orbit camera swings on a
-  sine phase, so frame `t=12` is frame `t=0` — the loop has no jump.
+  sine phase, so frame `t=12` is frame `t=0` - the loop has no jump.
 
 ## Deterministic capture (the presentation stills)
 
@@ -51,7 +51,7 @@ Or from devtools / a headless browser: `window.seek(7.5)` renders that exact
 frame on demand; `window.__duration` is `12`. For a 30fps video sequence,
 step `seek(frame / 30)` from 0 to 359 and screenshot the stage each time,
 then assemble with ffmpeg. The same file serves the live page, the stills,
-and the video — no separate render pipeline to keep in sync.
+and the video - no separate render pipeline to keep in sync.
 
 ## Lighting and performance choices
 
@@ -59,7 +59,7 @@ and the video — no separate render pipeline to keep in sync.
   with a tight frustum), cool hemisphere fill, blue rim from behind so the
   brass/steel gears separate from the dark back plate.
 - `pixelRatio` capped at 2 (1 with `?quality=low`, which also disables
-  shadows) — at 1080×1920 this is the difference between smooth and slideshow
+  shadows) - at 1080×1920 this is the difference between smooth and slideshow
   on low-end GPUs, and the scene still reads clearly in low mode.
 - Procedural geometry only (extruded gear outlines, cylinders, boxes);
   materials shared from one table; no per-frame allocations in `update()`
@@ -76,12 +76,12 @@ and the video — no separate render pipeline to keep in sync.
 - Not verified in this run: an actual browser render (no browser in the
   authoring environment). First viewer should confirm the gears visually
   mesh without tooth overlap and that captions sit inside the safe zone with
-  `?safe=1` — both are one-glance checks at `t=1.5`.
+  `?safe=1` - both are one-glance checks at `t=1.5`.
 
 ## Adapting it
 
-Swap the rig section (gears/piston) for your subject — a Geneva drive, a
-peristaltic pump, a folding linkage — and keep the scaffolding: import map,
+Swap the rig section (gears/piston) for your subject - a Geneva drive, a
+peristaltic pump, a folding linkage - and keep the scaffolding: import map,
 9:16 stage, lighting preset, `update(t)`/`seek(t)`, URL params, captions
 table. Write the beat sheet first, derive motion from the mechanism's real
 constraints, and re-run the QA gates in the skill before delivering.

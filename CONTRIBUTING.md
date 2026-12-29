@@ -13,7 +13,7 @@ be a workflow an agent can actually run and verify, not prompting advice.
    example (scenario, the prompt, the run, a sample deliverable, QA checklist,
    common failure). Use plausible example numbers and label them as examples.
 4. Link the example from `SKILL.md` and add a row to the README table.
-5. Run the validator — it must pass:
+5. Run the validator - it must pass:
 
    ```bash
    python3 scripts/validate_skills.py

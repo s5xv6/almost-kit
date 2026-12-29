@@ -95,11 +95,11 @@ def main() -> int:
     check_links(ROOT / "README.md", errors)
 
     if errors:
-        print(f"FAIL — {len(errors)} problem(s) across {len(skill_dirs)} skills:\n")
+        print(f"FAIL - {len(errors)} problem(s) across {len(skill_dirs)} skills:\n")
         for e in errors:
             print(f"  - {e}")
         return 1
-    print(f"OK — {len(skill_dirs)} skills validated: frontmatter, examples, links, secret scan.")
+    print(f"OK - {len(skill_dirs)} skills validated: frontmatter, examples, links, secret scan.")
     return 0
 
 

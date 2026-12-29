@@ -1,4 +1,4 @@
-# Worked example — "How a vending machine rejects fake coins"
+# Worked example - "How a vending machine rejects fake coins"
 
 **Request:** "Storyboard a ~45-second educational short explaining how a
 vending machine spots a fake coin. Audience: curious general viewers, no
@@ -10,7 +10,7 @@ spec in [example.json](example.json), and a passing run of
 
 ## Angle chosen
 
-The obvious angle — "the machine checks the coin's design" — is also the
+The obvious angle - "the machine checks the coin's design" - is also the
 wrong one, which makes it the perfect misconception to open against. The
 real mechanism (a coin validator timing how a coin's metal mix interacts
 with a magnet and sensors as it falls) is invisible in normal use, so every
@@ -32,8 +32,8 @@ one question, no tangents into vending-machine history or payment apps.
 
 ## Why it is shaped this way
 
-- **Hook (beat 1)** is a question the viewer has personally experienced —
-  a rejected coin — shown happening, not described. The puzzle is visible
+- **Hook (beat 1)** is a question the viewer has personally experienced -
+  a rejected coin - shown happening, not described. The puzzle is visible
   before any explanation starts.
 - **Misconception (beat 2)** names the wrong mental model out loud so the
   reveal has something to replace. Skipping this is the most common reason
@@ -48,7 +48,7 @@ one question, no tangents into vending-machine history or payment apps.
 - **Payoff + loop (beat 7)** restates the mechanism as one memorable
   sentence and returns to the opening shot, so a replay feels continuous
   rather than restarted.
-- **Pace:** 107 narration words over 44 seconds ≈ 2.4 words/second —
+- **Pace:** 107 narration words over 44 seconds ≈ 2.4 words/second -
   comfortable spoken pace with room for the sound effects to breathe.
   Every beat sits between 2.3 and 2.5 words/second, so no section rushes.
 
@@ -59,7 +59,7 @@ one question, no tangents into vending-machine history or payment apps.
   from a magnet is a real part of how metal composition affects the coin's
   transit. The storyboard simplifies (one ramp, one magnet, one gate) but
   does not invent a step: nothing shown contradicts how validators work.
-- "About as fast as a blink" is deliberately approximate — validation
+- "About as fast as a blink" is deliberately approximate - validation
   happens during the coin's short fall, on the same order of time as a
   blink. The wording avoids a precise millisecond claim that would vary by
   machine model.

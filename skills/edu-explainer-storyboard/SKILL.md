@@ -1,6 +1,6 @@
 ---
 name: edu-explainer-storyboard
-description: Storyboard a short educational mechanism explainer — hook question, named misconception, mechanism revealed in beats, scale comparison, payoff with a loop-friendly ending — as a timed beat table (timing, narration words, visual, audio) plus a machine-checkable JSON spec and a stdlib validator for duration, narration pace, beat count, and hook placement. Use when the user asks to plan, script, or storyboard a how-it-works short, an educational video, or an explainer segment.
+description: Storyboard a short educational mechanism explainer - hook question, named misconception, mechanism revealed in beats, scale comparison, payoff with a loop-friendly ending - as a timed beat table (timing, narration words, visual, audio) plus a machine-checkable JSON spec and a stdlib validator for duration, narration pace, beat count, and hook placement. Use when the user asks to plan, script, or storyboard a how-it-works short, an educational video, or an explainer segment.
 ---
 
 # Educational Explainer Storyboard
@@ -23,7 +23,7 @@ Validator: `tools/storyboard_check.py` (Python 3, standard library only).
   science or engineering segment, or reviewing an existing explainer script
   for pace and structure.
 - Don't use when: the piece is a narrative story, review, tutorial with
-  hands-on steps, or long-form documentary — those need different structures
+  hands-on steps, or long-form documentary - those need different structures
   (this one is optimized for a single mechanism in roughly 20–90 seconds).
 
 ## One-command usage
@@ -48,8 +48,8 @@ on how a thermostat knows the room is cold".
 
 ## The structure (generic craft, in order)
 
-1. **Hook question.** Open on a puzzle the viewer can picture immediately —
-   ideally something they have personally seen happen — shown on screen, not
+1. **Hook question.** Open on a puzzle the viewer can picture immediately -
+   ideally something they have personally seen happen - shown on screen, not
    described. A question in the first beat outperforms a statement because
    it gives the rest of the piece a debt to repay. No throat-clearing, no
    "today we will learn".
@@ -61,10 +61,10 @@ on how a thermostat knows the room is cold".
    makes it work, what changes when the input is wrong. Prefer cutaway,
    slow-motion, or diagram visuals for anything invisible in normal use.
    The visual must show the thing the narration names, at the moment it is
-   named — narration describing an off-screen process is a storyboard bug.
+   named - narration describing an off-screen process is a storyboard bug.
 4. **Scale comparison.** Convert the key number or spec into a body-scale
    or everyday reference (a blink, a door slam, a football field). Numbers
-   alone do not land; comparisons do. Keep the comparison honest —
+   alone do not land; comparisons do. Keep the comparison honest -
    approximate wording ("about as fast as…") beats a precise-sounding
    figure that varies by model or conditions.
 5. **Payoff, loop-friendly ending.** Restate the mechanism as one memorable
@@ -80,7 +80,7 @@ on how a thermostat knows the room is cold".
 - One beat = one idea = roughly 4–8 seconds. If a beat needs more, split
   it; if it needs less, it is probably a transition, not a beat.
 - Total beats: 4–12. Fewer cannot carry hook → misconception → mechanism →
-  payoff; more usually means two mechanisms are fighting — pick one.
+  payoff; more usually means two mechanisms are fighting - pick one.
 - Write narration to be spoken: short sentences, concrete nouns, no
   subordinate-clause pileups. Read it aloud (or simulate honestly) before
   locking timings.
@@ -88,7 +88,7 @@ on how a thermostat knows the room is cold".
 ## JSON spec
 
 The Markdown table is for humans; the JSON twin is for the checker. Keep
-both in sync — generate one from the other, never edit both by hand.
+both in sync - generate one from the other, never edit both by hand.
 
 ```json
 {
@@ -110,7 +110,7 @@ previous durations; the checker verifies it.
 ## Workflow
 
 1. **One-sentence mechanism.** Write the whole explanation in one sentence.
-   If it is fuzzy, research until it is not — storyboarding around a fuzzy
+   If it is fuzzy, research until it is not - storyboarding around a fuzzy
    mechanism produces confident-sounding nonsense.
 2. **Fact-check before beats.** List every factual claim the piece will
    make, its source or uncertainty, and any deliberate simplifications.
@@ -120,7 +120,7 @@ previous durations; the checker verifies it.
 4. **Time it.** Count words per beat, set durations from the pace rule,
    fill start times cumulatively.
 5. **Run the checker** on the JSON (and the Markdown table if that is the
-   deliverable). Fix failures by rewriting beats, not by loosening limits —
+   deliverable). Fix failures by rewriting beats, not by loosening limits -
    unless the format genuinely differs, in which case pass explicit flags
    (`--max-duration`, `--max-wps`, …) and say why.
 6. **Deliver** the beat table, the JSON spec, fact-check notes, and the

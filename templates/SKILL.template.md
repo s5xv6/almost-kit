@@ -24,8 +24,8 @@ One short paragraph: what outcome this skill produces and what "done" means.
 
 ## Workflow
 
-1. Step one — concrete, with the exact tool/command/page where it matters.
-2. Step two — …
+1. Step one - concrete, with the exact tool/command/page where it matters.
+2. Step two - …
 3. Verify (see QA gates) before reporting success.
 
 ## QA gates

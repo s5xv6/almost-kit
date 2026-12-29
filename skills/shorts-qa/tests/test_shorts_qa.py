@@ -3,7 +3,7 @@
 
 Pure spec/caption tests always run. Video tests generate tiny synthetic
 clips with ffmpeg lavfi (color + sine tone) in a temp dir. They are
-skipped when ffmpeg/ffprobe are missing — a green run then proves nothing
+skipped when ffmpeg/ffprobe are missing - a green run then proves nothing
 about the video checks, so CI sets SHORTS_QA_REQUIRE_FFMPEG=1 to turn a
 missing ffmpeg into a loud failure instead of silent skips.
 

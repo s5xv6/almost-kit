@@ -38,7 +38,7 @@ one question, no tangents into vending-machine history or payment apps.
 - **Misconception (beat 2)** names the wrong mental model out loud so the
   reveal has something to replace. Skipping this is the most common reason
   mechanism explainers feel like trivia instead of insight.
-- **Mechanism in three beats (3–5):** path (where the coin goes), principle
+- **Mechanism in three beats (3-5):** path (where the coin goes), principle
   (metal mix changes fall speed), consequence (wrong speed, diverted). Each
   beat adds exactly one new idea, and each visual shows the thing the
   narration names at the moment it is named.

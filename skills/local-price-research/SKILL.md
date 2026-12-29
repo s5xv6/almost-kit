@@ -5,6 +5,14 @@ description: Find what something actually costs locally - searching local market
 
 # Local Price Research
 
+Find what something actually costs where the user lives, from local listings and shops, and report a sourced range. Done means every headline number traces to a dated local listing, or is labelled an estimate with its basis.
+
+## Inputs and outputs
+
+- Inputs: the exact item and variant, condition, and whether the price must include delivery, installation, warranty, or tax.
+- Outputs: a typical price with range and listing count, an evidence table, exclusions, and any labelled estimate.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Search local sources before estimating
 
 - When the user asks for a local price, search the local sources they actually have access to first, including connected marketplace listings, local shop pages and groups, and local classified sites, in the local currency. Shops in many places post prices on pages and in groups rather than on a marketplace, so an empty marketplace result does not mean no local price exists.
@@ -21,7 +29,7 @@ description: Find what something actually costs locally - searching local market
 
 2. **Search in widening rings.** Start with the most local sources (below), then regional/national retailers that deliver locally, then - only as a labelled fallback - foreign prices converted with shipping and import costs added. Stop widening once you have enough comparable local listings; do not pad a solid local range with foreign numbers.
 
-3. **Collect listings, not impressions.** For each usable listing record: seller/source, date seen (or post date), exact item and condition, price as written, currency, what is included (delivery/install/warranty/tax), and a link or enough detail to find it again. Aim for at least 3–5 comparable listings before naming a range; if fewer exist, say how many you found.
+3. **Collect listings, not impressions.** For each usable listing record: seller/source, date seen (or post date), exact item and condition, price as written, currency, what is included (delivery/install/warranty/tax), and a link or enough detail to find it again. Aim for at least 3-5 comparable listings before naming a range; if fewer exist, say how many you found.
 
 4. **Normalize** every price to the same basis (see below) before comparing.
 
@@ -62,7 +70,7 @@ For services (repairs, installation, labor), sources differ: shop pages with pri
 Lead with the answer, then the evidence:
 
 ```
-Typical local price: ~<median> <currency> (range <low>–<high>, n=<count> listings, checked <date>)
+Typical local price: ~<median> <currency> (range <low>-<high>, n=<count> listings, checked <date>)
 Basis: <new/used, delivered/pickup, tax included or not>
 
 | Source | Item / condition | Price as listed | Normalized | Date | Notes |
@@ -97,9 +105,27 @@ Rules for asking:
 
 ## Alternatives for better results
 
-- Ask a local shop for a quote through its page or listing when no price is posted and the amount matters, with the user's approval before messaging anyone.
 - For a purchase that can wait, set a re-check: prices in volatile markets or sale seasons move, and a dated range plus a reminder beats re-researching from zero.
 - Keep a small price log for items the user buys repeatedly (parts, consumables, services); their own last-paid price is the best anchor next time.
+
+## Failure handling
+
+- No local listings exist: say so plainly, give the labelled estimate basis, and offer the shop-quote route.
+- Listings are stale, bait, or all "message for price": exclude or date-label them and ask shops with approval.
+- Prices spread widely after cleaning: report the spread and what drives it instead of forcing one number.
+
+## Verification checklist
+
+- [ ] At least 3-5 comparable listings per variant, or the shortfall stated.
+- [ ] Duplicates counted once; bait, stale, and wrong-variant listings excluded with reasons.
+- [ ] All prices normalized to one basis: currency, unit, and scope (part-only vs installed).
+- [ ] Headline is a median or typical cluster with count and check date.
+
+## Limitations
+
+- Asking prices skew high; a listing is evidence at check time, not a quote.
+- Region-locked or account-gated sources may be unreachable; name what could not be checked.
+- Confirm price and stock with the seller before buying.
 
 ## Requirements
 

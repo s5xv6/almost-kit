@@ -8,7 +8,13 @@ description: High-end personal TikTok character edits (Marvel, anime, cars, any 
 Output 1080x1920, 60fps, 20-25s default, H.264 CRF15 + AAC, -11 to -14 LUFS, TP <=-1.
 Personal edits: actual song they name, never swap. Assets: yt-dlp for official trailers/scenepacks into project/assets/. Keep separate from other production pipelines.
 
-## Non-negotiables 
+## Inputs and outputs
+
+- Inputs: subject, the exact song the user names, vibe, length target, and source clips or links (see Brief template).
+- Outputs: one 1080x1920, 60fps personal edit, its timeline and shot files, QA output, and a deliverable report.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
+## Non-negotiables
 1. Analyze music before timeline. Catalogue footage before selecting shots.
 2. Align ACTION PEAKS (helmet closes, impact lands) to transients, not just cuts. Sync <=1 frame primary.
 3. Clean rough cut must compel with effects OFF before compositing.
@@ -35,7 +41,9 @@ Personal edits: actual song they name, never swap. Assets: yt-dlp for official t
 9. Grade: contrast LUT, cool shadows warm highlights, vignette, unsharp, protect highlights.
 10. QA: scripts/qa.py HARD-FAILS (exit 1) on resolution !=1080x1920, fps !=60, loudness outside -14..-11 LUFS, TP >-1, mid-edit near-black >0.5s (pix_th=0.04, so dark grades dont false-fail). Never claim specs QA did not verify (a past v1 shipped 540x960 while claimed as 1080). Plus beat-sync check. Deliver the file only after QA PASS, or with failures stated.
 
-Requirements: Python 3, ffmpeg/ffprobe, and yt-dlp on PATH; NumPy + SciPy for
+## Requirements
+
+Python 3, ffmpeg/ffprobe, and yt-dlp on PATH; NumPy + SciPy for
 `scripts/analyze_music.py` and OpenCV for the compositing steps the agent
 writes per project (see requirements.txt, unpinned - pin versions in your
 project venv). `scripts/qa.py` itself is stdlib + ffmpeg/ffprobe only.
@@ -77,6 +85,26 @@ codecs, size), measured loudness/true peak, sync accuracy on primary accents,
 shots used/rejected with reasons, QA pass/fail per gate, where the
 reproducibility files live, and known limitations (fallbacks used, judder,
 rights status for posting). Never claim a spec QA did not measure.
+
+## Failure handling
+
+- Missing or wrong song file: stop and ask; never substitute a similar track.
+- A shot fails masking or interpolation checks: use the nearest-frame fallback or drop the shot, and say which.
+- QA hard-fails: fix and re-render, or deliver only with the failures stated plainly.
+
+## Verification checklist
+
+- [ ] Clean rough cut works with effects off before compositing.
+- [ ] `scripts/qa.py` passes: size, fps, loudness, true peak, no mid-edit near-black.
+- [ ] Primary action peaks land within 1 frame of their transients.
+- [ ] Decoded export inspected frame by frame; final frame is a hero image of the subject.
+- [ ] Caption font file exists and text is readable at phone size.
+
+## Limitations
+
+- Written for personal, non-posted edits; footage and music rights are the user's responsibility.
+- Optical flow and masking can still warp on fast or occluded motion; rejected shots stay rejected.
+- QA measures specs and sync, not whether the edit feels good. Watch it once.
 
 ## Example
 

@@ -11,6 +11,12 @@ skill covers choosing and benchmarking candidate voices, verifying rights and
 provenance before generation, preflighting access, validating the reference,
 and measuring the finished audio instead of trusting settings.
 
+## Inputs and outputs
+
+- Inputs: intended use (including commercial use), candidate voices or a reference clip with its transcript, and the script to synthesize.
+- Outputs: a ranked benchmark set or finished narration, a provenance registry, and a deliverable report with measured audio values.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Workflow at a glance
 
 1. Agree shortlist criteria and intended use (including commercial use).
@@ -110,7 +116,6 @@ and measuring the finished audio instead of trusting settings.
 
 - Change future defaults and the current artifact as separate decisions. When the user asks for a skillset or template change only, leave the finished piece untouched, and say which one you changed.
 
-
 ## Alternatives for better results
 
 - Record a fresh reference in a quiet room at a measured level when the existing clip is noisy, silent or mismatched, rather than tuning synthesis around a bad reference.
@@ -145,6 +150,26 @@ Every benchmark or voice delivery states: clips delivered vs the frozen matrix
 by transcription, licensing status per voice, generation time on the actual
 hardware, and whether a kit persists (with the fresh-load test result).
 Rankings the user gives are recorded so later rounds build on them.
+
+## Failure handling
+
+- Voice is plan-locked, quota is exhausted, or authorization expired: name which one, park the work, and record the exact resume step.
+- Reference is near-silent, clipped, or its transcript does not match: reject it and ask for a clean recording instead of synthesizing.
+- Rights are unverified for the planned use: stop that cloning or publication and offer the clean routes with their costs.
+
+## Verification checklist
+
+- [ ] Provenance and licensing verified for the exact planned use and recorded in the registry.
+- [ ] One tiny synthesis proved access on each account before building around the voice.
+- [ ] Benchmark clips share script and matched loudness; every clip transcribed and defects flagged.
+- [ ] Saved kit loaded in a fresh run, or plainly reported as re-extracting each run.
+- [ ] Finished audio measured: gaps, narration level, and effects level in the final mix.
+
+## Limitations
+
+- A voice usable inside a service is not proof its output may be cloned elsewhere or sold.
+- Short samples hide drift; stability is only judged at the longer duration.
+- This skill ships no code and no voices; provider terms and costs apply.
 
 ## Requirements
 

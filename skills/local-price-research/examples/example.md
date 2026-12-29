@@ -16,7 +16,7 @@ A user's phone (a specific model, call it Model X) has a cracked screen. They wa
 
 2. **Search in widening rings, local first.** Connected marketplace listings → local classified site → repair-shop pages and the local buy/sell group (where most shops actually post) → national retailers that ship locally. Foreign prices are a labelled fallback only, not the headline. Search terms use what local sellers write: the exact model name plus "screen", "display", and the local-language term for replacement.
 
-3. **Collect listings, not impressions.** Each usable listing gets: source, post date, grade (original/copy), price as written, currency, scope (part-only vs installed, warranty), and a link. Target 3–5+ comparable listings per grade before naming a range.
+3. **Collect listings, not impressions.** Each usable listing gets: source, post date, grade (original/copy), price as written, currency, scope (part-only vs installed, warranty), and a link. Target 3-5+ comparable listings per grade before naming a range.
 
 4. **Normalize to one basis:** installed price, local currency, tax included as quoted. Part-only listings are listed separately (or converted only if a labor figure is stated). One listing priced in a foreign currency is converted at a stated rate and date, original figure kept visible. A price written as "45k" in a legacy unit is restated in full and flagged rather than guessed.
 
@@ -28,7 +28,7 @@ A user's phone (a specific model, call it Model X) has a cracked screen. They wa
 
 ## Sample deliverable / report
 
-> **Typical local price, installed: original-grade ~120 units (range 110–135, n=6 listings); copy-grade ~70 units (range 60–80, n=5). Checked today. Basis: part + labor, as quoted locally.**
+> **Typical local price, installed: original-grade ~120 units (range 110-135, n=6 listings); copy-grade ~70 units (range 60-80, n=5). Checked today. Basis: part + labor, as quoted locally.**
 >
 > | Source | Grade / scope | Price as listed | Normalized (installed) | Date | Notes |
 > |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ A user's phone (a specific model, call it Model X) has a cracked screen. They wa
 
 - [ ] Exact item/variant and scope (part-only vs installed vs delivered, warranty, tax) pinned down before searching.
 - [ ] Local sources searched first (marketplace, classifieds, shop pages/groups) in the local currency; foreign prices used only as a labelled estimate.
-- [ ] At least 3–5 comparable listings per variant, or the shortfall stated plainly.
+- [ ] At least 3-5 comparable listings per variant, or the shortfall stated plainly.
 - [ ] Every price normalized to one basis; conversions show rate, date, and original figure; ambiguous units restated and flagged.
 - [ ] Duplicates counted once; bait, stale, and wrong-variant listings excluded with reasons.
 - [ ] Headline is a range + typical (median) value with listing count, traceable to the evidence table - no unsourced single number.
@@ -61,4 +61,4 @@ A user's phone (a specific model, call it Model X) has a cracked screen. They wa
 
 ## Common failure / anti-pattern
 
-**Answering a request to search with an unsourced foreign estimate.** The agent skips local sources, converts a foreign part-only price, and announces "about 128" as the local price - wrong scope (labor excluded), wrong market (shipping/import ignored), and false precision. The user then walks into a shop expecting 128 installed and finds 120–135 for original-grade or 60–80 for copy-grade, neither of which the single number described. Related failures: averaging part-only and installed listings into one meaningless mean, letting a year-old post set today's low end, and counting one shop's mirrored post three times so a single price looks like a market consensus.
+**Answering a request to search with an unsourced foreign estimate.** The agent skips local sources, converts a foreign part-only price, and announces "about 128" as the local price - wrong scope (labor excluded), wrong market (shipping/import ignored), and false precision. The user then walks into a shop expecting 128 installed and finds 120-135 for original-grade or 60-80 for copy-grade, neither of which the single number described. Related failures: averaging part-only and installed listings into one meaningless mean, letting a year-old post set today's low end, and counting one shop's mirrored post three times so a single price looks like a market consensus.

@@ -5,7 +5,15 @@ description: Schedule social posts and automate the first/pinned comment per pla
 
 # Scheduled Publishing, First Comment and Pin Automation
 
-## Correction to Social Publishing
+Schedule social posts and automate the first or pinned comment per platform, without duplicates, missed slots, or losing the primary account session. Done means the comment or pin was observed in place on each platform, reported per destination.
+
+## Inputs and outputs
+
+- Inputs: channels and accounts, posting slots and cadence, comment format per channel, media and metadata, and the scheduler or API route per platform.
+- Outputs: verified queue entries per channel, observed first comments or pins, and a per-platform state report.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
+## Verify support per platform and surface first
 
 - Verify first-comment, pin and comment-poll support separately for each platform and each surface before asserting a feature does or does not exist, or building automation on it. These features change often and differ between the mobile app, the web composer, the API and third-party schedulers, so a feature missing on the web may exist in the app, and a feature that exists in the app may be impossible to automate from the web.
 
@@ -108,6 +116,26 @@ description: Schedule social posts and automate the first/pinned comment per pla
 - Sync the existing queue to the new platform with the same asset, caption and slot, check for duplicates first, and verify each entry as scheduled with its post ID recorded. Check first comment and pin support on the new platform separately, since a scheduler may accept the post while offering no comment route at all.
 
 - Check monetization on the new platform in its official dashboard before advising the user to apply or fill a form, including country eligibility, any minimum Page or account age, and whether entry is by invite, interest form or application. Name the earliest useful date and keep payout account eligibility as its own separate blocker.
+
+## Failure handling
+
+- A post never appears: distinguish never-created from failed from late in the scheduler, alert the user, and prepare a catch-up without publishing it.
+- A surface errors while the account is signed in elsewhere: report which surface showed what, leave prepared texts with the user, and retry later instead of re-asking for credentials.
+- Pin eligibility blocks after the comment posted: retry pinning that same comment once the block clears; never post a second copy.
+
+## Verification checklist
+
+- [ ] First-comment, pin, and poll support verified per platform and surface, live.
+- [ ] Queue and rolling rate caps audited for the whole queue, not only the next slot.
+- [ ] Visibility read back per channel: uploaded, private, scheduled, and public kept distinct.
+- [ ] Slot marked covered only when the comment or pin was observed, or logged as handled by hand.
+- [ ] Primary account still signed in and able to post after any account change.
+
+## Limitations
+
+- No automation code ships with this skill; platform features and caps change without notice.
+- App-only features cannot be automated from the web; the manual fallback is part of the deliverable.
+- Never log out the primary account to add a secondary one without explicit approval.
 
 ## Requirements
 

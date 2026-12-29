@@ -5,6 +5,14 @@ description: Guide a user through obtaining API keys and OAuth tokens, publishin
 
 # Site API Credentials Setup
 
+Guide the user through obtaining API keys and OAuth tokens for a self-hosted site or dashboard, filling the env file the deployed app actually reads, and proving the running app loaded the values. Secret values never pass through chat.
+
+## Inputs and outputs
+
+- Inputs: the variables the site code reads, the provider accounts, and which settings surface the deployed app reads.
+- Outputs: a complete fill-in pack, verified harmless reads per account, and rotation and revocation steps per credential.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Separate the instructions from the values
 
 - Treat explaining how to obtain a credential for the user's own account as ordinary setup help. The values themselves never pass through chat, notes, code or screenshots, and that boundary is what makes the guidance safe to give in full.
@@ -59,12 +67,30 @@ description: Guide a user through obtaining API keys and OAuth tokens, publishin
 
 - Explain rotation and revocation for each credential, including where to revoke it if it ever leaks and what breaks until the replacement is placed. A refresh token or API key with no revocation plan is unfinished setup.
 
-
 ## Alternatives for better results
 
 - Check whether a connected service already supplies the data before wiring a new credential, since an existing connector removes the token, the scopes and the rotation burden at once.
 
 - Prefer an official API with read-only scopes over a paid scraper actor when both reach the same data, and reserve scrapers for data the official API does not expose.
+
+## Failure handling
+
+- Every integration fails at once after a deploy: check env delivery and container TLS basics before blaming tokens.
+- Tokens for several accounts die after about a week: check whether the OAuth app is still in testing mode before reauthorizing.
+- A secure cookie will not stick over plain HTTP: serve HTTPS, or leave the password empty only on a verified private bind.
+
+## Verification checklist
+
+- [ ] Variable names matched character for character against the site code.
+- [ ] Least-privilege scopes requested; public identifiers separated from secrets.
+- [ ] Running app or container checked for presence and length only, never values.
+- [ ] Harmless read proves the intended account answered, per account.
+
+## Limitations
+
+- Provider console layouts and scope names change; verify in current official docs.
+- Guidance covers the user's own accounts; it does not make a leaked secret safe. Rotate exposed values.
+- A saved token file proves a credential was saved, not that the integration works.
 
 ## Requirements
 

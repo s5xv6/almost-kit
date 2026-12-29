@@ -5,6 +5,14 @@ description: Write and run prompts for the user's paid coding agent, sized to th
 
 # Paid Coding Agent Prompts
 
+Write prompts for a paid coding agent that respect the user's usage limits, and check usage and resets without spending either. Done means a paste-ready prompt with a priced scope, a phase stop, and checkpoints that survive a limit cutoff.
+
+## Inputs and outputs
+
+- Inputs: the task, exact input paths on the machine the agent runs on, model and effort selected, and current usage per window.
+- Outputs: a paste-ready prompt, expected usage per window, and after the run a verified report of what was delivered and what it cost.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Choose the route before writing a prompt
 
 - Do the work yourself when you can do it directly at no paid usage, such as a small edit to a skill, config or document you already have access to. A prompt for the paid agent is for work only that agent can run, or work the user explicitly wants it to run.
@@ -93,7 +101,6 @@ description: Write and run prompts for the user's paid coding agent, sized to th
 
 - Score the comparison honestly, including auditing your own output for flaws before the user finds them. Absorb the winning side's techniques into the relevant skillset so the next run starts from them.
 
-
 ## Alternatives for better results
 
 - When a paid run still goes ahead, do the cheap preparation yourself, such as sorting, transcribing or summarizing inputs, so the paid agent spends its budget only on the judgment the user is paying for.
@@ -103,6 +110,26 @@ description: Write and run prompts for the user's paid coding agent, sized to th
 - Keep a run ledger: date, model and effort, prompt scope, usage before and after per window, and what was actually delivered. Two or three ledger entries size future prompts from evidence better than any vendor multiplier claim.
 
 - Prepare a fallback prompt for the limit cutoff before the run starts, scoped to reading the checkpoint files and finishing only the smallest shippable slice. Writing it mid-cutoff, under time pressure, is how scope quietly doubles.
+
+## Failure handling
+
+- Usage runs past the agreed scope mid-run: stop, summarize what is checkpointed, and scope a continuation from the files that exist.
+- The agent reports a missing input: own the gap, deliver and verify it on that machine, and give the exact recheck step.
+- A rumoured reset or free offer cannot be verified: label it unverified and do not plan a burn around it.
+
+## Verification checklist
+
+- [ ] Current state checked before writing, so the prompt is not aimed at finished work.
+- [ ] Usage checked without sending a model prompt; each window and reset reported separately.
+- [ ] Scope, exclusions, phase stop, and definition of done written into the prompt itself.
+- [ ] Every named path verified on the destination machine before handover.
+- [ ] Output files verified after the run; actual cost recorded for the next sizing.
+
+## Limitations
+
+- This skill sizes prompts; it does not grant usage, resets, or free offers.
+- Vendor allowance claims are unverified until observed; size from past runs.
+- A detailed prompt still cannot guarantee the other agent follows it.
 
 ## Requirements
 

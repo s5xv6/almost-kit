@@ -12,7 +12,7 @@ A creator has a working production skill for 30-second animated explainer shorts
 
 ## Step-by-step expected run
 
-1. **Find and read every existing copy first.** Locate the skill in the project folder, the copy installed for the coding agent, and any bundle copy. Read the current skill whole and note settled facts: twice-daily cadence, 28–32s length, caption size, loudness target, and the QA script that enforces duration/loudness. Back up the original and list every copy that must stay in sync. Creating a duplicate skill instead of improving the original is a failed run.
+1. **Find and read every existing copy first.** Locate the skill in the project folder, the copy installed for the coding agent, and any bundle copy. Read the current skill whole and note settled facts: twice-daily cadence, 28-32s length, caption size, loudness target, and the QA script that enforces duration/loudness. Back up the original and list every copy that must stay in sync. Creating a duplicate skill instead of improving the original is a failed run.
 
 2. **Research the named source classes and count coverage.** Example run: 42 competitor videos examined frame-by-frame at the hook and payoff, 18 forum threads, 6 template repositories. Record the counts per class. One chat server requires membership the agent does not have - say so plainly; never invent quotes or numbers from a source that could not be read.
 
@@ -27,7 +27,7 @@ A creator has a working production skill for 30-second animated explainer shorts
 
 6. **Merge improvements, not risks.** Lead with usable additions as concrete rules with evidence; keep risks as a short guardrail section at the end. Preserve the settled cadence and production method; where a finding conflicts with a settled choice (e.g. competitors posting 3×/day), surface the conflict instead of rewriting around it.
 
-7. **Update every enforcer in the same pass.** The research moves the target length from 28–32s to 30–34s and the hook payoff deadline to 2s. Grep the QA script and config for the old values (`28`, `32`, hook timing constant) and update them together; a validator holding the old target quietly undoes the new rule on the next run. Grep again afterward for the old values.
+7. **Update every enforcer in the same pass.** The research moves the target length from 28-32s to 30-34s and the hook payoff deadline to 2s. Grep the QA script and config for the old values (`28`, `32`, hook timing constant) and update them together; a validator holding the old target quietly undoes the new rule on the next run. Grep again afterward for the old values.
 
 8. **Measure actual output.** Render one test episode under the new rules and measure it: example result 32.4s duration, hook payoff at 1.8s, loudness on target. Matching skill text across copies proves the copies agree, not that produced work follows the rule.
 
@@ -41,7 +41,7 @@ A creator has a working production skill for 30-second animated explainer shorts
 >
 > **Improvements merged into the skill (with evidence):**
 > 1. **Hook rule:** state the binary choice or impossible premise within the first 2 seconds. 11 of the 15 most-viewed examples did this; median time-to-premise was 1.6s vs 4.1s for the bottom 15.
-> 2. **Length target 28–32s → 30–34s.** Top-quartile median was 31s; the extra seconds go to the payoff beat, not setup. QA script updated to match (old values grepped out).
+> 2. **Length target 28-32s → 30-34s.** Top-quartile median was 31s; the extra seconds go to the payoff beat, not setup. QA script updated to match (old values grepped out).
 > 3. **Title formula:** question + concrete number. 9/15 top titles vs 2/15 bottom titles.
 > 4. **Visual punchline rule:** the final gag is shown on screen, not narrated - present in 13/15 top examples.
 >

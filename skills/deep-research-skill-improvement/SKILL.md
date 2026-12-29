@@ -5,6 +5,14 @@ description: Research deeply across the sources the user names and merge usable 
 
 # Deep Research to Improve a Skillset
 
+Improve an existing skill or playbook in place from researched evidence, instead of creating a duplicate or handing back generic advice. Done means the skill text, every copy of it, and the code or QA that enforces its rules all agree, with an exact report of what changed.
+
+## Inputs and outputs
+
+- Inputs: the existing skill (every copy), the sources the user names, and any settled facts that must not be contradicted.
+- Outputs: the improved skill synced to every copy, updated enforcers, research notes, and a plain findings list.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Find and read the existing skillset first
 
 - Locate every existing copy before researching, including any bundle or project folder and copies installed for other agents. A skill that is absent from one folder may already exist in another, and creating a duplicate instead of improving the original is a failed run.
@@ -57,12 +65,31 @@ description: Research deeply across the sources the user names and merge usable 
 
 - Itemize what a blanket approval covers and what it does not before acting on it, naming exclusions such as publishing or spending. When part of the list turns out already done or differently decided, say so and update the record rather than treating the approval as covering it.
 
-
 ## Alternatives for better results
 
 - Test one improvement at a time on real output when the user can judge results, instead of adopting every researched rule at once and never learning which one worked.
 
 - Keep the raw research notes beside the skill, so a later run can recheck a rule's evidence instead of researching from zero.
+
+## Failure handling
+
+- A named source is gated or unreadable: say so plainly and never invent its contents.
+- A finding conflicts with a settled choice: surface the conflict and let the user decide; do not rewrite around it.
+- An enforcer still holds the old value: the change is not done until it is updated and grepped clean.
+
+## Verification checklist
+
+- [ ] Every existing copy found, read, and backed up before editing.
+- [ ] Each addition is a concrete rule with its evidence; generic filler cut.
+- [ ] Code, config, and QA grepped for old values after the change.
+- [ ] Numeric changes proven on measured output, not only matching text.
+- [ ] All copies verified in sync by size or hash.
+
+## Limitations
+
+- Research improves a playbook; it cannot make an agent follow it.
+- Licensed text stays out of paid bundles unless a commercial licence covers it.
+- Depth is coverage plus synthesis, not elapsed time or report length.
 
 ## Requirements
 

@@ -5,6 +5,14 @@ description: Publish a digital product or service gig for sale, from confirming 
 
 # Digital Product Launch
 
+Publish a digital product or service gig without the usual traps: wrong bundle, payout route that cannot pay, identity check discovered too late, or a listing that misstates what buyers get. Done means the exact audited file is listed at an approved price, or the blocker is named exactly.
+
+## Inputs and outputs
+
+- Inputs: the exact product or gig, its files, the target store, planned price, and the user's identity-verification boundary.
+- Outputs: an audited bundle, a paste-ready listing pack with cover art, and a state report per store (draft, pending, live, or blocked).
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Confirm the exact product and the payout route first
 
 - Name the exact artifact before auditing or pricing anything, with its folder or file name and what is inside it. When two similar products exist, such as two skillsets, two builds or two zips, confirm which one the user means by a distinguishing detail instead of assuming from phrases like "our first one".
@@ -79,7 +87,6 @@ description: Publish a digital product or service gig for sale, from confirming 
 
 - Report the state exactly as verified, separating saved draft, ready to publish, pending review, live and blocked, with payout connection named for each store when the product goes to several. When a cover or gallery upload fails, say the draft is unpublished because of that upload and what retry remains, instead of telling the user it only waits on their approval tap.
 
-
 ## Websites
 
 - [Gumroad](https://gumroad.com/) for selling digital downloads. Carry the product name, price and audited file name and verify the current payout methods, minimum payout and listing requirements for the user's country on the live site rather than from memory.
@@ -97,6 +104,25 @@ description: Publish a digital product or service gig for sale, from confirming 
 - Announce the launch where the audience already is, with the same honest exclusions as the listing, and link the buyer-preview URL you verified rather than a dashboard or draft link. Track impressions, clicks and sales per store for the first review period so the pivot decision uses numbers, not impressions of effort.
 
 - Keep a launch log per store: exact file name and hash uploaded, price, payout status, approval or denial wording, and the review date. When a listing is reworked later, update the log and every field that describes the contents in the same pass, so no store keeps selling the old bundle description.
+
+## Failure handling
+
+- Store requires ID or a payout account the user does not have: stop at an unpublished draft and move to a store that can publish and pay.
+- Gig is removed as prohibited: report what remains live and whether recreation is allowed; never disguise a prohibited service with safer wording.
+- Cover or gallery upload fails: report the draft as unpublished because of that upload, with the retry that remains.
+
+## Verification checklist
+
+- [ ] Payout eligibility, minimum, hold period, and first-payout math checked before listing work.
+- [ ] Final zip scanned after cleaning, including binaries; exact file name, size, and location reported.
+- [ ] Listing previewed as a buyer: title, cover, price, and download file match the audited bundle.
+- [ ] Final listing text and price approved by the user before publishing.
+
+## Limitations
+
+- Fees, prohibited-service rules, and payout eligibility vary by store and country; verify live.
+- A live listing is not sales, and first payout may need several sales.
+- Never create an alt account to get around an eligibility removal.
 
 ## Requirements
 

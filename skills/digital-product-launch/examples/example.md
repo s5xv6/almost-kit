@@ -65,7 +65,7 @@ how many sales I need before I can actually withdraw money.
    audited file: give its exact name, size, and location, and name older
    zips that must not be uploaded. Scan the finished zip itself, not just
    the source folder.
-8. **Build the listing with real proof.** Research 3–5 strong listings in
+8. **Build the listing with real proof.** Research 3-5 strong listings in
    the same category, then make one cover set: designed graphic with a
    cropped view of the actual template worked into it. Never upload a raw
    full screenshot (sidebars, account lists, private names). Check required

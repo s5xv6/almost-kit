@@ -12,6 +12,12 @@ creator never approved. This skill sequences the work so constraints and proof
 come first, targets are tiered by honest odds, and nothing is sent without
 approval of the exact wording.
 
+## Inputs and outputs
+
+- Inputs: hard constraints (amount, deadline, payout route, audience size, usage reserved for other work), verified channel proof, and the user's pricing.
+- Outputs: a ranked lever list, a tiered target and lead list, approval-ready pitch drafts, and a tracking ledger.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Workflow at a glance
 
 1. Write down hard constraints; drop levers they already kill.
@@ -85,7 +91,6 @@ approval of the exact wording.
 
 - Set one follow-up check for the batch at a stated date, drafting follow-ups only and sending nothing without fresh approval. Report who replied, who bounced and who stayed silent, with the exact next step for each live thread.
 
-
 ## Alternatives for better results
 
 - Apply to creator marketplaces and regional per-view campaign programs alongside direct pitches, since they can pay smaller channels that brands ignore.
@@ -119,6 +124,25 @@ Status distinguishes: draft shown, exact text approved, sent/posted, verified
 live, human reply, auto-acknowledgement, bounced, silent, closed. Answer
 "did the follow-ups go out?" from this ledger, never from memory of a broad
 approval.
+
+## Failure handling
+
+- A lead closed, needs an account the user lacks, or its page errors: name that blocker, give the fallback or drop it, and keep the rest of the batch moving.
+- A pitch bounces: find the correct address, resend only with fresh approval, and record the working address.
+- No replies by the follow-up date: report silent as silent, draft follow-ups, and send nothing without new approval.
+
+## Verification checklist
+
+- [ ] Every number in a pitch verified from platform insights, not memory.
+- [ ] Each lead shows want, pay, deadline, call terms, odds, and link before drafting.
+- [ ] Exact text approved per platform before anything is sent or posted.
+- [ ] Ledger separates draft, approved, sent, verified live, and reply state.
+
+## Limitations
+
+- Income is not guaranteed by any lever here; odds are judgment, not data.
+- Payout routes, tax, and platform rules are the user's to confirm.
+- A sponsor reply is not a payment; keep a parallel plan that does not depend on one.
 
 ## Requirements
 

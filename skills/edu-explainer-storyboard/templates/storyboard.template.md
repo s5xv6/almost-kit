@@ -11,7 +11,7 @@
 
 ## Beat table
 
-Keep narration near 2.2–2.7 words/second per beat. One new idea per beat.
+Keep narration near 2.2-2.7 words/second per beat. One new idea per beat.
 The visual must show the thing the narration names, at the moment it is
 named. Roles: hook, misconception, mechanism, scale, payoff-loop.
 

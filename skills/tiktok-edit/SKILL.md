@@ -14,7 +14,13 @@ genre presets) and
 platform export, video QA) - plus current TikTok edit research. All text and
 scripts here are rewritten equivalents, not copies.
 
-Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4`.
+Output: **1080x1920, 30fps, H.264 + AAC, ~15-45s**, saved as `<slug>-edit.mp4`.
+
+## Inputs and outputs
+
+- Inputs: subject, vibe or template, the named song or a generated beat, length target, and source clips or screenshots.
+- Outputs: one 1080x1920, 30fps edit file, its cue sheet and beat grid, QA results, and a deliverable report.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
 
 ## Music policy (confirm the user's rule first)
 
@@ -33,37 +39,37 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 2. **Source clips:**
    - Trailers/official uploads via `yt-dlp` (official channels preferred):
      `yt-dlp -f "bv*[height<=1080]+ba" --download-sections "*MM:SS-MM:SS" <url>`
-     Grab 8–14 punchy moments (suit-up, impact, close-up, hero pose).
+     Grab 8-14 punchy moments (suit-up, impact, close-up, hero pose).
    - Their own clips/screenshots: inspect every frame first. **Privacy check:**
      reject/crop anything with chats, contacts, notifications, passwords.
-   - No clips available → motion-graphics fallback (PIL/ffmpeg title cards,
+   - No clips available -> motion-graphics fallback (PIL/ffmpeg title cards,
      HUD rings, particles) in subject palette. Still deliver.
 3. **Beat grid:** detect or set BPM. Cut points on strong beats (kick/808 hits,
    not vocals, for phonk). `scripts/beat_grid.py` prints cut times for a BPM +
    offset; snap clip durations to whole beats/bars (2 beats calm, 1 beat drop).
-   Beat-sync tolerance ±80ms; sentence/vocal start wins over grid for lyric edits.
-4. **Assemble (ffmpeg):** center-crop to 9:16, scale 1080×1920, hard cuts on
+   Beat-sync tolerance +/-80ms; sentence/vocal start wins over grid for lyric edits.
+4. **Assemble (ffmpeg):** center-crop to 9:16, scale 1080x1920, hard cuts on
    beat, concat demuxer or filter_complex. Keep a cue sheet (clip, in, out,
    effect) in the work dir so revisions are cheap.
 5. **Effects, timed not constant:**
-   - Velocity ramp: 0.4–0.6× hold through buildup → snap 3–5× within 3 frames
+   - Velocity ramp: 0.4-0.6x hold through buildup -> snap 3-5x within 3 frames
      of the drop (`setpts` segments + `minterpolate` if juddery).
-   - Zoom punch 100→115% on impact beats (`zoompan` or scale+crop animated).
-   - Shake: small `crop` x/y jitter for 4–8 frames after impact only.
+   - Zoom punch 100->115% on impact beats (`zoompan` or scale+crop animated).
+   - Shake: small `crop` x/y jitter for 4-8 frames after impact only.
    - Flash frame / whip / blur-peak cut on transitions; reverse-play insert
      stacked on the drop for a second hit.
    - Match cuts: similar shape/motion across the cut reads as one move.
-6. **Text:** condensed bold sans, white + dark stroke, 2–3 words per stamp,
+6. **Text:** condensed bold sans, white + dark stroke, 2-3 words per stamp,
    inside safe zones (avoid right rail x>892, bottom caption/UI area).
    Lyric edits: one line per vocal hit, fade out before next lands.
    Karaoke captions (talking clips): single active-word highlight, word-timed.
-   Max ~2 text-animation styles per video; kinetic type scale ≤1.15.
-7. **Grade:** contrast/saturation punch, vignette, light grain (≤0.06),
-   chromatic aberration ≤2px only on fast moves. Subject palette accents
+   Max ~2 text-animation styles per video; kinetic type scale <=1.15.
+7. **Grade:** contrast/saturation punch, vignette, light grain (<=0.06),
+   chromatic aberration <=2px only on fast moves. Subject palette accents
    (e.g. a crimson/gold/cyan palette).
-8. **Audio:** loudness ≈ −14 LUFS, true peak ≤ −1 dBTP (`loudnorm`).
-   SFX (whoosh/pop/impact/riser) sparse: 1–3 placements, ducked under music.
-   Loop ending: last frame rhymes with first; ≤0.05s audio tail.
+8. **Audio:** loudness ~ -14 LUFS, true peak <= -1 dBTP (`loudnorm`).
+   SFX (whoosh/pop/impact/riser) sparse: 1-3 placements, ducked under music.
+   Loop ending: last frame rhymes with first; <=0.05s audio tail.
 9. **QA gate (never skip):** ffprobe (duration/res/fps/codecs), extract
    contact sheet + 3 frames, visually check crop/text/privacy, check black
    frames (`blackdetect`) and silence gaps. Report honestly; no fake scores.
@@ -72,21 +78,21 @@ Output: **1080×1920, 30fps, H.264 + AAC, ~15–45s**, saved as `<slug>-edit.mp4
 
 ## Templates
 
-- **Phonk edit:** distorted-bass track, slow push-in 0.5× → snap on 808,
+- **Phonk edit:** distorted-bass track, slow push-in 0.5x -> snap on 808,
   zoom punches, shake, flash cuts, minimal text (name/title stamps).
-- **Velocity edit:** continuous speed-curve play (1×→3×→0.4×), motion blur on
+- **Velocity edit:** continuous speed-curve play (1x->3x->0.4x), motion blur on
   transitions, cuts at peak velocity, music unwarped.
 - **Lyric/caption edit:** still or slow-mo base, lyric stamps on vocal hits,
   or karaoke word-highlight captions for talking footage.
 - **Rice/showcase edit:** screenshots/wallpaper cards, zoompan in/out alternating,
   spec/feature text cards, punchline end card. Privacy-check every screenshot.
-- **Trailer hero edit:** escalating clip order (origin → power → hero pose →
+- **Trailer hero edit:** escalating clip order (origin -> power -> hero pose ->
   title card), drop synced to biggest moment, title + quote finale.
 
 ## Retention rules (research)
 
 - Hook in first 1s: strongest frame/drop/close-up first, no slow build.
-- No dead frames: cut, zoom, or text change at least every 2–3s; faster at drop.
+- No dead frames: cut, zoom, or text change at least every 2-3s; faster at drop.
 - Pacing follows song energy: long holds calm, rapid cuts intense.
 - End loops into start; best part of the song, not the intro.
 - Captions/text readable muted; safe-zone compliant.
@@ -134,13 +140,13 @@ carry rights/platform risk - see Music policy.
 
 ## Helper scripts (rewritten, stdlib+ffmpeg only)
 
-- `scripts/beat_grid.py` - BPM + offset → cut-time list (beats/bars).
+- `scripts/beat_grid.py` - BPM + offset -> cut-time list (beats/bars).
 - `scripts/qa_check.py` - ffprobe summary + black/silence scan + contact sheet.
 
 Run scripts only from this skill folder. Never run scripts cloned from the
 source repos without a fresh safety review.
 
-## Sources & license note
+## Sources and license note
 
 Both source repos state MIT licensing (verify the current upstream license
 before redistributing adapted text). Ideas adapted: edit-master's beat-locked
@@ -151,16 +157,16 @@ loop endings (creator-editing guides; re-verify platform norms before relying on
 
 ## Choosing a template
 
-- User names a song and wants lyrics visible → lyric/caption edit; vocal
+- User names a song and wants lyrics visible -> lyric/caption edit; vocal
   starts win over the beat grid.
-- User wants "fast / hype / phonk" or supplies action clips → phonk or
+- User wants "fast / hype / phonk" or supplies action clips -> phonk or
   velocity edit; cut on kick/808 hits.
-- User supplies screenshots, a desktop/setup, or a product → rice/showcase
+- User supplies screenshots, a desktop/setup, or a product -> rice/showcase
   edit; privacy-check every frame and alternate zoom direction.
-- User supplies one trailer and wants a hero arc → trailer hero edit;
-  escalate origin → power → hero pose → title card.
-- Talking footage → karaoke captions, one active word highlighted, word-timed.
-- No clips at all → motion-graphics fallback in the subject palette; still
+- User supplies one trailer and wants a hero arc -> trailer hero edit;
+  escalate origin -> power -> hero pose -> title card.
+- Talking footage -> karaoke captions, one active word highlighted, word-timed.
+- No clips at all -> motion-graphics fallback in the subject palette; still
   deliver rather than blocking on assets.
 
 When torn between two templates, pick the one matching the audio the user
@@ -181,6 +187,26 @@ codecs), audio route (named song vs licensed vs generated) with the
 posting-risk note when relevant, measured loudness/true peak, cut-sync
 accuracy, clips rejected for privacy with reasons, QA results, and where the
 cue sheet lives. No fake quality scores.
+
+## Failure handling
+
+- No usable clips: use the motion-graphics fallback in the subject palette instead of blocking on assets.
+- A clip shows chats, contacts, or notifications: reject or crop it out before assembly.
+- QA finds black frames, silence gaps, or wrong spec: fix and rerun the full QA gate; never ship a revision on the old QA.
+
+## Verification checklist
+
+- [ ] Beat grid set and cuts snapped to strong beats within tolerance.
+- [ ] ffprobe spec verified: duration, resolution, fps, codecs.
+- [ ] Contact sheet and frames checked for crop, text, safe zones, and privacy.
+- [ ] Black-frame and silence scans run; loudness and true peak measured.
+- [ ] Posting-risk note included when song or footage is copyrighted.
+
+## Limitations
+
+- Copyrighted song or footage can be muted, claimed, or struck when posted; rights are the user's responsibility.
+- Helper scripts are stdlib plus ffmpeg; the optional graphics fallback needs Pillow installed separately.
+- QA measures spec and sync, not retention. Watch the edit once before posting.
 
 ## Example
 

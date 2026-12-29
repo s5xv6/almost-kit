@@ -24,7 +24,7 @@ Validator: `tools/storyboard_check.py` (Python 3, standard library only).
   for pace and structure.
 - Don't use when: the piece is a narrative story, review, tutorial with
   hands-on steps, or long-form documentary - those need different structures
-  (this one is optimized for a single mechanism in roughly 20–90 seconds).
+  (this one is optimized for a single mechanism in roughly 20-90 seconds).
 
 ## One-command usage
 
@@ -43,6 +43,7 @@ on how a thermostat knows the room is cold".
 
 - Topic/mechanism, target duration (default ~45s), audience and what they
   already know, format (vertical/horizontal) if visuals depend on it.
+- Outputs: a timed beat table, its JSON spec twin, fact-check notes, and the checker output. Requirements/prerequisites: Python 3 for the validator; no other tooling.
 - Any facts the user supplies are treated as claims to verify, not gospel;
   flag anything you could not confirm in the fact-check notes.
 
@@ -56,7 +57,7 @@ on how a thermostat knows the room is cold".
 2. **Misconception.** Name the wrong mental model most viewers hold, out
    loud, and visibly retire it. The reveal needs something to replace;
    without this beat the mechanism lands as trivia instead of insight.
-3. **Reveal the mechanism in beats.** Split the mechanism into 2–4 beats,
+3. **Reveal the mechanism in beats.** Split the mechanism into 2-4 beats,
    one new idea each, in causal order: where things go, the principle that
    makes it work, what changes when the input is wrong. Prefer cutaway,
    slow-motion, or diagram visuals for anything invisible in normal use.
@@ -65,7 +66,7 @@ on how a thermostat knows the room is cold".
 4. **Scale comparison.** Convert the key number or spec into a body-scale
    or everyday reference (a blink, a door slam, a football field). Numbers
    alone do not land; comparisons do. Keep the comparison honest -
-   approximate wording ("about as fast as…") beats a precise-sounding
+   approximate wording ("about as fast as...") beats a precise-sounding
    figure that varies by model or conditions.
 5. **Payoff, loop-friendly ending.** Restate the mechanism as one memorable
    sentence, and return visually to the opening framing. A replay then
@@ -74,12 +75,12 @@ on how a thermostat knows the room is cold".
 
 ## Timing and pace rules
 
-- Budget narration at **2.2–2.7 words/second** (comfortable spoken pace
+- Budget narration at **2.2-2.7 words/second** (comfortable spoken pace
   with room for sound effects). Above ~3.2 wps is unintelligible; below
   ~1.6 usually means dead air or missing content.
-- One beat = one idea = roughly 4–8 seconds. If a beat needs more, split
+- One beat = one idea = roughly 4-8 seconds. If a beat needs more, split
   it; if it needs less, it is probably a transition, not a beat.
-- Total beats: 4–12. Fewer cannot carry hook → misconception → mechanism →
+- Total beats: 4-12. Fewer cannot carry hook -> misconception -> mechanism ->
   payoff; more usually means two mechanisms are fighting - pick one.
 - Write narration to be spoken: short sentences, concrete nouns, no
   subordinate-clause pileups. Read it aloud (or simulate honestly) before
@@ -122,7 +123,7 @@ previous durations; the checker verifies it.
 5. **Run the checker** on the JSON (and the Markdown table if that is the
    deliverable). Fix failures by rewriting beats, not by loosening limits -
    unless the format genuinely differs, in which case pass explicit flags
-   (`--max-duration`, `--max-wps`, …) and say why.
+   (`--max-duration`, `--max-wps`, ...) and say why.
 6. **Deliver** the beat table, the JSON spec, fact-check notes, and the
    checker output. State anything unverified plainly.
 
@@ -144,6 +145,19 @@ previous durations; the checker verifies it.
 Never claim a gate passed that you did not run; if a claim could not be
 verified, it stays flagged in the notes rather than being quietly dropped
 or quietly asserted.
+
+## Failure handling
+
+- The mechanism cannot be stated in one sentence: research first; do not storyboard around a fuzzy mechanism.
+- The checker fails: rewrite beats to fix pace or structure; loosen a limit only with an explicit flag and a stated reason.
+- A factual claim cannot be verified: keep it flagged in the fact-check notes or cut it; never assert it quietly.
+- Markdown table and JSON spec disagree: regenerate one from the other and rerun the checker.
+
+## Limitations
+
+- The checker verifies duration, pace, beat count, and hook placement. It cannot verify that the explanation is correct or interesting.
+- Optimized for one mechanism in roughly 20-90 seconds; narrative, review, and hands-on tutorial formats need different structures.
+- A scale comparison is approximate by design; keep the wording honest instead of precise-sounding.
 
 ## Agent compatibility
 

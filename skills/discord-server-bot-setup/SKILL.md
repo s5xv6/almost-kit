@@ -5,6 +5,14 @@ description: Set up or extend a Discord server and its custom bot, covering exac
 
 # Discord Server and Bot Setup
 
+Set up or extend a Discord server and its custom bot so the structure, roles, and onboarding match what the owner asked for, secrets never pass through chat, and every feature is proven live. Done means tested behavior in the real server, not a bot that merely shows online.
+
+## Inputs and outputs
+
+- Inputs: the exact server, desired categories, channels, roles and their order, bot features, and the host that will run the bot.
+- Outputs: the built server and bot, a handover document, and a per-feature live test report.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Confirm the server and build the exact structure
 
 - Confirm the exact server with the user before changing anything, using its name, icon and member count. A similarly named server is the wrong server until the user says otherwise.
@@ -55,7 +63,6 @@ description: Set up or extend a Discord server and its custom bot, covering exac
 
 - When another agent or the user needs to stay in sync, compile one handover document covering features, channels and their categories, roles and what each does, onboarding, permissions, placeholders that are not real integrations yet, and what was tested. Update that same document after every fix instead of leaving the first version stale.
 
-
 ## Websites
 
 - [Discord Developer Portal](https://discord.com/developers/applications) for creating the bot application and resetting its token. Carry the exact application name and verify which application is open before changing it.
@@ -69,6 +76,25 @@ description: Set up or extend a Discord server and its custom bot, covering exac
 - Rehearse risky structure or permission changes on a throwaway test server, or with a regular-member test account, before applying them to the real server. Admin view hides most member-facing breakage, such as hidden channels, mentionable ping roles and onboarding dead ends.
 
 - Export or write down the finished structure (categories, channels, roles, permission bits, overwrites) in the handover document after setup. Discord has no undo for a deleted channel or a bulk permission change, so the written record is the restore plan.
+
+## Failure handling
+
+- Bot is online but a command hangs or fails: check logs, role hierarchy, and channel visibility; report the cause in plain words.
+- A secret sat visible in a handback or chat: treat it as exposed until the user confirms rotation.
+- A reconcile run hides a channel from members: fix overwrites and verify as a regular member, not only as admin.
+
+## Verification checklist
+
+- [ ] Exact server confirmed by name, icon, and member count before changes.
+- [ ] Role permissions and mentionable flags audited; XP ranks carry zero moderation power.
+- [ ] Each requested feature exercised live, including interactive flows end to end.
+- [ ] Public text checked for the owner's private location and timezone.
+
+## Limitations
+
+- No bot code ships with this skill; hosting and uptime are the owner's machine or provider.
+- Discord has no undo for a deleted channel or bulk permission change; the handover record is the restore plan.
+- Admin view hides member-facing breakage; untested member paths stay labelled untested.
 
 ## Requirements
 

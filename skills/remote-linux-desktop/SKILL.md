@@ -5,6 +5,14 @@ description: Configure and fix the user's own Linux desktop over SSH, including 
 
 # Remote Linux Desktop
 
+Configure and fix the user's own Linux desktop over SSH, with live verification before anything is called done. Done means the behavior the user sees was observed working, including across the reboot, login, or app restart that used to break it.
+
+## Inputs and outputs
+
+- Inputs: SSH access to the machine, its config files or repo, the exact app or behavior requested, and a screenshot or description of the broken surface.
+- Outputs: the applied change, live verification evidence, and one named test still owed by the user, if any.
+- Prerequisites: see Requirements below. Ask for any missing input instead of guessing it.
+
 ## Before changing anything
 
 - Read the machine notes and config repo the user already keeps for that computer, and work in the live config locations they point to rather than inventing new ones.
@@ -109,7 +117,6 @@ description: Configure and fix the user's own Linux desktop over SSH, including 
 
 - Name any app you substituted, any command the user still needs to run with sudo, and any reboot needed before the change can be judged.
 
-
 ## Websites
 
 - [ArchWiki](https://wiki.archlinux.org/) for package, service and desktop behavior when the machine runs Arch. Carry the exact package and error text into search, and verify the page matches the user's installed versions.
@@ -129,6 +136,26 @@ description: Configure and fix the user's own Linux desktop over SSH, including 
 - Keep a short machine log in the config repo: date, symptom, root cause, files changed, and how the fix was verified. The next occurrence of the same symptom then starts from the previous root cause instead of a fresh guess, and a fix that regresses after an update is recognizable as a regression.
 
 - After a compositor, panel or driver upgrade, re-run the small verification set that matters on that machine (autostart set, dock focus behavior, idle CPU and memory, audio routing) before the user discovers breakage mid-work. Upgrades are when config syntax and app ids quietly change.
+
+## Failure handling
+
+- A fix works from a terminal but not from the launcher: debug the desktop entry, environment, and app id, not the binary.
+- The same bug is reported again: inspect the running process and its loaded config before editing anything else.
+- A login or service is flagged as automated or uncertified: stop retrying and say what would change the outcome.
+
+## Verification checklist
+
+- [ ] Machine notes read and current state snapshot taken before changes.
+- [ ] Duplicate definitions searched across autostart, systemd, and shell startup files.
+- [ ] Result observed live: screenshot, measured geometry, or exercised interaction.
+- [ ] Rechecked after the event that used to break it (reboot, login, reopen).
+- [ ] Temporary automations stopped and confirmed gone when the task ends.
+
+## Limitations
+
+- Sudo installs are run by the user; passwords never travel over SSH or chat.
+- Compositor, distro, and package details vary; verify versions on the machine.
+- Anything not observed is labelled untested, not fixed.
 
 ## Requirements
 

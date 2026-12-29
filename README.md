@@ -20,6 +20,14 @@ verification gates, not just prompting advice.
 - [Deep Research to Improve a Skillset](skills/deep-research-skill-improvement/SKILL.md) — research across named sources and merge improvements into an existing skill in place, with enforcement verification.
 - [Local Price Research](skills/local-price-research/SKILL.md) — real local prices from local listings and shops before generic estimates.
 
+## How to use
+
+Point your agent at a skill folder (or copy it into your agent's skills
+directory) and ask it to follow that skill for the matching task. Skills are
+plain Markdown with optional helper scripts; review a skill before running any
+script it ships, and keep your own credentials in environment variables or a
+secret store, never inside a skill file.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

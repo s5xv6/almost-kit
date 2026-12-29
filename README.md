@@ -1,6 +1,6 @@
 # Agent Skills
 
-![Agent Skills — 13 battle-tested playbooks for AI agents](assets/banner.svg)
+![Agent Skills — 16 battle-tested playbooks for AI agents](assets/banner.svg)
 
 Practical playbooks for AI agents, published as plain Markdown so any agent
 framework can read and adapt them. Each skill is a self-contained workflow
@@ -9,7 +9,9 @@ claiming it — plus a **worked example** showing a full run end to end.
 
 [![Validate skills](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv/agent-skills/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
-![Skills: 13](https://img.shields.io/badge/skills-13-orange.svg)
+![Skills: 16](https://img.shields.io/badge/skills-16-orange.svg)
+
+![Shorts QA demo — synthetic FAIL to PASS](assets/demo.gif)
 
 ## Why these exist
 
@@ -28,6 +30,9 @@ expensive way.
 |---|---|---|
 | [Character Edit](skills/character-edit/SKILL.md) | High-end fan/character edits: velocity curves, beat-synced impacts, masking, QA scripts | [▶](skills/character-edit/examples/example.md) |
 | [TikTok Edit](skills/tiktok-edit/SKILL.md) | Code-only vertical edits (ffmpeg + yt-dlp + Python), beat grids, captions, export QA | [▶](skills/tiktok-edit/examples/example.md) |
+| [Shorts QA](skills/shorts-qa/SKILL.md) | Executable QA for vertical Shorts: dims/fps/duration, loudness/true-peak, caption reading speed, spec checks — PASS/FAIL report | [▶](skills/shorts-qa/examples/example.md) |
+| [Three.js Short Scene](skills/threejs-short-scene/SKILL.md) | Deterministic 9:16 Three.js scenes: camera presets, 3-point lighting, frame capture, low-end perf caps | [▶](skills/threejs-short-scene/examples/example.md) |
+| [Edu Explainer Storyboard](skills/edu-explainer-storyboard/SKILL.md) | Mechanism-explainer storyboards: hook, misconception, beats, payoff + a storyboard validator | [▶](skills/edu-explainer-storyboard/examples/example.md) |
 | [Cloned Voice Narration](skills/cloned-voice-narration/SKILL.md) | Reference-based TTS voices: provenance, voice kits, finished-audio verification | [▶](skills/cloned-voice-narration/examples/example.md) |
 
 ### 💸 Creator business
@@ -61,6 +66,8 @@ expensive way.
 into your agent's skills directory:
 
 ```bash
+npx skills add s5xv/agent-skills   # Agent Skills standard: Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode
+# or manually:
 git clone https://github.com/s5xv/agent-skills.git
 cp -r agent-skills/skills/tiktok-edit ~/.your-agent/skills/
 ```

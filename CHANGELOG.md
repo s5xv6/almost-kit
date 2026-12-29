@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 — 2026-12-30
+
+- New executable skills (16 total): `shorts-qa` (stdlib+ffmpeg Shorts QA CLI
+  with tests + synthetic demo), `threejs-short-scene` (deterministic 9:16
+  Three.js scene example), `edu-explainer-storyboard` (storyboard craft +
+  validator). All standalone, no private engine dependency.
+- Issue templates added.
 
 - Every one of the 13 skills now ships a worked example
   (`skills/<name>/examples/example.md`): scenario, prompt, full run, sample

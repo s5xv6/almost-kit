@@ -1,0 +1,10 @@
+{
+  "name": "almost-kit",
+  "version": "2.0.0",
+  "description": "16 agent skills for creative production, engineering, automation, and agent orchestration. Flagship Shorts QA checks exported vertical video locally with a PASS/FAIL gate.",
+  "author": { "name": "AlmostForge" },
+  "homepage": "https://github.com/s5xv6/almost-kit",
+  "repository": "https://github.com/s5xv6/almost-kit",
+  "license": "MIT",
+  "keywords": ["agent-skills", "shorts-qa", "video", "threejs", "automation"]
+}

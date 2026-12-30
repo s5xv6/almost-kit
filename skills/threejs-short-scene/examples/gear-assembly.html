@@ -245,7 +245,8 @@ rig.add(guard);
 /* ------------------------------------------------------------ animation */
 // Input makes exactly 2 turns per loop. Idler turns -2 * 18/24 = -1.5
 // turns (its opposed marker pair and 4 lightening holes map onto
-// themselves, so the loop point is seamless) and output +2 * 18/12 = 3.
+// themselves) and output +2 * 18/12 = 3. Seeking is deterministic;
+// the wrap point is not claimed seamless.
 function update(t, phase, preset) {
   const thetaIn = phase * Math.PI * 4;
   const thetaIdler = -(TEETH.input / TEETH.idler) * thetaIn +

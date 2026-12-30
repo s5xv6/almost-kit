@@ -69,9 +69,11 @@ overlay. Keys 1/2/3 switch preset, space pauses.
 - Bearing cages spin at half their shaft speed (the standard teaching
   approximation for a fixed outer race). The tach needle uses the output
   angle directly, so "1.50x faster" is literally true in the render.
-- Loop: input 2 turns per 12s, idler -1.5 turns (its opposed marker pair
-  and 4 lightening holes map onto themselves), output 3 turns. Frame
-  t=12 is frame t=0 with no jump.
+- Timing: input 2 turns per 12s, idler -1.5 turns, output 3 turns.
+  Seeking is deterministic - `seek(t)` always renders the same frame
+  for the same t - but the 12s cycle is not claimed as a seamless
+  loop: not every element (belt, markers, camera) maps exactly onto
+  itself at the wrap point, so a visible jump can occur there.
 
 ## Camera configuration
 
@@ -108,14 +110,14 @@ composition never changes with window size.
   `?quality=low` skips the composer; a baked radial-gradient contact
   shadow under the rig keeps it grounded either way.
 
-## Animation timeline (12s loop)
+## Animation timeline (12s cycle)
 
 | Time | Visual | Caption |
 |---|---|---|
 | 0-3s | Motor belt and input gear turning, marker dots show relative speed | "Motor belt drives the 18-tooth input gear." |
 | 3-6s | Idler visibly counter-rotates against both neighbours | "The 24-tooth idler flips the direction." |
 | 6-9s | Output gear and tach needle outpace the input | "Output: 12 teeth, so it turns 1.50x faster." |
-| 9-12s | Full cycle completes, loops to the opening frame | "Same direction as the input. That is the idler." |
+| 9-12s | Full cycle completes; deterministic seek, wrap may jump | "Same direction as the input. That is the idler." |
 
 ## Render instructions
 
@@ -139,5 +141,6 @@ Because `seek(t)` is exact, re-rendering produces identical frames.
 Change `TEETH` and radii, centre distances, ratios, and phase offsets
 follow from the formulas. Swap the motor and dial for your own
 input/output dressing, keep mechanical-lab.js scaffolding, and keep the
-loop honest: pick tooth counts and input turns so every gear makes an
-integer or symmetry-mapped number of turns per loop.
+timing honest: pick tooth counts and input turns so every gear makes
+an integer or symmetry-mapped number of turns per cycle, and check
+belt, markers, and camera too before claiming a seamless loop.

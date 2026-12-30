@@ -53,7 +53,7 @@ bump rather than a minor one.
   labelled as a montage in frame. Stale unreferenced demo assets
   removed.
 - Production proof page (`docs/production-proof.md`,
-  `assets/production-proof.png`): stills from six published
+  `assets/production-proof.png`): stills from five published
   AlmostWorks and AlmostCanon episodes, labelled as private-pipeline
   output this toolkit does not reproduce.
 - Structure and accuracy pass across the 13 playbook skills:

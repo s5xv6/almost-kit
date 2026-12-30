@@ -94,11 +94,11 @@ The demos above are reproducible from this repo. The published
 AlmostWorks and AlmostCanon episodes are not: they were made with a
 private production pipeline, and AlmostKit is the clean-room lite
 layer around it. [Production proof](production-proof.md) shows stills
-from six published episodes, labelled as private-pipeline output, with
+from five published episodes, labelled as private-pipeline output, with
 links to watch them and an honest list of what this toolkit can and
 cannot reproduce.
 
-![Contact sheet of six published AlmostWorks and AlmostCanon episodes, labelled: private production pipeline, not reproduced by this toolkit](../assets/production-proof.png)
+![Contact sheet of five published AlmostWorks and AlmostCanon episodes, labelled: private production pipeline, not reproduced by this toolkit](../assets/production-proof.png)
 
 ## Flagships
 

@@ -1,14 +1,17 @@
 ---
 name: threejs-short-scene
-description: Build a standalone Three.js vertical (9:16, 1080x1920) animated short scene in one HTML file - mechanism-style demo, camera presets (orbit / push-in / cutaway), 3-point lighting, deterministic time scrubbing for frame capture, and low-end performance caps. Use when the user asks for a 3D short, a vertical Three.js scene, an animated mechanism visual, or frames rendered from a web 3D scene.
+description: Build a Three.js vertical (9:16, 1080x1920) animated short scene (reference scene in one HTML file, Mechanical Lab Lite scenes share a module) - mechanism-style demo, camera presets (orbit / push-in / cutaway), 3-point lighting, deterministic time scrubbing for frame capture, and low-end performance caps. Use when the user asks for a 3D short, a vertical Three.js scene, an animated mechanism visual, or frames rendered from a web 3D scene.
 ---
 
-# Three.js Short Scene (vertical, deterministic, one file)
+# Three.js Short Scene (vertical, deterministic)
 
-One HTML file that renders a 9:16 animated 3D scene: no build step and no
-external assets, but Three.js itself loads from a CDN import map, so the
-page needs internet access (or a local copy of Three.js) and a modern
-browser. It is not fully offline or dependency-free. The scene is a pure
+The bundled reference scene is one HTML file that renders a 9:16
+animated 3D scene: no build step and no external assets, but Three.js
+itself loads from a CDN import map, so the page needs internet access
+(or a local copy of Three.js) and a modern browser. It is not fully
+offline or dependency-free. The three Mechanical Lab Lite scenes are
+not single files: each is an HTML file plus the shared
+`mechanical-lab.js` module, served over HTTP. The scene is a pure
 function of time, so any frame can be reproduced exactly with `seek(t)` -
 that is what makes frame-by-frame capture, contact sheets, and honest QA
 stills possible instead of "screenshot it and hope".

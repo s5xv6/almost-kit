@@ -1,6 +1,6 @@
 # Production proof: published episodes, private pipeline
 
-![Contact sheet of six published AlmostWorks and AlmostCanon episodes, labelled: private production pipeline, not reproduced by this toolkit](../assets/production-proof.png)
+![Contact sheet of five published AlmostWorks and AlmostCanon episodes, labelled: private production pipeline, not reproduced by this toolkit](../assets/production-proof.png)
 
 <sub>Stills from the public YouTube thumbnails of the published episodes
 listed below, centre-cropped to the vertical episode frame. The labels
@@ -31,7 +31,6 @@ record, and the skills as the part you can actually install and run.
 | Episode | Channel | Watch |
 |---|---|---|
 | Your Roller Coaster Has NO Brakes | AlmostWorks | [youtube.com/shorts/z1FT4acCYNQ](https://www.youtube.com/shorts/z1FT4acCYNQ) |
-| How Doom's Mask Started a Dance Battle | AlmostWorks | [youtube.com/shorts/bEUeZP3E_20](https://www.youtube.com/shorts/bEUeZP3E_20) |
 | Why One Athlete Needed a Custom Sports Cup | AlmostWorks | [youtube.com/shorts/Y0z0sjtyYas](https://www.youtube.com/shorts/Y0z0sjtyYas) |
 | Why Soda Cans Hiss Before They Open | AlmostWorks | [youtube.com/shorts/Da_shtC7CbM](https://www.youtube.com/shorts/Da_shtC7CbM) |
 | Why the Plate on Your Stapler Spins | AlmostWorks | [youtube.com/shorts/xw0JGi5HbnI](https://www.youtube.com/shorts/xw0JGi5HbnI) |

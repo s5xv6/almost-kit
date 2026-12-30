@@ -12,8 +12,11 @@ shaft axis: six cover bolts unscrew, then cover, gasket, front bearing,
 copper spacer, 20-tooth gear, stepped shaft with pulley, rear bearing,
 and oil seal peel off in staggered teardown order, hold with numbered
 labels and leader lines over a blueprint grid, then reassemble in
-reverse. The gear keeps meshing with its 12-tooth pinion at the exact
-tooth-count ratio throughout.
+reverse. While assembled, the gear meshes with its 12-tooth pinion
+at the exact tooth-count ratio; during teardown the teeth disengage
+as parts separate along the shaft axis, and the synchronized motion
+from that point is illustrative, not a simulation of a driven
+gearbox being dismantled under load.
 
 ![Exploded diagram at orbit, push-in, and bearing detail presets](exploded-diagram-preview.png)
 
@@ -66,9 +69,12 @@ overlay. Keys 1/2/3 switch preset, space pauses.
 - Cover bolts unscrew honestly: rotation = axial travel / thread pitch
   (0.16 units per turn) x 2pi, so spin and travel agree like a thread.
 - The 20T gear and 12T pinion share module 0.095, centre distance equals
-  the pitch-radius sum, pinion angle is derived with the same
-  `meshPhase()` tooth-against-gap solve as the gear scene, and bearing
-  cages turn at half shaft speed. Shaft makes exactly 2 turns per loop.
+  the pitch-radius sum, and while assembled the pinion angle is derived
+  with the same `meshPhase()` tooth-against-gap solve as the gear
+  scene. Once teardown separates the parts, the teeth disengage and
+  the continued synchronized rotation is illustrative only. Bearing
+  cages turn at half shaft speed. Shaft makes exactly 2 turns per
+  cycle; seeking is deterministic, the wrap is not claimed seamless.
 - Labels are numbered in assembly order (1 housing to 10 cover bolts),
   alternate above/below the axis so they stay inside the 9:16 frame,
   shrink as the camera pushes in, and fade in only for the exploded
@@ -107,7 +113,7 @@ composition never changes with window size.
   composer; a baked contact shadow under the base keeps the rig
   grounded either way.
 
-## Animation timeline (12s loop)
+## Animation timeline (12s cycle)
 
 | Time | Visual | Caption |
 |---|---|---|
@@ -115,7 +121,7 @@ composition never changes with window size.
 | 1.8-5.2s | Bolts unscrew, parts peel off in teardown order | "Bolts unscrew, then parts peel off in order." |
 | 5.2-8.6s | Exploded hold, numbered labels and leader lines fade in | "Every part labelled, nothing hidden." |
 | 8.6-11.4s | Reassembly in reverse order, labels fade out | "Reassembling in reverse order." |
-| 11.4-12s | Assembled hold, loops to the opening frame | (same caption) |
+| 11.4-12s | Assembled hold; deterministic seek, wrap may jump | (same caption) |
 
 ## Render instructions
 

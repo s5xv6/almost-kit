@@ -2,18 +2,26 @@
 
 [![Validate skills](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/s5xv6/almost-kit/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)
+[![Release](https://img.shields.io/github/v/release/s5xv6/almost-kit)](https://github.com/s5xv6/almost-kit/releases)
 
-AlmostKit is a general-purpose collection of 16 agent skills from AlmostForge, spanning creative production, engineering, automation, and agent orchestration. Shorts QA, a local PASS/FAIL checker that catches broken vertical video exports before you publish them, is the initial flagship, not the whole identity.
+**AlmostKit is a general-purpose collection of 16 agent skills for creative production, engineering, automation, and agent orchestration, starting with Shorts QA, a local PASS/FAIL gate that catches broken vertical video exports before you publish them.**
 
-18 months of building and refining AI agent workflows. Finally open-sourcing the tools I've developed along the way.
+```bash
+npx skills add s5xv6/almost-kit --skill shorts-qa  # just the flagship
+npx skills add s5xv6/almost-kit                    # all 16 skills
+```
 
-The workflows themselves date to June 2025 and have been refined across real projects since then. AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling, are more recent projects built on them, not 18-month-old channels. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it. [Production proof](docs/production-proof.md) shows published episodes from both channels as evidence of that production work, labelled plainly as private-pipeline output this toolkit does not reproduce.
+[Demo](#shorts-qa-demo) - [Quickstart](#quickstart) - [All 16 skills](#all-16-skills) - [Compatibility](#supported-agents-and-systems) - [Docs](docs/shorts-qa.md)
 
 ## Shorts QA demo
 
 ![Shorts QA V2 demo - broken export FAILs with 4 errors, correction plan, corrected export PASSes](assets/shorts-qa-v2-demo.gif)
 
-<sub>Real CLI run on a synthetic broken fixture (720x1280, 24 fps, -48.8 LUFS): findings, `--fix --dry-run` plan, correction, revalidation PASS. Terminal lines verbatim, abridged to findings. Video: [assets/shorts-qa-v2-demo.mp4](assets/shorts-qa-v2-demo.mp4) - full numbers and reproduction: [case study](docs/case-study.md).</sub>
+<sub>Real CLI run on a synthetic broken fixture (720x1280, 24 fps, -48.8 LUFS): findings, `--fix --dry-run` plan, correction, revalidation PASS. Terminal lines verbatim, abridged to findings. Video: [assets/shorts-qa-v2-demo.mp4](assets/shorts-qa-v2-demo.mp4), static still for mobile: [assets/shorts-qa-demo-still.png](assets/shorts-qa-demo-still.png) - full numbers and reproduction: [case study](docs/case-study.md).</sub>
+
+18 months of building and refining AI agent workflows. Finally open-sourcing the tools I've developed along the way.
+
+The workflows themselves date to June 2025 and have been refined across real projects since then. AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling, are more recent projects built on them, not 18-month-old channels. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it. [Production proof](docs/production-proof.md) shows published episodes from both channels as evidence of that production work, labelled plainly as private-pipeline output this toolkit does not reproduce.
 
 ## Quickstart
 
@@ -51,12 +59,26 @@ Or clone the repo and copy any skill folder into your agent's skills directory. 
 
 **[Multi-Agent Council](skills/multi-agent-council/SKILL.md)** sets up free or low-cost assistants that wake, argue in one group, and research together, with a dissent seat, a quorum rule, and a synthesis that gives honest odds. This release adds seat templates, a council record schema, and a validate/report utility, with a real naming debate as the worked example.
 
-<img src="assets/threejs-demo.gif" width="49%" alt="Mechanical Lab Lite preview montage - gear assembly, exploded diagram, and cross-section example scenes">
-<img src="assets/council-demo.png" width="49%" alt="Multi-Agent Council demo - real naming debate record with disagreement, evidence, and decision">
+<img src="assets/threejs-demo.gif" width="100%" alt="Mechanical Lab Lite preview montage - gear assembly, exploded diagram, and cross-section example scenes">
+<img src="assets/council-demo.png" width="70%" alt="Multi-Agent Council demo - real naming debate record with disagreement, evidence, and decision">
 
-<sub>Left: Mechanical Lab Lite, the three Three.js example scenes, as a 12-second preview montage built from their shipped headless preview captures ([video](assets/threejs-demo.mp4)). Right: a real council record, disagreement and unresolved item included. More in [examples](docs/examples.md).</sub>
+<sub>Above: Mechanical Lab Lite, the three Three.js example scenes, as a 12-second preview montage built from their shipped headless preview captures ([video](assets/threejs-demo.mp4)). Below it: a real council record, disagreement and unresolved item included. More in [examples](docs/examples.md).</sub>
 
 The other 13 skills are mostly Markdown playbooks. Their gates are instructions an agent can ignore, not enforcement, and each one says so. The skills with executable checkers (Shorts QA, the storyboard validator, the edit QA helpers) are the ones with tests. See [limitations](docs/limitations.md) for what each part cannot do.
+
+
+## Measured proof
+
+| Claim | Measured | Reproduce |
+|---|---|---|
+| Broken export is caught | 720x1280, -48.8 LUFS fixture FAILs, exit 1 | `bash skills/shorts-qa/examples/make_demo.sh` |
+| Corrected export passes | 1080x1920, -14.1 LUFS fixture PASSes strict, exit 0 | same script, asserts findings |
+| Checker tests | Shorts QA 61 tests, 0 skipped with ffmpeg required | [testing](docs/testing.md) |
+| Other suites | Council 25, storyboard 8, validator 16 skills, doc links checked | [testing](docs/testing.md) |
+| Cross-platform CI | Linux, Windows, macOS green on the release commit | Actions tab |
+| Install | `npx skills add` installs 16/16 per agent target tested below | [compatibility](docs/compatibility.md) |
+
+No benchmarks beyond these numbers are claimed.
 
 ## All 16 skills
 
@@ -103,7 +125,14 @@ The other 13 skills are mostly Markdown playbooks. Their gates are instructions 
 
 ## Supported agents and systems
 
-- **Agents:** the standard `npx skills add` route discovers and installs all 16 skills for agents that support that format, such as Claude Code, Codex, Cursor, Copilot, Gemini CLI, and OpenCode. Running each workflow inside each agent has not been tested end to end.
+| Agent | Install path tested | Format | Execution |
+|---|---|---|---|
+| Codex | `.agents/skills/` via `npx skills add s5xv6/almost-kit --agent codex`, 16/16 | SKILL.md name+description | Workflow run inside Codex untested end to end |
+| Claude Code | `.claude/skills/` via `--agent claude-code`, 16/16 | same | untested end to end |
+| OpenCode | `.agents/skills/` (documented compatibility path) via `--agent opencode`, 16/16 | same | untested end to end |
+| Antigravity | `.agents/skills/` workspace path via `--agent antigravity`, 16/16; personal path `~/.gemini/config/skills/` documented, not tested | same | untested end to end |
+
+Cursor, Copilot, and Gemini CLI use the same format per their docs; not individually install-tested here.
 - **Systems:** tested on local Linux, and CI passes on Linux, Windows, and macOS (validator, doc links, and the council, storyboard, and Shorts QA test suites with ffmpeg installed per OS; the bash demo runs on Linux and macOS only). On Windows, `make_demo.sh` needs bash (WSL or Git Bash), and `python3` may be `python` or `py`.
 - **Tools:** Python 3.9+ (3.12 in CI). ffmpeg/ffprobe for video checks. Node.js only for the `npx` install route. Some skills need outside tools, accounts, or APIs; each skill lists its own requirements, and installing the Markdown does not install those tools.
 

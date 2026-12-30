@@ -5,7 +5,11 @@ different claims, and this page keeps them separate.
 
 | Surface | Status |
 |---|---|
-| Agent install (Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode) | Tested: the standard `npx skills add s5xv6/almost-kit` route discovers and installs all 16 skills. Running each workflow inside each agent individually: untested end to end. Cursor/Copilot rules-file fallbacks: untested. |
+| Codex | Install tested 2026-12-30: `npx skills add s5xv6/almost-kit -y --agent codex` copied 16/16 into `.agents/skills/`, the documented Codex project path (personal: `~/.agents/skills/`). Format verified: every SKILL.md has spec-clean `name` matching its folder and `description` under 1024 chars. Running workflows inside Codex: untested end to end here. |
+| Claude Code | Install tested: `--agent claude-code` copied 16/16 into `.claude/skills/`, the documented project path (personal: `~/.claude/skills/`). Same format verification. Execution inside Claude Code: untested end to end. |
+| OpenCode | Install tested: `--agent opencode` copied 16/16 into `.agents/skills/`, a documented OpenCode compatibility source (native: `.opencode/skills/`, global `~/.config/opencode/skills/`, also reads `.claude/skills/`). Execution inside OpenCode: untested end to end. |
+| Antigravity | Install tested: `--agent antigravity` copied 16/16 into `.agents/skills/`, the documented workspace path for Antigravity App, CLI, and IDE. Personal path `~/.gemini/config/skills/` is documented for all three surfaces but was not tested here; legacy `.agent/skills/` also documented. Note: Antigravity scans one level deep, which matches this layout. Execution inside Antigravity: untested end to end. |
+| Cursor, Copilot, Gemini CLI | Same SKILL.md format per vendor docs; not individually install-tested in this pass. Rules-file fallbacks untested. |
 | Operating system | Tested: local Linux. CI passes on Linux, Windows, and macOS: validator, doc links, and the council, storyboard, and Shorts QA suites with ffmpeg installed per OS (apt, Chocolatey, Homebrew). The bash demo runs in CI on Linux and macOS only. `make_demo.sh` needs bash (WSL or Git Bash on Windows); `python3` may be `python` or `py` there. |
 | Python | 3.9+ stated, 3.12 tested in CI. Shorts QA (including profiles, batch, and compare), the storyboard checker, and the repo scripts are standard library only, no pip dependencies. |
 | ffmpeg / ffprobe | Required for Shorts QA video checks and the edit skills. Spec-only and caption-only Shorts QA runs work without it. |

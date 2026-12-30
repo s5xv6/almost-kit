@@ -19,22 +19,45 @@ slider-crank piston). Copy it as the starting point and replace the rig, not
 the scaffolding. A full worked run is in
 [examples/example.md](examples/example.md).
 
-Three more reproducible example scenes ship alongside it, each a standalone
-HTML file with its own guide (install, camera, lighting, timeline, render
-instructions, dependencies) and a headless-captured preview:
+## Mechanical Lab Lite
+
+Three polished mechanism scenes ship alongside the reference scene, built
+on a shared module, [examples/mechanical-lab.js](examples/mechanical-lab.js),
+so the scaffolding exists once: 9:16 letterboxed stage, HUD and caption
+table, preset buttons and keys, URL params (`?t=`, `?cam=`, `?playing=`,
+`?quality=`, `?ao=`, `?safe=`), `window.seek(t)`, ACES tone mapping,
+image-based lighting from a procedural RoomEnvironment (PMREM, no HDR
+file), a 3-point light rig, SSAO ambient occlusion (SSAOPass through
+EffectComposer + OutputPass; `?ao=off` or `?quality=low` skips the
+composer and baked contact-shadow discs keep parts grounded), a PBR
+material palette with procedural roughness/bump variation, and part
+builders for gears with real tooth counts, stepped shafts, ball
+bearings, hex bolts, springs, labels, and leader lines. Each scene is
+one HTML file importing that module, with its own guide (install,
+camera, lighting, timeline, render instructions, dependencies) and a
+headless-captured preview:
 
 | Scene | Teaches | Files |
 |---|---|---|
-| Mechanical gear assembly | Tooth-count ratios, idler direction flip, mesh phase offsets, speed dial | [gear-assembly.html](examples/gear-assembly.html), [guide](examples/gear-assembly.md), [preview](examples/gear-assembly-preview.png) |
-| Exploded engineering diagram | Parts separating on one axis, numbered labels with leader lines, blueprint styling | [exploded-diagram.html](examples/exploded-diagram.html), [guide](examples/exploded-diagram.md), [preview](examples/exploded-diagram-preview.png) |
-| Animated technical cross-section | Clipping-plane section, hatch lines, clipped housing vs unclipped mechanism, per-stroke flow particles | [cross-section.html](examples/cross-section.html), [guide](examples/cross-section.md), [preview](examples/cross-section-preview.png) |
+| Gear assembly | 18T/24T/12T tooth-count ratios, idler direction flip, exact mesh phase solve, bearing cage speed, tach dial | [gear-assembly.html](examples/gear-assembly.html), [guide](examples/gear-assembly.md), [preview](examples/gear-assembly-preview.png) |
+| Exploded diagram | Ten parts separating on the shaft axis in teardown order, bolts unscrewing by thread pitch, numbered labels with leader lines, blueprint grid | [exploded-diagram.html](examples/exploded-diagram.html), [guide](examples/exploded-diagram.md), [preview](examples/exploded-diagram-preview.png) |
+| Cross-section | Animated clipping-plane section with hatch cut faces, slider-crank constraint solve, 2:1 cam timing, per-stroke flow particles | [cross-section.html](examples/cross-section.html), [guide](examples/cross-section.md), [preview](examples/cross-section-preview.png) |
 
-All three share the same scaffolding (9:16 stage, 3-point lighting,
-`seek(t)`, URL params, captions table) and pin Three.js 0.186.1 in the
-import map, with a documented local-copy option in each guide. Their
-previews were captured headless at deterministic seek times with a local
-Three.js 0.186.1 build substituted for the CDN import, because the capture
-environment had no CDN access; the scene code was otherwise identical.
+Clean-room statement: Mechanical Lab Lite was written from scratch as
+public teaching material. It shares only a quality bar with any private
+production work - procedural geometry, physically based materials,
+honest mechanism math, deterministic time - and contains no private
+engine source, templates, automation, or assets. Everything is
+procedural; the only network dependency is the pinned Three.js 0.186.1
+CDN import map (including the `three/addons/` path), with a documented
+local-copy option in each guide. Because the scenes import
+mechanical-lab.js as an ES module, serve the folder over HTTP rather
+than opening the files directly. Their previews were captured headless
+at deterministic seek times with a local Three.js 0.186.1 build
+substituted for the CDN import, because the capture browser could not
+reach the CDN; the scene code was otherwise identical. GTAOPass was
+evaluated for ambient occlusion and rejected after it washed the frame
+out under headless SwiftShader capture; SSAOPass is the shipped pass.
 
 ![Example scene captured headless at orbit, push-in, and cutaway presets](examples/preview.png)
 
@@ -90,7 +113,8 @@ of a Geneva drive indexing, push-in camera, captions at each step".
    where platform UI sits. Ship a `?safe=1` overlay toggle to prove it.
 4. **Performance caps by default.** `pixelRatio = min(devicePixelRatio, 2)`
    (1 in a low-quality mode), one shadow-casting light with a ≤1024 shadow
-   map, no post-processing chain unless the user asks, geometry/materials
+   map, no post-processing chain unless the user asks (Mechanical Lab
+   Lite scenes ship SSAO with `?ao=off` / `?quality=low` escape hatches), geometry/materials
    reused instead of cloned per frame, zero allocations in the render loop
    (reuse temp vectors).
 5. **No external assets.** Procedural geometry and materials only, unless the

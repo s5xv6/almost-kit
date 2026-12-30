@@ -2,22 +2,28 @@
 
 ## Example scene index
 
-Four reproducible scenes ship with this skill. Each is a standalone HTML
-file (procedural original assets, deterministic `seek(t)`, 9:16 stage,
-Three.js pinned in an import map with a documented local-copy option) with
-its own guide and headless-captured preview:
+Four reproducible scenes ship with this skill. The worked example below
+is a standalone HTML file; the other three are Mechanical Lab Lite
+scenes built on the shared [mechanical-lab.js](mechanical-lab.js)
+module (PBR materials, RoomEnvironment image-based lighting, SSAO
+ambient occlusion, procedural part builders). All use procedural
+original assets, deterministic `seek(t)`, a 9:16 stage, and Three.js
+pinned in an import map with a documented local-copy option, and each
+has its own guide and headless-captured preview:
 
 | Scene | Guide | Preview | What it teaches |
 |---|---|---|---|
 | [scene.html](scene.html) - gears + piston (this worked example) | this file | [preview.png](preview.png) | Meshing gears, slider-crank constraint, camera presets |
-| [gear-assembly.html](gear-assembly.html) - mechanical gear assembly | [gear-assembly.md](gear-assembly.md) | [gear-assembly-preview.png](gear-assembly-preview.png) | Tooth-count ratios, idler flip, mesh phase, speed dial |
-| [exploded-diagram.html](exploded-diagram.html) - exploded pump diagram | [exploded-diagram.md](exploded-diagram.md) | [exploded-diagram-preview.png](exploded-diagram-preview.png) | Axial explosion, numbered labels, leader lines |
+| [gear-assembly.html](gear-assembly.html) - mechanical gear assembly | [gear-assembly.md](gear-assembly.md) | [gear-assembly-preview.png](gear-assembly-preview.png) | Tooth-count ratios, idler flip, mesh phase solve, tach dial |
+| [exploded-diagram.html](exploded-diagram.html) - exploded gearbox diagram | [exploded-diagram.md](exploded-diagram.md) | [exploded-diagram-preview.png](exploded-diagram-preview.png) | Axial explosion, numbered labels, leader lines |
 | [cross-section.html](cross-section.html) - engine cross-section | [cross-section.md](cross-section.md) | [cross-section-preview.png](cross-section-preview.png) | Clipping-plane section, hatch lines, flow particles |
 
-The three newer previews were captured headless at deterministic seek
-times with a local Three.js 0.186.1 build substituted for the CDN import
-(the capture environment had no CDN access); scene code was otherwise
-identical to the shipped files. Each guide states its capture times.
+The three Mechanical Lab Lite previews were captured headless at
+deterministic seek times with a local Three.js 0.186.1 build substituted
+for the CDN import (the capture browser could not reach the CDN); scene
+code was otherwise identical to the shipped files. Each guide states its
+capture times. Mechanical Lab Lite is clean-room public teaching
+material: no private engine source, templates, automation, or assets.
 
 **Request:** "Make a short vertical 3D scene showing how rotating gears can
 drive a piston up and down. I want stills I can drop into a presentation,

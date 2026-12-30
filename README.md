@@ -7,7 +7,7 @@ AlmostKit is a general-purpose collection of 16 agent skills from AlmostForge, s
 
 18 months of building and refining AI agent workflows. Finally open-sourcing the tools I've developed along the way.
 
-The workflows themselves date to June 2025 and have been refined across real projects since then. AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling, are more recent projects built on them, not 18-month-old channels. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it.
+The workflows themselves date to June 2025 and have been refined across real projects since then. AlmostWorks, a faceless low-poly 3D engineering Shorts channel, and AlmostCanon, its animated sibling, are more recent projects built on them, not 18-month-old channels. The private production engine stays private. What is open here is the portable part: the checks, gates, and playbooks around it. [Production proof](docs/production-proof.md) shows published episodes from both channels as evidence of that production work, labelled plainly as private-pipeline output this toolkit does not reproduce.
 
 ## Shorts QA demo
 
@@ -45,16 +45,16 @@ Or clone the repo and copy any skill folder into your agent's skills directory. 
 
 ## Flagship: Three.js Short Scene
 
-**[Three.js Short Scene](skills/threejs-short-scene/SKILL.md)** builds a deterministic 9:16 Three.js scene in one HTML file, with camera presets, 3-point lighting, and a `seek(t)` function so any frame can be captured exactly. This release ships three example scenes to start from instead of one.
+**[Three.js Short Scene](skills/threejs-short-scene/SKILL.md)** builds a deterministic 9:16 Three.js scene in one HTML file, with camera presets, 3-point lighting, and a `seek(t)` function so any frame can be captured exactly. This release ships Mechanical Lab Lite, three polished example scenes (gear assembly, exploded diagram, engine cross-section) on a shared module, to start from instead of one.
 
 ## Flagship: Multi-Agent Council
 
 **[Multi-Agent Council](skills/multi-agent-council/SKILL.md)** sets up free or low-cost assistants that wake, argue in one group, and research together, with a dissent seat, a quorum rule, and a synthesis that gives honest odds. This release adds seat templates, a council record schema, and a validate/report utility, with a real naming debate as the worked example.
 
-<img src="assets/threejs-demo.gif" width="49%" alt="Three.js Short Scene demo - gear assembly, exploded diagram, and cross-section example scenes">
+<img src="assets/threejs-demo.gif" width="49%" alt="Mechanical Lab Lite preview montage - gear assembly, exploded diagram, and cross-section example scenes">
 <img src="assets/council-demo.png" width="49%" alt="Multi-Agent Council demo - real naming debate record with disagreement, evidence, and decision">
 
-<sub>Left: the three Three.js example scenes ([video](assets/threejs-demo.mp4)). Right: a real council record, disagreement and unresolved item included. More in [examples](docs/examples.md).</sub>
+<sub>Left: Mechanical Lab Lite, the three Three.js example scenes, as a 12-second preview montage built from their shipped headless preview captures ([video](assets/threejs-demo.mp4)). Right: a real council record, disagreement and unresolved item included. More in [examples](docs/examples.md).</sub>
 
 The other 13 skills are mostly Markdown playbooks. Their gates are instructions an agent can ignore, not enforcement, and each one says so. The skills with executable checkers (Shorts QA, the storyboard validator, the edit QA helpers) are the ones with tests. See [limitations](docs/limitations.md) for what each part cannot do.
 
@@ -65,7 +65,7 @@ The other 13 skills are mostly Markdown playbooks. Their gates are instructions 
 | Skill | What it does | Example |
 |---|---|---|
 | [Shorts QA](skills/shorts-qa/SKILL.md) | PASS/FAIL gate for vertical video: size, fps, duration, loudness, captions, spec, profiles, batch, compare | [example](skills/shorts-qa/examples/example.md) |
-| [Three.js Short Scene](skills/threejs-short-scene/SKILL.md) | Deterministic 9:16 Three.js scenes in one HTML file, three example scenes, exact frame capture | [example](skills/threejs-short-scene/examples/example.md) |
+| [Three.js Short Scene](skills/threejs-short-scene/SKILL.md) | Deterministic 9:16 Three.js scenes, Mechanical Lab Lite example scenes, exact frame capture | [example](skills/threejs-short-scene/examples/example.md) |
 | [Multi-Agent Council](skills/multi-agent-council/SKILL.md) | Assistants that argue in one group and research together; dissent seat, quorum, council utility | [example](skills/multi-agent-council/examples/example.md) |
 
 ### Video and audio
@@ -118,6 +118,7 @@ Full detail: [compatibility](docs/compatibility.md).
 - [Limitations](docs/limitations.md) - what these tools cannot prove
 - [Examples](docs/examples.md) - every worked example in one index
 - [Case study](docs/case-study.md) - one broken export through findings, correction, and revalidation, with real numbers
+- [Production proof](docs/production-proof.md) - published AlmostWorks and AlmostCanon episodes as production evidence, and what this toolkit can and cannot reproduce
 - [Contributing](CONTRIBUTING.md) - start from the [skill template](templates/SKILL.template.md); every skill ships a worked example and verification gates, and the flagship never ships a false PASS
 - [Security](SECURITY.md) and [Changelog](CHANGELOG.md)
 

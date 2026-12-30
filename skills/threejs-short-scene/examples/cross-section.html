@@ -3,57 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three.js vertical short scene - animated engine cross-section</title>
+<title>Mechanical Lab Lite - cross-section</title>
 <!--
-  Animated technical cross-section of a single-cylinder
-four-stroke engine: a clipping plane slices the block open
-to reveal piston, connecting rod, crank and valves, with
-intake and exhaust flow particles per stroke.
+  Mechanical Lab Lite, scene 3 of 3: animated technical cross-section.
 
-  Standalone example for the threejs-short-scene skill. No build step and no
-  external assets; Three.js itself loads from a pinned CDN import map, so the
-  page needs internet access or a local Three.js copy (see the matching .md
-  file for the local option). All geometry is procedural and original.
+  A single-cylinder four-stroke engine sliced open by an animated
+  clipping plane. The block, head and crankcase are clipped; piston,
+  connecting rod, crankshaft, valves and cam lobes are not, so the
+  mechanism stays readable inside the cut. Piston height is solved from
+  the crank pin and rod length, the camshaft turns at exactly half crank
+  speed through a 2:1 timing belt, valve lift follows a raised-sine
+  profile per stroke, and intake / exhaust flow particles run only
+  during their own strokes. Hatch-textured cut faces appear as the plane
+  reaches the centreline. Clean-room public example: procedural geometry
+  and materials only, no external assets besides the pinned Three.js CDN
+  import map. Shared scaffolding, PBR palette, part builders and SSAO
+  ambient occlusion live in mechanical-lab.js next to this file.
 
-  Run it:
+  Run it (a static server is required - ES modules do not load from
+  file:// in most browsers):
     python3 -m http.server 8000 --directory skills/threejs-short-scene/examples
     open http://localhost:8000/cross-section.html
 
   URL parameters (all optional):
-    ?t=2.5          start paused at t=2.5s (deterministic frame capture)
+    ?t=3.8          start paused at t=3.8s (power stroke, section open)
     ?cam=orbit      camera preset: orbit | push | detail (keys 1/2/3 too;
                     cam=cutaway is accepted as an alias for detail)
     ?playing=0      start paused (playing=1 to force play)
-    ?quality=low    pixelRatio 1, shadows off (low-end devices / fast capture)
+    ?quality=low    pixelRatio 1, shadows and AO off
+    ?ao=off         disable SSAO postprocessing, keep contact shadows
     ?safe=1         show a 9:16 safe-zone overlay
 
-  Frame capture from a headless browser or devtools console:
-    window.seek(3.25)        renders exactly the frame at t=3.25s, every time
-    window.__duration        loop length in seconds
-    window.setCameraPreset('detail')
+  Frame capture: window.seek(3.8) renders exactly that frame every time;
+  window.__duration is the loop length; window.setCameraPreset('detail').
 -->
-<style>
-  html, body { margin: 0; height: 100%; background: #101418; overflow: hidden;
-               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  /* The stage is always exactly 9:16, letterboxed inside the window. */
-  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-           background: #161c22; box-shadow: 0 0 0 1px #2a333d; }
-  #stage canvas { display: block; width: 100%; height: 100%; }
-  #hud { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px;
-         color: #e8eef4; font-size: 13px; line-height: 1.45;
-         background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
-  #caption { font-size: 19px; font-weight: 650; margin-bottom: 4px; }
-  #meta { opacity: .85; font-variant-numeric: tabular-nums; }
-  #buttons { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
-  #buttons button { pointer-events: auto; cursor: pointer; border: 1px solid #3a4654;
-    background: rgba(16,20,24,.75); color: #e8eef4; border-radius: 8px;
-    padding: 6px 10px; font-size: 13px; white-space: nowrap; }
-  #buttons button[aria-pressed="true"] { background: #2f6f8f; border-color: #2f6f8f; }
-  /* Optional safe-zone guide: keep key action inside the dashed box so
-     platform UI (top bar, bottom caption area, side buttons) cannot cover it. */
-  #safe { position: absolute; inset: 12% 8% 18% 8%; border: 2px dashed rgba(255,210,90,.8);
-          display: none; pointer-events: none; }
-</style>
 <script type="importmap">
 {
   "imports": {
@@ -64,543 +47,455 @@ intake and exhaust flow particles per stroke.
 </script>
 </head>
 <body>
-<div id="stage">
-  <div id="safe"></div>
-  <div id="buttons"></div>
-  <div id="hud">
-    <div id="caption"></div>
-    <div id="meta"></div>
-  </div>
-</div>
-
 <script type="module">
-import * as THREE from 'three';
+import {
+  createLab, box, disc, post, ring, roundedPlate, hexBolt, makeGear,
+  spring, contactShadow, orbitPosition, lerp, smootherstep, pulse, clamp01,
+} from './mechanical-lab.js';
 
-/* ------------------------------------------------------------------ setup */
-const params = new URLSearchParams(location.search);
-const lowQuality = params.get('quality') === 'low';
-let playing = params.get('playing') !== '0' && !params.has('t');
-let time = Number.parseFloat(params.get('t') ?? '0') || 0;
-
-const stage = document.getElementById('stage');
-const captionEl = document.getElementById('caption');
-const metaEl = document.getElementById('meta');
-const buttonsEl = document.getElementById('buttons');
-if (params.get('safe') === '1') document.getElementById('safe').style.display = 'block';
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-// Cap pixel ratio: full devicePixelRatio on a 1080x1920 target is the single
-// biggest perf cost on low-end GPUs. 2 is plenty; 1 for quality=low.
-renderer.setPixelRatio(lowQuality ? 1 : Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = !lowQuality;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-stage.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x161c22);
-scene.fog = new THREE.Fog(0x161c22, 18, 34);
-
-const camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 100);
-
-/* ------------------------------------------------- 3-point lighting preset */
-// Key: warm, casts the only shadow. Fill: cool + soft, lifts the shadows.
-// Rim: colored, from behind, separates the mechanism from the backdrop.
-// A rig may reposition or retint these, but keep one shadow caster.
-const key = new THREE.DirectionalLight(0xffe3c0, 3.8);
-key.position.set(4, 6, 6);
-key.castShadow = !lowQuality;
-key.shadow.mapSize.set(1024, 1024);        // 1024 is enough at 1080 wide
-key.shadow.camera.left = -5; key.shadow.camera.right = 5;
-key.shadow.camera.top = 6;   key.shadow.camera.bottom = -5;
-scene.add(key);
-
-const fill = new THREE.HemisphereLight(0xbcd6ff, 0x3a2f22, 1.35);
-scene.add(fill);
-
-const rim = new THREE.DirectionalLight(0x6fc3ff, 2.0);
-rim.position.set(-5, 3, -6);
-scene.add(rim);
-
-/* ------------------------------------------------------------- materials */
-const MAT = {
-  brass:  new THREE.MeshStandardMaterial({ color: 0xdda94f, metalness: 0.85, roughness: 0.35 }),
-  steel:  new THREE.MeshStandardMaterial({ color: 0xbccdd9, metalness: 0.9,  roughness: 0.3 }),
-  accent: new THREE.MeshStandardMaterial({ color: 0xd95f43, metalness: 0.4,  roughness: 0.45 }),
-  teal:   new THREE.MeshStandardMaterial({ color: 0x2e8f86, metalness: 0.5,  roughness: 0.4 }),
-  dark:   new THREE.MeshStandardMaterial({ color: 0x2b333c, metalness: 0.3,  roughness: 0.8 }),
-  plate:  new THREE.MeshStandardMaterial({ color: 0x2c3641, metalness: 0.2,  roughness: 0.9 }),
-  glass:  new THREE.MeshStandardMaterial({ color: 0x9fd4e8, metalness: 0.1,  roughness: 0.15,
-                                           transparent: true, opacity: 0.22 }),
-};
-
-/* ---------------------------------------------------------------- helpers */
-const clamp01 = (x) => Math.min(1, Math.max(0, x));
-const lerp = (a, b, k) => a + (b - a) * k;
-function smoothstep(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
-// 0 before a, eases to 1 at b, holds, eases back to 0 between c and d.
-function pulse(t, a, b, c, d) {
-  return smoothstep((t - a) / (b - a)) * (1 - smoothstep((t - c) / (d - c)));
-}
-
-function box(w, h, d, material, x = 0, y = 0, z = 0) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-  mesh.position.set(x, y, z);
-  mesh.castShadow = mesh.receiveShadow = true;
-  return mesh;
-}
-// Cylinder whose axis runs along Z (facing the viewer), the common case here.
-function disc(radius, depth, material, x = 0, y = 0, z = 0, segments = 36) {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, segments), material);
-  mesh.rotation.x = Math.PI / 2;
-  mesh.position.set(x, y, z);
-  mesh.castShadow = mesh.receiveShadow = true;
-  return mesh;
-}
-// Cylinder whose axis runs along Y (upright).
-function post(radius, height, material, x = 0, y = 0, z = 0, segments = 28) {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, segments), material);
-  mesh.position.set(x, y, z);
-  mesh.castShadow = mesh.receiveShadow = true;
-  return mesh;
-}
-// Hex bolt head facing the viewer, with a short shaft behind it.
-function bolt(radius = 0.09, material = MAT.steel) {
-  const group = new THREE.Group();
-  const head = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, radius * 0.8, 6), material);
-  head.rotation.x = Math.PI / 2;
-  head.castShadow = true;
-  group.add(head);
-  return group;
-}
-
-/* Gear outline as an extruded 2D shape: 4 points per tooth
-   (root, tip, tip, root), plus a centre hole for the shaft. */
-function gearGeometry(pitchRadius, teeth, thickness) {
-  const tip = pitchRadius * 1.12;
-  const root = pitchRadius * 0.88;
-  const step = (Math.PI * 2) / teeth;
-  const shape = new THREE.Shape();
-  for (let i = 0; i < teeth; i++) {
-    const a = i * step;
-    const pts = [
-      [root, a], [tip, a + step * 0.28], [tip, a + step * 0.52], [root, a + step * 0.8],
-    ];
-    for (const [r, ang] of pts) {
-      const x = Math.cos(ang) * r, y = Math.sin(ang) * r;
-      if (i === 0 && ang === a) shape.moveTo(x, y); else shape.lineTo(x, y);
-    }
-  }
-  shape.closePath();
-  const hole = new THREE.Path();
-  hole.absarc(0, 0, pitchRadius * 0.2, 0, Math.PI * 2, true);
-  shape.holes.push(hole);
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false });
-  geo.translate(0, 0, -thickness / 2);
-  return geo;
-}
-
-function makeGear(pitchRadius, teeth, thickness, material, markerMaterial = MAT.accent) {
-  const group = new THREE.Group();
-  const wheel = new THREE.Mesh(gearGeometry(pitchRadius, teeth, thickness), material);
-  wheel.castShadow = wheel.receiveShadow = true;
-  group.add(wheel);
-  const hub = disc(pitchRadius * 0.3, thickness * 1.7, MAT.dark);
-  group.add(hub);
-  // One painted marker dot, so rotation speed is readable in stills.
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(pitchRadius * 0.09, 12, 12), markerMaterial);
-  dot.position.set(pitchRadius * 0.68, 0, thickness * 0.62);
-  group.add(dot);
-  // Lightening holes read as machined detail and make rotation obvious.
-  if (pitchRadius > 0.7) {
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 + 0.4;
-      const holeDot = disc(pitchRadius * 0.13, thickness * 1.04, MAT.dark,
-        Math.cos(a) * pitchRadius * 0.52, Math.sin(a) * pitchRadius * 0.52, 0, 20);
-      group.add(holeDot);
-    }
-  }
-  return group;
-}
-
-/* Text label sprite drawn on a canvas at runtime: procedural, no font files,
-   no external assets. Sprites always face the camera. */
-function labelSprite(text, accent = '#ffd25a') {
-  const canvas = document.createElement('canvas');
-  canvas.width = 384; canvas.height = 96;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'rgba(10,16,22,0.82)';
-  ctx.strokeStyle = accent; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.roundRect(4, 4, 376, 88, 18); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e8eef4';
-  ctx.font = '600 40px system-ui, sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, 192, 50);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
-  sprite.scale.set(1.5, 0.375, 1);
-  return sprite;
-}
-
-/* Two-point line whose endpoints are rewritten each frame from t.
-   Used for leader lines in diagram-style scenes. */
-function leaderLine(color = 0xffd25a) {
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
-  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
-  line.frustumCulled = false;
-  return line;
-}
-function setLine(line, x1, y1, z1, x2, y2, z2) {
-  const pos = line.geometry.attributes.position;
-  pos.setXYZ(0, x1, y1, z1);
-  pos.setXYZ(1, x2, y2, z2);
-  pos.needsUpdate = true;
-}
-
-/* ================================================================ the rig
-   Animated technical cross-section of a single-cylinder four-stroke.
-   A clipping plane slices the front half off the block, head and crankcase
-   (the moving parts are not clipped), hatch lines mark the cut faces, and
-   flow particles show intake and exhaust. Piston height is solved from the
-   crank pin, valve lift follows the stroke, all pure functions of t. */
-const DURATION = 12;                       // 2 revolutions, 4 strokes, 3s each
-const PRESETS = [['orbit', '1 Orbit'], ['push', '2 Push-in'], ['detail', '3 Section view']];
-const CAPTIONS = [
-  [0, 'Intake: piston falls, inlet valve opens.'],
-  [3, 'Compression: both valves shut, piston rises.'],
-  [6, 'Power: the push that turns the crank.'],
-  [9, 'Exhaust: piston rises, burnt gas leaves.'],
-];
-
-// Warm workshop backdrop; the section view does the talking.
-scene.background = new THREE.Color(0x1a1512);
-scene.fog = new THREE.Fog(0x1a1512, 18, 34);
-rim.color.set(0xffb36b);
-
-renderer.localClippingEnabled = true;
-// Keeps points with z <= constant. constant 1.3 = uncut, 0 = half section.
-const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
-const clipped = (material) => {
-  const copy = material.clone();
-  copy.clippingPlanes = [clipPlane];
-  copy.clipShadows = true;
-  return copy;
-};
-const blockMat = clipped(new THREE.MeshStandardMaterial(
-  { color: 0x8a4b38, metalness: 0.45, roughness: 0.55 }));
-const headMat = clipped(new THREE.MeshStandardMaterial(
-  { color: 0x5c6670, metalness: 0.7, roughness: 0.4 }));
-const caseMat = clipped(MAT.plate);
-
+const DURATION = 12; // 4 crank turns = 2 full four-stroke cycles
+const lab = createLab({
+  duration: DURATION,
+  presets: [['orbit', '1 Orbit'], ['push', '2 Push-in'], ['detail', '3 Valve detail']],
+  captions: [
+    [0, 'Intake: piston falls, mixture drawn in.'],
+    [1.5, 'Compression: both valves shut, piston rises.'],
+    [3, 'Power: spark fires, piston driven down.'],
+    [4.5, 'Exhaust: piston rises, gases pushed out.'],
+    [6, 'Intake again - cam turns at half crank speed.'],
+    [7.5, 'Compression: the 2:1 belt keeps timing.'],
+    [9, 'Power stroke, second cycle.'],
+    [10.5, 'Exhaust, then the section closes.'],
+  ],
+  meta: (t) => {
+    const strokes = ['intake', 'compression', 'power', 'exhaust'];
+    const stroke = strokes[Math.floor(t / 1.5) % 4];
+    const crankDeg = Math.round((t / DURATION) * 4 * 360) % 720;
+    return `${stroke} - crank ${crankDeg} deg / 720`;
+  },
+});
+const { THREE, scene, camera, MAT } = lab;
 const rig = new THREE.Group();
 scene.add(rig);
-rig.add(box(4.2, 0.35, 2.4, MAT.dark, 0, -3.7, 0));   // bench base
 
-/* Cylinder block and head (clipped). Barrel bore radius 0.95, wall to 1.18. */
-const barrel = post(1.18, 2.9, blockMat, 0, 0.55, 0, 44);
-rig.add(barrel);
-const bore = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.95, 0.95, 2.9, 44, 1, true),
-  clipped(new THREE.MeshStandardMaterial(
-    { color: 0x3a3f45, metalness: 0.6, roughness: 0.5, side: THREE.BackSide })));
-bore.position.set(0, 0.55, 0);
-rig.add(bore);
-for (let i = 0; i < 6; i++) {              // cooling fins on the barrel
-  const fin = post(1.34, 0.09, blockMat, 0, -0.6 + i * 0.46, 0, 44);
-  rig.add(fin);
-}
-rig.add(box(2.9, 0.85, 2.1, headMat, 0, 2.42, 0));    // cylinder head
-rig.add(box(3.1, 0.22, 2.3, headMat, 0, 2.95, 0));    // rocker cover
-for (const sx of [-1, 1]) {                // intake / exhaust ports
-  const port = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.2, 24), headMat);
-  port.rotation.z = -sx * 0.93;              // axis points outward and up
-  port.position.set(sx * 1.55, 2.55, 0);
-  port.castShadow = true;
-  rig.add(port);
-  const flange = post(0.42, 0.14, MAT.steel, sx * 2.0, 2.88, 0, 24);
-  flange.rotation.z = -sx * 0.93;            // flange face normal = port axis
-  rig.add(flange);
-}
-// Spark plug between the valves.
-const plug = post(0.11, 0.7, MAT.steel, 0, 3.2, 0, 16);
-rig.add(plug);
-rig.add(post(0.16, 0.3, MAT.accent, 0, 3.55, 0, 16));
+/* --------------------------------------------------------- clipping plane */
+// One plane, normal -Z: keeps geometry with z <= constant. Animating the
+// constant from 1.1 (in front of the engine, nothing cut) to 0.02 (the
+// centreline) sweeps the section open. Only housing materials carry the
+// plane; the moving mechanism is never clipped.
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1.1);
+const clipped = (material) => {
+  const clone = material.clone();
+  clone.clippingPlanes = [clipPlane];
+  clone.clipShadows = true;
+  return clone;
+};
+const MATC = {
+  block: clipped(MAT.castPaint),
+  iron: clipped(MAT.castIron),
+  head: clipped(MAT.aluminium),
+  cover: clipped(MAT.redPaint),
+  liner: clipped(MAT.darkSteel),
+};
 
-/* Crankcase (clipped) and crankshaft (not clipped). */
-rig.add(box(2.7, 1.7, 2.0, caseMat, 0, -2.35, 0));
-const CRANK_Y = -2.25, CRANK_R = 0.45, ROD_L = 2.35;
+/* ------------------------------------------------------------- hatch faces */
+// Diagonal hatch texture for cut faces, drawn on a canvas. The faces sit
+// at z = 0.015 and fade in as the clipping plane reaches them, which is
+// what sells the section as solid material instead of a hollow shell.
+function hatchMaterial() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#5d6a72';
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.strokeStyle = 'rgba(16,22,28,0.85)';
+  ctx.lineWidth = 5;
+  for (let i = -128; i < 256; i += 24) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 128); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  return new THREE.MeshStandardMaterial({
+    map: tex, roughness: 0.8, metalness: 0.3, transparent: true, opacity: 0,
+  });
+}
+const hatchMat = hatchMaterial();
+function hatchRect(x0, x1, y0, y1) {
+  const shape = new THREE.Shape();
+  shape.moveTo(x0, y0); shape.lineTo(x1, y0);
+  shape.lineTo(x1, y1); shape.lineTo(x0, y1);
+  shape.closePath();
+  const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), hatchMat);
+  mesh.position.z = 0.015;
+  rig.add(mesh);
+  return mesh;
+}
+// Block walls either side of the bore, head slab, crankcase cheeks.
+hatchRect(-1.28, -0.8, -1.2, 1.28);
+hatchRect(0.8, 1.28, -1.2, 1.28);
+hatchRect(-1.28, -0.34, 1.28, 1.72);
+hatchRect(0.34, 1.28, 1.28, 1.72);
+hatchRect(-1.28, -0.95, -2.75, -1.2);
+hatchRect(0.95, 1.28, -2.75, -1.2);
+
+/* ------------------------------------------------------------ the housing */
+// Cylinder block with air-cooling fins, head, cam cover, crankcase, sump.
+const block = roundedPlate(2.56, 2.5, 1.7, 0.18, MATC.block);
+block.position.set(0, 0.04, 0);
+rig.add(block);
+for (let i = 0; i < 6; i++) {
+  // Side fins only: a full-width fin slab would cross the bore and show
+  // through the section as a shelf inside the cylinder.
+  for (const sx of [-1, 1]) {
+    rig.add(box(0.72, 0.09, 1.95, MATC.block, sx * 1.18, -0.85 + i * 0.42, 0));
+  }
+}
+// Bore liner: open tube, inner wall visible once the front is cut away.
+const liner = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.8, 0.8, 2.45, 48, 1, true),
+  (() => { const m = MATC.liner; m.side = THREE.DoubleSide; return m; })());
+liner.position.set(0, 0.05, 0);
+liner.castShadow = liner.receiveShadow = true;
+rig.add(liner);
+
+const head = roundedPlate(2.56, 0.5, 1.7, 0.14, MATC.head);
+head.position.set(0, 1.5, 0);
+rig.add(head);
+for (const sx of [-1, 1]) {
+  for (const sy of [1.38, 1.64]) {
+    const bolt = hexBolt(MAT, 0.075, 0.2);
+    bolt.position.set(sx * 1.08, sy, 0.88);
+    rig.add(bolt);
+  }
+}
+const camCover = roundedPlate(2.2, 0.85, 1.45, 0.3, MATC.cover);
+camCover.position.set(0, 2.62, 0);
+rig.add(camCover);
+
+const crankcase = roundedPlate(2.56, 1.65, 1.7, 0.2, MATC.iron);
+crankcase.position.set(0, -1.95, 0);
+rig.add(crankcase);
+const sump = roundedPlate(1.9, 0.55, 1.35, 0.16, MATC.iron);
+sump.position.set(0, -3.0, 0);
+rig.add(sump);
+const drainBolt = hexBolt(MAT, 0.09, 0.16);
+drainBolt.rotation.x = Math.PI / 2;
+drainBolt.position.set(0.55, -3.32, 0.3);
+rig.add(drainBolt);
+rig.add(box(3.4, 0.24, 2.4, MAT.castIron, 0, -3.42, 0)); // mounting base
+const contact = contactShadow(1.9, 0.75, 0.5);
+contact.rotation.x = -Math.PI / 2;
+contact.position.set(0, -3.28, 0.25);
+rig.add(contact);
+
+// Intake and exhaust port pipes curving away from the head.
+function portPipe(side, material) {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(side * 0.45, 1.45, 0),
+    new THREE.Vector3(side * 1.25, 1.62, 0),
+    new THREE.Vector3(side * 1.85, 1.95, 0),
+    new THREE.Vector3(side * 2.0, 2.55, 0),
+  ]);
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.21, 18), material);
+  mesh.castShadow = mesh.receiveShadow = true;
+  rig.add(mesh);
+  return curve;
+}
+const intakeCurve = portPipe(-1, MAT.aluminium);
+const exhaustCurve = portPipe(1, MAT.copper);
+
+/* ------------------------------------------------- slider-crank mechanism */
+// Exact constraint solve, no faked sine: crank radius r, rod length L,
+// piston pin height = cy + r*cos(theta) + sqrt(L^2 - (r*sin(theta))^2).
+const CRANK_Y = -1.95, CRANK_R = 0.62, ROD_L = 1.95;
+
 const crank = new THREE.Group();
 crank.position.set(0, CRANK_Y, 0);
-crank.add(disc(0.78, 0.3, MAT.dark, 0, 0, -0.25, 40));       // counterweight disc
-crank.add(disc(0.16, 1.7, MAT.steel, 0, 0, 0, 20));          // main shaft
-const crankPin = disc(0.13, 0.7, MAT.brass, 0, CRANK_R, 0.1, 18);
-crank.add(crankPin);
-const flywheel = disc(0.95, 0.22, MAT.teal, 0, 0, -0.85, 44);
-crank.add(flywheel);
 rig.add(crank);
+// Flywheel with ring gear at the back, webs + counterweights, crank pin.
+const flywheel = makeGear(MAT, 1.02, 30, 0.26, MAT.darkSteel,
+  { markers: 1, lighteningHoles: 6, bore: 0.16 });
+flywheel.position.z = -0.62;
+crank.add(flywheel);
+function sector(radius, halfAngle, depth, material) {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.absarc(0, 0, radius, -Math.PI / 2 - halfAngle, -Math.PI / 2 + halfAngle, false);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 24 });
+  geo.translate(0, 0, -depth / 2);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+for (const z of [-0.34, 0.34]) {
+  crank.add(disc(0.8, 0.15, MAT.darkSteel, 0, 0, z, 44));          // web
+  const weight = sector(0.92, 0.85, 0.17, MAT.castIron);           // counterweight
+  weight.position.z = z;
+  crank.add(weight);
+}
+const crankPin = disc(0.17, 0.85, MAT.polishedSteel, 0, CRANK_R, 0, 28);
+crank.add(crankPin);
+crank.add(disc(0.2, 2.1, MAT.polishedSteel, 0, 0, 0.25, 28));      // main shaft
+// Main bearing, front, with cap bolts - unclipped, it frames the crank.
+const mainBearing = ring(0.44, 0.24, 0.2, MAT.brass, 40);
+mainBearing.position.set(0, CRANK_Y, 0.72);
+rig.add(mainBearing);
 
-/* Piston, rings and connecting rod (not clipped: they are the reveal). */
+// Piston: crown, three ring grooves, skirt, wrist pin.
 const piston = new THREE.Group();
-piston.add(post(0.92, 0.62, MAT.steel, 0, 0, 0, 40));
-piston.add(post(0.94, 0.1, MAT.dark, 0, 0.24, 0, 40));       // top ring
-piston.add(post(0.94, 0.1, MAT.dark, 0, 0.05, 0, 40));       // second ring
-piston.add(disc(0.14, 1.2, MAT.brass, 0, -0.25, 0, 18));     // gudgeon pin
 rig.add(piston);
-const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 1, 16), MAT.brass);
-rod.castShadow = true;
-rig.add(rod);
-const rodCap = disc(0.24, 0.34, MAT.dark, 0, 0, 0.1, 24);
-rig.add(rodCap);
+piston.add(post(0.74, 0.66, MAT.aluminium, 0, 0.12, 0, 48));
+piston.add(post(0.7, 0.1, MAT.darkSteel, 0, 0.48, 0, 48));         // crown land
+for (let i = 0; i < 3; i++) {
+  const groove = new THREE.Mesh(new THREE.TorusGeometry(0.735, 0.032, 10, 48), MAT.rubber);
+  groove.rotation.x = Math.PI / 2;
+  groove.position.y = 0.34 - i * 0.13;
+  piston.add(groove);
+}
+piston.add(disc(0.14, 1.1, MAT.polishedSteel, 0, 0, 0, 24));       // wrist pin
 
-/* Valves: stem + head, lift animated per stroke. Intake left, exhaust right. */
-function makeValve(x, material) {
+// Connecting rod: I-beam-ish shank between small end (wrist pin) and
+// big end (crank pin), built pointing down -Y from the wrist pin.
+const rod = new THREE.Group();
+rig.add(rod);
+rod.add(ring(0.26, 0.15, 0.3, MAT.steel, 32));                     // small end
+const shank = box(0.3, ROD_L - 0.3, 0.22, MAT.steel, 0, -ROD_L / 2, 0);
+rod.add(shank);
+rod.add(box(0.14, ROD_L - 0.3, 0.34, MAT.darkSteel, 0, -ROD_L / 2, 0)); // rib
+const bigEnd = ring(0.34, 0.19, 0.34, MAT.steel, 36);
+bigEnd.position.y = -ROD_L;
+rod.add(bigEnd);
+const bigEndCap = box(0.62, 0.2, 0.36, MAT.darkSteel, 0, -ROD_L - 0.24, 0);
+rod.add(bigEndCap);
+for (const sx of [-1, 1]) {
+  const b = hexBolt(MAT, 0.055, 0.14);
+  b.position.set(sx * 0.24, -ROD_L - 0.24, 0.2);
+  rod.add(b);
+}
+
+/* ------------------------------------------------------------ valve train */
+// Two valves angled in the head, stems rising to bucket tappets under a
+// single overhead camshaft. Intake lobe at z = +0.3, exhaust at z = -0.3
+// on the same shaft, matching the valve planes.
+const CAM_Y = 2.62, VALVE_LIFT = 0.3;
+function makeValve(side, z) {
   const group = new THREE.Group();
-  group.position.set(x, 0, 0);
-  group.add(post(0.07, 1.15, MAT.steel, 0, 2.55, 0, 14));    // stem
-  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.2, 0.22, 24), material);
-  head.position.y = 1.95;
-  head.castShadow = true;
-  group.add(head);
-  for (let i = 0; i < 4; i++) {                              // spring coils (torus stack)
-    const coil = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 24), MAT.steel);
-    coil.rotation.x = Math.PI / 2;
-    coil.position.y = 2.35 + i * 0.16;
-    group.add(coil);
-  }
+  // Stem direction: from valve head (side*0.42, 1.32) up-inward.
+  const headPos = new THREE.Vector3(side * 0.42, 1.3, z);
+  const topPos = new THREE.Vector3(side * 0.2, 2.34, z);
+  const dir = topPos.clone().sub(headPos);
+  const length = dir.length();
+  dir.normalize();
+  group.position.copy(headPos);
+  group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  const valveHead = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3, 0.17, 0.14, 36), MAT.polishedSteel);
+  valveHead.castShadow = true;
+  group.add(valveHead);
+  group.add(post(0.055, length, MAT.polishedSteel, 0, length / 2, 0, 16));
+  const retainer = post(0.19, 0.07, MAT.darkSteel, 0, length - 0.16, 0, 28);
+  group.add(retainer);
+  const valveSpring = spring(0.17, 0.62, 5, 0.032, MAT.steel);
+  valveSpring.position.y = length - 0.5;
+  group.add(valveSpring);
+  const tappet = post(0.21, 0.16, MAT.darkSteel, 0, length + 0.05, 0, 28);
+  group.add(tappet);
   rig.add(group);
+  return { group, headPos, dir, spring: valveSpring };
+}
+const intakeValve = makeValve(-1, 0.3);
+const exhaustValve = makeValve(1, -0.3);
+
+// Cam lobes: polar profile r(a) = base + lift * max(0, cos a)^3, nose at
+// local +X. Phase is set so the nose points down at peak lift.
+function camLobe() {
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= 72; i++) {
+    const a = (i / 72) * Math.PI * 2;
+    const r = 0.34 + VALVE_LIFT * Math.pow(Math.max(0, Math.cos(a)), 3);
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+  }
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.24, bevelEnabled: true, bevelThickness: 0.01,
+    bevelSize: 0.01, bevelSegments: 1, curveSegments: 4,
+  });
+  geo.translate(0, 0, -0.12);
+  const mesh = new THREE.Mesh(geo, MAT.polishedSteel);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+const camshaft = new THREE.Group();
+camshaft.position.set(0, CAM_Y, 0);
+rig.add(camshaft);
+camshaft.add(disc(0.13, 1.5, MAT.polishedSteel, 0, 0, 0, 24));
+const intakeLobe = camLobe(); intakeLobe.position.z = 0.3;
+const exhaustLobe = camLobe(); exhaustLobe.position.z = -0.3;
+camshaft.add(intakeLobe, exhaustLobe);
+for (const z of [-0.62, 0.62]) {
+  const journal = ring(0.26, 0.14, 0.16, MAT.brass, 32);
+  journal.position.set(0, CAM_Y, z);
+  rig.add(journal);
+}
+
+// Spark plug between the valves + ignition flash light (no shadow).
+const plug = new THREE.Group();
+plug.position.set(0, 1.78, 0);
+plug.rotation.z = 0.35;
+plug.add(post(0.09, 0.42, MAT.creamPaint, 0, 0.28, 0, 20));
+plug.add(post(0.13, 0.18, MAT.darkSteel, 0, 0.02, 0, 6));
+plug.add(post(0.035, 0.22, MAT.polishedSteel, 0, -0.16, 0, 12));
+rig.add(plug);
+const spark = new THREE.Mesh(
+  new THREE.SphereGeometry(0.09, 16, 12),
+  new THREE.MeshBasicMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0 }));
+spark.position.set(0.1, 1.52, 0);
+rig.add(spark);
+const sparkLight = new THREE.PointLight(0x9fd0ff, 0, 4.5);
+sparkLight.position.copy(spark.position);
+rig.add(sparkLight);
+
+/* ------------------------------------------------------------- timing belt */
+// Crank pulley r 0.26, cam pulley r 0.52 at z = 1.02: the 2:1 ratio that
+// makes the cam turn once per two crank turns, visible in the open.
+function timingPulley(radius, teeth) {
+  const group = new THREE.Group();
+  const wheel = makeGear(MAT, radius, teeth, 0.14, MAT.steel,
+    { markers: 1, lighteningHoles: radius > 0.5 ? 5 : 0, bore: 0.12 });
+  group.add(wheel);
   return group;
 }
-const valveIn = makeValve(-0.55, MAT.teal);
-const valveEx = makeValve(0.55, MAT.accent);
-
-/* Cut-face hatch: outline + diagonal ticks at z=0, opacity follows the cut. */
-const hatchMat = new THREE.LineBasicMaterial(
-  { color: 0xffd25a, transparent: true, opacity: 0 });
-{
-  const pts = [];
-  const seg = (x1, y1, x2, y2) => pts.push(x1, y1, 0.01, x2, y2, 0.01);
-  // Barrel walls, head underside, crankcase outline.
-  seg(-1.18, -0.9, -1.18, 2.0); seg(1.18, -0.9, 1.18, 2.0);
-  seg(-0.95, -0.9, -0.95, 2.0); seg(0.95, -0.9, 0.95, 2.0);
-  seg(-1.45, 2.0, 1.45, 2.0); seg(-1.45, 2.85, 1.45, 2.85);
-  seg(-1.35, -3.2, 1.35, -3.2); seg(-1.35, -3.2, -1.35, -1.5);
-  seg(1.35, -3.2, 1.35, -1.5);
-  for (let y = -0.8; y < 1.95; y += 0.28) {                  // wall hatch ticks
-    seg(-1.18, y, -0.95, y + 0.18);
-    seg(0.95, y, 1.18, y + 0.18);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
-  const hatch = new THREE.LineSegments(geo, hatchMat);
-  hatch.frustumCulled = false;
-  rig.add(hatch);
+const crankPulley = timingPulley(0.26, 16);
+crankPulley.position.set(0, CRANK_Y, 1.02);
+rig.add(crankPulley);
+const camPulley = timingPulley(0.52, 32);
+camPulley.position.set(0, CAM_Y, 1.02);
+rig.add(camPulley);
+for (const side of [-1, 1]) {
+  const run = box(0.1, CAM_Y - CRANK_Y, 0.06, MAT.rubber,
+    side * 0.39, (CAM_Y + CRANK_Y) / 2, 1.02);
+  run.rotation.z = side * Math.atan2(0.52 - 0.26, CAM_Y - CRANK_Y);
+  rig.add(run);
 }
 
-/* Flow particles: intake (blue) and exhaust (orange). Each particle rides a
-   fixed 3-point path; its progress is a pure function of stroke progress. */
-function makeParticles(color, count = 12) {
-  const material = new THREE.MeshStandardMaterial(
-    { color, emissive: color, emissiveIntensity: 0.55, roughness: 0.4 });
-  const group = new THREE.Group();
-  const meshes = [];
-  for (let i = 0; i < count; i++) {
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), material);
-    group.add(mesh);
-    meshes.push(mesh);
-  }
-  rig.add(group);
-  return meshes;
+/* ------------------------------------------------------------ flow particles */
+// Deterministic particles along the port curves, extended into the bore.
+// Each particle's position is a pure function of stroke progress.
+function flowPath(curve, side) {
+  const pts = curve.getPoints(20).reverse(); // port mouth -> valve
+  pts.push(new THREE.Vector3(side * 0.3, 1.15, 0));
+  pts.push(new THREE.Vector3(side * 0.12, 0.72, 0));
+  return new THREE.CatmullRomCurve3(pts);
 }
-const intakeFlow = makeParticles(0x4db2ff);
-const exhaustFlow = makeParticles(0xff8a3c);
-function flowAlong(meshes, path, progress, visible) {
-  for (let i = 0; i < meshes.length; i++) {
-    const mesh = meshes[i];
-    mesh.visible = visible;
-    if (!visible) continue;
-    const u = (progress + i / meshes.length) % 1;
-    // Two-segment path: port -> valve -> chamber (or reverse for exhaust).
-    const [a, b, c] = path;
-    const p = u < 0.5
-      ? [lerp(a[0], b[0], u * 2), lerp(a[1], b[1], u * 2), 0.25]
-      : [lerp(b[0], c[0], (u - 0.5) * 2), lerp(b[1], c[1], (u - 0.5) * 2), 0.25];
-    mesh.position.set(p[0], p[1], p[2]);
-    const s = 0.7 + 0.6 * Math.sin(u * Math.PI);
-    mesh.scale.set(s, s, s);
+function makeFlow(curve, side, color) {
+  const path = flowPath(curve, side);
+  const geo = new THREE.SphereGeometry(0.055, 12, 10);
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.9,
+    roughness: 0.4, transparent: true, opacity: 0.95,
+  });
+  const dots = [];
+  for (let i = 0; i < 26; i++) {
+    const dot = new THREE.Mesh(geo, mat);
+    rig.add(dot);
+    dots.push(dot);
   }
+  return { path, dots };
 }
-
-/* Stroke dimension arrow on the right, with label. */
-{
-  const dimMat = new THREE.LineBasicMaterial({ color: 0xe8eef4, transparent: true, opacity: 0.8 });
-  const geo = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(1.62, 0.62, 0), new THREE.Vector3(1.62, 1.52, 0),
-    new THREE.Vector3(1.35, 1.52, 0), new THREE.Vector3(1.8, 1.52, 0),
-    new THREE.Vector3(1.35, 0.62, 0), new THREE.Vector3(1.8, 0.62, 0),
-  ]);
-  rig.add(new THREE.LineSegments(geo, dimMat));
-  for (const [y, flip] of [[1.52, 1], [0.62, -1]]) {
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.26, 14), MAT.steel);
-    cone.position.set(1.62, y - flip * 0.1, 0);
-    if (flip < 0) cone.rotation.x = Math.PI;
-    rig.add(cone);
-  }
-  const label = labelSprite('stroke', '#e8eef4');
-  label.scale.set(1.05, 0.26, 1);
-  label.position.set(1.62, 1.85, 0);
-  rig.add(label);
+const intakeFlow = makeFlow(intakeCurve, -1, 0x4da3ff);
+const exhaustFlow = makeFlow(exhaustCurve, 1, 0xff8a3d);
+function updateFlow(flow, progress, active, reverse) {
+  flow.dots.forEach((dot, i) => {
+    let u = (i / flow.dots.length + progress * 1.15) % 1;
+    if (reverse) u = 1 - u;
+    dot.position.copy(flow.path.getPoint(u));
+    const s = active ? Math.sin(u * Math.PI) : 0;
+    dot.scale.setScalar(Math.max(0.001, s));
+    dot.visible = active;
+  });
 }
 
-const _pin = new THREE.Vector3(), _top = new THREE.Vector3(), _mid = new THREE.Vector3();
-const UP = new THREE.Vector3(0, 1, 0);
-let cutAmount = 1;                          // set by cameraFor, read by updateScene order below
+/* ------------------------------------------------------------ animation */
+// theta = crank angle, 0 at intake TDC. One four-stroke cycle is 4*pi;
+// the 12s loop holds two cycles. Stroke index from theta / pi.
+function valveLift(theta, strokeStart) {
+  const p = (theta - strokeStart) / Math.PI; // 0..1 across the stroke
+  if (p < 0 || p > 1) return 0;
+  return VALVE_LIFT * Math.sin(p * Math.PI) ** 2;
+}
+function update(t, phase, preset) {
+  const theta = phase * Math.PI * 8;              // 4 crank turns
+  const cycle = theta % (Math.PI * 4);            // position in 720 deg
+  const stroke = Math.floor(cycle / Math.PI);     // 0 intake .. 3 exhaust
+  const strokeProgress = (cycle % Math.PI) / Math.PI;
 
-function updateScene(t, phase) {
-  // Crank angle from top dead centre; 2 revolutions = 4 strokes per loop.
-  const theta = phase * Math.PI * 4;
-  crank.rotation.z = -theta;
-  const pinX = Math.sin(theta) * CRANK_R;
-  const pinY = CRANK_Y + Math.cos(theta) * CRANK_R;
-  // Piston constrained to x=0; height solved from pin + rod length.
-  const pistonY = pinY + Math.sqrt(ROD_L * ROD_L - pinX * pinX);
+  // Slider-crank constraint solve.
+  const pinX = CRANK_R * Math.sin(theta);
+  const pinY = CRANK_Y + CRANK_R * Math.cos(theta);
+  const pistonY = CRANK_Y + CRANK_R * Math.cos(theta) +
+    Math.sqrt(ROD_L * ROD_L - pinX * pinX);
   piston.position.set(0, pistonY, 0);
-  _pin.set(pinX, pinY, 0.1);
-  _top.set(0, pistonY - 0.25, 0.1);
-  _mid.addVectors(_pin, _top).multiplyScalar(0.5);
-  rod.position.copy(_mid);
-  rod.scale.set(1, _pin.distanceTo(_top), 1);
-  rod.quaternion.setFromUnitVectors(UP, _top.sub(_pin).normalize());
-  rodCap.position.set(pinX, pinY, 0.1);
+  rod.position.set(0, pistonY, 0);
+  rod.rotation.z = Math.asin(pinX / ROD_L);
+  crank.rotation.z = -theta;
+  crankPulley.rotation.z = -theta;
+  camPulley.rotation.z = -theta / 2;
+  // Lobe nose points down at peak lift (mid-stroke), rotating at cam
+  // speed. Intake peaks at cycle = pi/2, exhaust at cycle = 7pi/2.
+  intakeLobe.rotation.z = -Math.PI / 2 - (cycle - Math.PI / 2) / 2;
+  exhaustLobe.rotation.z = -Math.PI / 2 - (cycle - (7 * Math.PI) / 2) / 2;
+  camshaft.rotation.z = 0; // lobes carry their own phase; shaft is round
 
-  // Stroke 0 intake, 1 compression, 2 power, 3 exhaust (3s each).
-  const stroke = Math.floor(t / 3) % 4;
-  const strokeProgress = (t % 3) / 3;
-  const liftCurve = Math.sin(strokeProgress * Math.PI);      // open, peak, shut
-  valveIn.position.y = stroke === 0 ? -0.34 * liftCurve : 0;
-  valveEx.position.y = stroke === 3 ? -0.34 * liftCurve : 0;
+  // Valves slide along their stem axes; springs compress with lift.
+  const liftIn = valveLift(cycle, 0);
+  const liftEx = valveLift(cycle, Math.PI * 3);
+  for (const [valve, lift] of [[intakeValve, liftIn], [exhaustValve, liftEx]]) {
+    valve.group.position.copy(valve.headPos)
+      .addScaledVector(valve.dir, -lift);
+    valve.spring.scale.y = 1 - (lift / VALVE_LIFT) * 0.38;
+  }
 
-  const chamberY = pistonY + 0.75;
-  flowAlong(intakeFlow,
-    [[-2.1, 3.0], [-0.55, 2.05], [0, chamberY]], strokeProgress, stroke === 0);
-  flowAlong(exhaustFlow,
-    [[0, chamberY], [0.55, 2.05], [2.1, 3.0]], strokeProgress, stroke === 3);
+  // Spark at the start of each power stroke, decaying fast.
+  const sparkK = stroke === 2
+    ? Math.max(0, 1 - strokeProgress * 6) : 0;
+  spark.material.opacity = sparkK * 0.95;
+  spark.scale.setScalar(0.6 + sparkK * 1.6);
+  sparkLight.intensity = sparkK * 14;
 
-  hatchMat.opacity = 0.95 * cutAmount;
-}
+  updateFlow(intakeFlow, strokeProgress, stroke === 0, false);
+  updateFlow(exhaustFlow, strokeProgress, stroke === 3, true);
 
-function cameraFor(preset, t, phase) {
+  // Section plane sweeps open, holds, closes before the loop point.
+  const sectionK = pulse(t, 0.6, 2.8, 10.3, 11.8);
+  clipPlane.constant = lerp(1.1, 0.02, smootherstep(sectionK));
+  hatchMat.opacity = clamp01((sectionK - 0.72) / 0.28) * 0.96;
+
+  const target = new THREE.Vector3(0, -0.1, 0);
   if (preset === 'push') {
-    const k = smoothstep(phase / 0.7);
-    cutAmount = 1;
-    clipPlane.constant = 0;
-    return {
-      pos: [lerp(-2.4, 1.4, k), lerp(0.2, 1.5, k), lerp(12.5, 8.6, k)],
-      look: [0, lerp(-0.2, 1.1, k), 0],
-    };
+    const k = smootherstep(phase / 0.7);
+    target.set(0, lerp(-0.9, 0.75, k), 0);
+    camera.position.copy(orbitPosition(
+      lerp(-0.4, 0.3, k), lerp(0.14, 0.08, k), lerp(12.8, 8.7, k), target));
+  } else if (preset === 'detail') {
+    // Valve train close-up: lobes, tappets, springs, spark.
+    const k = pulse(t, 0, DURATION * 0.25, DURATION * 0.75, DURATION);
+    // Side angle so the timing belt goes edge-on and the lobes, tappets
+    // and springs read in profile instead of hiding behind the pulley.
+    target.set(0, 1.85, 0);
+    camera.position.copy(orbitPosition(
+      lerp(0.98, 0.78, k), 0.16, lerp(6.6, 5.6, k), target));
+  } else {
+    const az = 0.42 * Math.sin(phase * Math.PI * 2);
+    const el = 0.1 + 0.05 * Math.sin(phase * Math.PI * 4 + 0.4);
+    camera.position.copy(orbitPosition(az, el, 11.9, target));
   }
-  if (preset === 'detail') {
-    // Straight-on section view; the cut sweeps in, holds, and closes.
-    cutAmount = pulse(t, 0, DURATION * 0.18, DURATION * 0.85, DURATION);
-    clipPlane.constant = lerp(1.3, 0, cutAmount);
-    return { pos: [0, 0.1, 12.6], look: [0, 0.1, 0] };
-  }
-  // orbit: slight swing, permanent half section so internals always read.
-  const az = 0.42 * Math.sin(phase * Math.PI * 2);
-  cutAmount = 0.85;
-  clipPlane.constant = 0.18;
-  return {
-    pos: [Math.sin(az) * 11.5, 0.7 + 0.5 * Math.sin(phase * Math.PI * 4),
-          Math.cos(az) * 11.5],
-    look: [0, -0.1, 0],
-  };
+  camera.lookAt(target);
 }
 
-/* ------------------------------------------------- deterministic animation */
-// EVERYTHING animated is a pure function of t. No accumulated state, no clock
-// reads inside update(): seek(t) always renders the identical frame, which
-// is what makes frame-by-frame capture (and honest QA stills) possible.
-let camPreset = 'orbit';
-{
-  const requested = params.get('cam');
-  const normalized = requested === 'cutaway' ? 'detail' : requested;
-  if (PRESETS.some(([name]) => name === normalized)) camPreset = normalized;
-}
-
-function update(t) {
-  const wrapped = ((t % DURATION) + DURATION) % DURATION;
-  const phase = wrapped / DURATION;                 // 0..1 over the loop
-
-  /* Camera presets are also pure functions of t, so captures are repeatable.
-     Switching preset by button/key is instant by design: a wall-clock blend
-     would make seek(t) depend on when you pressed the key. cameraFor runs
-     first because a rig may key scene state off the preset (for example a
-     clipping plane that only the section preset sweeps). */
-  const view = cameraFor(camPreset, wrapped, phase);
-  updateScene(wrapped, phase);
-  camera.position.set(view.pos[0], view.pos[1], view.pos[2]);
-  camera.lookAt(view.look[0], view.look[1], view.look[2]);
-
-  const caption = [...CAPTIONS].reverse().find(([start]) => wrapped >= start);
-  captionEl.textContent = caption ? caption[1] : '';
-  metaEl.textContent =
-    `t=${wrapped.toFixed(2)}s / ${DURATION}s - cam=${camPreset}` +
-    `${playing ? '' : ' - paused (seek)'} - keys 1/2/3, space = play/pause`;
-}
-
-function render() { update(time); renderer.render(scene, camera); }
-
-/* ------------------------------------------------------------ 9:16 stage */
-function resize() {
-  const w = Math.min(window.innerWidth, window.innerHeight * 9 / 16);
-  const h = w * 16 / 9;
-  stage.style.width = `${w}px`;
-  stage.style.height = `${h}px`;
-  renderer.setSize(w, h, false);
-  camera.aspect = 9 / 16;                    // fixed: composition never changes
-  camera.updateProjectionMatrix();
-  render();
-}
-window.addEventListener('resize', resize);
-
-/* ---------------------------------------------------------------- controls */
-const presetButtons = PRESETS.map(([name, label]) => {
-  const button = document.createElement('button');
-  button.textContent = label;
-  button.dataset.cam = name;
-  button.addEventListener('click', () => setCam(name));
-  buttonsEl.appendChild(button);
-  return button;
-});
-function setCam(name) {
-  camPreset = name;
-  presetButtons.forEach((b) =>
-    b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
-  render();
-}
-window.addEventListener('keydown', (e) => {
-  const index = ['1', '2', '3'].indexOf(e.key);
-  if (index >= 0 && PRESETS[index]) setCam(PRESETS[index][0]);
-  if (e.key === ' ') { playing = !playing; e.preventDefault(); render(); }
-});
-
-// Public capture API: pause and render one exact frame. A capture script can
-// step t from 0 to __duration at 1/30 and screenshot each seek().
-window.__duration = DURATION;
-window.seek = (t) => { playing = false; time = t; render(); return time; };
-window.setCameraPreset = setCam;
-
-let last = performance.now();
-function loop(now) {
-  requestAnimationFrame(loop);
-  if (!playing) { last = now; return; }
-  time += (now - last) / 1000;
-  last = now;
-  render();
-}
-setCam(camPreset);
-resize();
-requestAnimationFrame(loop);
+lab.start(update);
 </script>
 </body>
 </html>

@@ -24,9 +24,11 @@ bump rather than a minor one.
 - Shorts QA test suite: 61 tests, with `SHORTS_QA_REQUIRE_FFMPEG=1`
   so video tests fail loudly instead of skipping when ffmpeg is
   missing.
-- Three.js Short Scene: three example scenes (gear assembly,
-  exploded diagram, cross-section) with preview captures, replacing
-  the single example.
+- Three.js Short Scene: Mechanical Lab Lite, three example scenes
+  (gear assembly, exploded diagram, cross-section) on a shared
+  `mechanical-lab.js` module with headless preview captures and
+  per-scene guides, alongside the original reference scene. Clean-room
+  public teaching material, no private engine source or assets.
 - Multi-Agent Council: seat templates, a council record JSON schema,
   and a `council_record.py` validate/report tool (25 tests), plus a
   real naming-debate record and its rendered report as the example.
@@ -44,9 +46,16 @@ bump rather than a minor one.
   architecture, compatibility, testing, limitations, examples, and
   a case study with real numbers and reproduction steps.
 - New demo assets from real runs: `assets/shorts-qa-v2-demo.gif` and
-  `.mp4`, `assets/threejs-demo.gif` and `.mp4`,
-  `assets/council-demo.png`, new banner, and a 1280x640 social
-  preview. Stale unreferenced demo assets removed.
+  `.mp4`, `assets/council-demo.png`, new banner, and a 1280x640 social
+  preview carrying the general toolkit identity. The Three.js demo
+  (`assets/threejs-demo.gif` and `.mp4`) is a 12-second preview
+  montage of the Mechanical Lab Lite headless preview captures,
+  labelled as a montage in frame. Stale unreferenced demo assets
+  removed.
+- Production proof page (`docs/production-proof.md`,
+  `assets/production-proof.png`): stills from six published
+  AlmostWorks and AlmostCanon episodes, labelled as private-pipeline
+  output this toolkit does not reproduce.
 - Structure and accuracy pass across the 13 playbook skills:
   dependency wording corrected (ffmpeg required for video checks),
   per-skill Requirements sections, personal/project residue removed,

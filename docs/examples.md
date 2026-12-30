@@ -24,8 +24,8 @@ compare mode on two versions of one file. See the
 ## Demos
 
 Three demos, each built from real output. The Shorts QA and council demos
-show verbatim tool output and record text; the Three.js demo is a montage
-of the shipped scene previews.
+show verbatim tool output and record text; the Three.js demo is a preview
+montage of the shipped Mechanical Lab Lite scene previews.
 
 ### Shorts QA V2: broken export to corrected PASS
 
@@ -45,13 +45,18 @@ Reproduce the run (fixture generation plus every command) from the
 frames were composed from that run's captured terminal output, abridged
 to findings.
 
-### Three.js Short Scene: three example scenes
+### Three.js Short Scene: Mechanical Lab Lite preview montage
 
 ![Three.js Short Scene demo](../assets/threejs-demo.gif)
 
-Gear assembly, exploded diagram, and cross-section, each shown at its
-three camera presets. These are the shipped preview captures, not new
-renders. Video: [assets/threejs-demo.mp4](../assets/threejs-demo.mp4).
+Gear assembly, exploded diagram, and cross-section, 4 seconds each,
+each preview showing its three camera presets (orbit, push-in, detail).
+This is a preview montage: a slow zoom over the shipped headless
+preview captures, labelled as such in frame, not a live capture or a
+new render. The previews themselves were captured headless at
+deterministic seek times with a local Three.js 0.186.1 build
+substituted for the CDN import; scene code was otherwise identical.
+Video: [assets/threejs-demo.mp4](../assets/threejs-demo.mp4).
 Run a scene yourself:
 
 ```bash
@@ -83,17 +88,31 @@ python3 skills/multi-agent-council/tools/council_record.py report \
 The report command renders the decision report shipped beside the record:
 [operation-100-stars-naming-report.md](../skills/multi-agent-council/examples/operation-100-stars-naming-report.md).
 
+## Production proof (not a demo)
+
+The demos above are reproducible from this repo. The published
+AlmostWorks and AlmostCanon episodes are not: they were made with a
+private production pipeline, and AlmostKit is the clean-room lite
+layer around it. [Production proof](production-proof.md) shows stills
+from six published episodes, labelled as private-pipeline output, with
+links to watch them and an honest list of what this toolkit can and
+cannot reproduce.
+
+![Contact sheet of six published AlmostWorks and AlmostCanon episodes, labelled: private production pipeline, not reproduced by this toolkit](../assets/production-proof.png)
+
 ## Flagships
 
 - [Shorts QA](../skills/shorts-qa/examples/example.md) - gating an export
   before publishing, with the sample spec and captions beside it.
 - [Three.js Short Scene](../skills/threejs-short-scene/examples/example.md) -
-  a worked scene run. This release ships three example scenes; open one
-  in a browser (Three.js loads from a CDN) or serve the folder:
+  a worked scene run, plus Mechanical Lab Lite: gear assembly, exploded
+  diagram, and cross-section scenes on a shared module, each with its
+  own guide and headless preview. Serve the folder (the scenes import
+  the shared module; Three.js loads from a CDN):
 
   ```bash
   python3 -m http.server 8000 --directory skills/threejs-short-scene/examples
-  # then open http://localhost:8000/scene.html
+  # then open http://localhost:8000/gear-assembly.html
   ```
 
 - [Multi-Agent Council](../skills/multi-agent-council/examples/example.md) -
